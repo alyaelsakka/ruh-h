@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Oyunları | Film • Şarkı • Dizi</title>
+  <title>Ruh Hali Oyunları | 7 Soru • 5 Oyun</title>
   <style>
     :root {
       --bg1: #141224;
       --bg2: #241838;
-      --card: rgba(27, 23, 46, 0.9);
+      --card: rgba(27, 23, 46, 0.92);
       --card-soft: rgba(255, 255, 255, 0.05);
       --text: #f7f5ff;
       --muted: #b8b0d4;
@@ -87,13 +87,13 @@
       border-radius: 26px;
       padding: 26px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-      animation: cardPop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+      animation: cardPop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     @keyframes cardPop {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(16px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -168,7 +168,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 10%;
+      width: 14%;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       transition: width 0.35s ease;
     }
@@ -228,8 +228,14 @@
       margin-top: 6px;
     }
 
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .mystery-card {
-      min-height: 145px;
+      min-height: 140px;
       background: linear-gradient(145deg, rgba(255, 107, 157, 0.18), rgba(78, 168, 222, 0.16));
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 18px;
@@ -294,6 +300,8 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 14px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .catch-btn {
@@ -536,130 +544,96 @@
 
     const sfx = new SoundFX();
 
+    /* 7 Soru ve 5 Farklı Oyun Türü:
+       1) choice (Şıklı seçim)
+       2) cards (Kapalı kart açma)
+       3) meter (Kayan çizgi durdurma)
+       4) timed (6 saniye hızlı seçim)
+       5) duel (İki şıklı hızlı ikilem)
+    */
     const ROUNDS = [
       {
         type: "choice",
-        tag: "⚡ Hızlı Karar",
+        tag: "Oyun 1/5 • Şıklı Seçim",
         q: "1. Şu an modun hangisine daha yakın?",
-        sub: "Çok düşünme, ilk aklına geleni seç.",
+        sub: "İlk aklına gelen şıkkı seç.",
         twoCol: true,
         options: [
-          { label: "🛋️ Evde battaniye & sakinlik", mood: "chill" },
-          { label: "🕺 Dışarı çıkıp kafa dağıtmak", mood: "hype" },
-          { label: "🌧️ Biraz duygusal & dalgın", mood: "moody" },
-          { label: "🕵️ Gizemli & kafa yoran şeyler", mood: "curious" }
+          { label: "A) Evde battaniye & sakinlik", mood: "chill" },
+          { label: "B) Dışarı çıkıp kafa dağıtmak", mood: "hype" },
+          { label: "C) Biraz duygusal & dalgın", mood: "moody" },
+          { label: "D) Gizemli & kafa yoran şeyler", mood: "curious" }
         ]
       },
       {
         type: "cards",
-        tag: "🃏 Kart Seçimi",
+        tag: "Oyun 2/5 • Kart Açma",
         q: "2. Önünde 3 kapalı kart var, hangisini çevirirsin?",
-        sub: "Kartın arkasındaki his senin moduna eklenecek.",
+        sub: "Kartın arkasındaki his moduna eklenecek.",
         cards: [
-          { icon: "🌙", label: "Gece Işığı", text: "Sakin ve yumuşak bir his", mood: "chill" },
-          { icon: "🔥", label: "Kıvılcım", text: "Hareket ve coşku dolu bir his", mood: "hype" },
-          { icon: "🎭", label: "Maske", text: "Biraz hüzünlü ama derin bir his", mood: "moody" }
+          { icon: "🌙", label: "Gece Işığı", text: "Sakin ve yumuşak", mood: "chill" },
+          { icon: "🔥", label: "Kıvılcım", text: "Hareket ve coşku", mood: "hype" },
+          { icon: "🎭", label: "Maske", text: "Duygusal ve derin", mood: "moody" }
         ]
       },
       {
         type: "meter",
-        tag: "🎯 Refleks Oyunu",
-        q: "3. Kayan çizgiyi hangi bölgede yakalamak istersin?",
-        sub: "Çizgi kendi kendine kayıyor; tam sevdiğin yerde 'Durdur!'a bas.",
+        tag: "Oyun 3/5 • Çizgi Yakalama",
+        q: "3. Şu anki enerjin hangi dalgada akıyor?",
+        sub: "Kayan çizgiyi istediğin modda yakalamak için 'Durdur!'a bas.",
         zones: [
-          { label: "Sakin Kıyı", mood: "chill" },
-          { label: "Gizemli Sis", mood: "curious" },
-          { label: "Duygusal Dalga", mood: "moody" },
-          { label: "Tam Gaz Enerji", mood: "hype" }
-        ]
-      },
-      {
-        type: "choice",
-        tag: "🍕 Keyif Seçimi",
-        q: "4. Şu an canın hangisini çekiyor?",
-        sub: "Tamamen keyfine göre seç.",
-        twoCol: true,
-        options: [
-          { label: "☕ Sıcak kahve ya da bitki çayı", mood: "chill" },
-          { label: "🥤 Buz gibi içecek & atıştırmalık", mood: "hype" },
-          { label: "🍫 Bitter çikolata & sessizlik", mood: "moody" },
-          { label: "🍵 Demli çay & uzun sohbet", mood: "curious" }
+          { label: "Sakin", mood: "chill" },
+          { label: "Gizem", mood: "curious" },
+          { label: "Duygusal", mood: "moody" },
+          { label: "Enerjik", mood: "hype" }
         ]
       },
       {
         type: "timed",
-        tag: "⏱️ 6 Saniye Yarışı",
-        q: "5. Süre bitmeden şu anki enerjini yakala!",
-        sub: "6 saniyen var, moduna uyan butona hemen bas.",
+        tag: "Oyun 4/5 • 6 Saniye Yarışı",
+        q: "4. Süre bitmeden şu anki hissine bas!",
+        sub: "6 saniyen var, en yakın şıkkı hemen seç.",
         seconds: 6,
         options: [
-          { label: "😌 Hiç acelem yok, rahatım", mood: "chill" },
-          { label: "⚡ İçimde kıpır kıpır bir enerji var", mood: "hype" },
-          { label: "🥀 Biraz efkar bastı sanki", mood: "moody" },
-          { label: "🧩 Kafamda bin tane fikir dönüyor", mood: "curious" }
+          { label: "A) Rahatım, acelem yok", mood: "chill" },
+          { label: "B) Enerjim yüksek, kıpır kıpırım", mood: "hype" },
+          { label: "C) Biraz efkarlıyım", mood: "moody" },
+          { label: "D) Meraklıyım, yeni şeyler arıyorum", mood: "curious" }
         ]
       },
       {
-        type: "choice",
-        tag: "🌆 Ortam Oyunu",
-        q: "6. Şu an hangi ortamda olmak isterdin?",
-        sub: "Gözünü kapat ve en çok çekildiğin yeri seç.",
-        twoCol: false,
+        type: "duel",
+        tag: "Oyun 5/5 • İki Şıklı İkilem",
+        q: "5. Şu an hangisi sana daha iyi gelir?",
+        sub: "İki seçenekten birini seç.",
+        twoCol: true,
         options: [
-          { label: "🏡 Cam kenarında yağmur izlerken sıcak bir oda", mood: "moody" },
-          { label: "🎉 Arkadaşlarla gülüp eğlendiğin kalabalık bir yer", mood: "hype" },
-          { label: "🌿 Sabah güneşi vuran sessiz bir balkon", mood: "chill" },
-          { label: "🌌 Yıldızların altında kimsenin olmadığı bir tepe", mood: "curious" }
+          { label: "A) Sıcak bir içecek & sessiz bir köşe", mood: "chill" },
+          { label: "B) Hareketli müzik & yüksek tempo", mood: "hype" }
         ]
       },
       {
         type: "cards",
-        tag: "🎁 Kutu Açma",
-        q: "7. İçinden bir sürpriz çıkacak; hangi kutuyu açarsın?",
-        sub: "Sezgine güven.",
+        tag: "Oyun 2/5 • Sürpriz Kutu",
+        q: "6. Şu an hangi sürpriz kutuyu açarsın?",
+        sub: "Sezgine göre birini seç.",
         cards: [
-          { icon: "🎧", label: "Kulaklık", text: "Kendine ait küçük bir dünya", mood: "moody" },
-          { icon: "🎟️", label: "Bilet", text: "Yeni bir macera ve hareket", mood: "hype" },
-          { icon: "🔍", label: "Anahtar", text: "Çözülmeyi bekleyen bir sır", mood: "curious" }
+          { icon: "🎧", label: "Kulaklık", text: "Kendi dünyan", mood: "moody" },
+          { icon: "🎟️", label: "Bilet", text: "Yeni rota", mood: "hype" },
+          { icon: "🔍", label: "Anahtar", text: "Gizli ipucu", mood: "curious" }
         ]
       },
       {
         type: "choice",
-        tag: "💬 Sosyal Mod",
-        q: "8. Telefonun çalsa hangisi daha çok işine gelir?",
-        sub: "Dürüst ol, kimse görmüyor :)",
-        twoCol: false,
-        options: [
-          { label: "😂 En komik arkadaşından gelen saçma bir video", mood: "hype" },
-          { label: "🫶 Seni anlayan birinden gelen içten bir mesaj", mood: "chill" },
-          { label: "🤔 Kimsenin bilmediği ilginç bir olay anlatan biri", mood: "curious" },
-          { label: "📱 Şimdilik kimse aramasa daha iyi", mood: "moody" }
-        ]
-      },
-      {
-        type: "choice",
-        tag: "🎬 Hikaye Tarzı",
-        q: "9. İzleyeceğin şeyde seni en çok ne sarar?",
-        sub: "Şu anki kafana göre seç.",
+        tag: "Oyun 1/5 • Akşam Planı",
+        q: "7. Bugün vaktini en çok nasıl geçirmek istersin?",
+        sub: "Şıkların arasından sana en yakın olanı seç.",
         twoCol: true,
         options: [
-          { label: "😄 Güldüren ve yormayan akış", mood: "hype" },
-          { label: "💛 Sıcacık, samimi ve rahatlatıcı anlar", mood: "chill" },
-          { label: "😢 Kalbe dokunan, derin duygular", mood: "moody" },
-          { label: "🤯 Ters köşeler ve merak uyandıran gizem", mood: "curious" }
-        ]
-      },
-      {
-        type: "choice",
-        tag: "🏁 Final Turu",
-        q: "10. Günün kalanını tek bir cümleyle özetlesek?",
-        sub: "Son karar, önerilerini belirleyecek!",
-        twoCol: true,
-        options: [
-          { label: "☁️ Kafamı boşaltıp dinlenmek istiyorum", mood: "chill" },
-          { label: "🚀 Enerjim yerinde, güzel aksın", mood: "hype" },
-          { label: "🌧️ Biraz kendi halimde takılmalık", mood: "moody" },
-          { label: "🔮 İlginç bir şeyler keşfetmelik", mood: "curious" }
+          { label: "A) Kahve/çay alıp uzanmak ve dinlenmek", mood: "chill" },
+          { label: "B) Dışarı çıkmak veya hareketli bir şey yapmak", mood: "hype" },
+          { label: "C) Kendi halimde müzik dinleyip kafa dinlemek", mood: "moody" },
+          { label: "D) Gizemli/sürükleyici bir hikayeye dalmak", mood: "curious" }
         ]
       }
     ];
@@ -672,8 +646,8 @@
         movie: {
           title: "The Secret Life of Walter Mitty",
           why: "Sıcacık, ilham veren ve izlerken içini ferahlatan harika bir film.",
-          platformName: "Disney+ / Platformda Ara",
-          platformUrl: "https://www.disneyplus.com/search/The%20Secret%20Life%20of%20Walter%20Mitty"
+          platformName: "Nerede İzlenir? (JustWatch)",
+          platformUrl: "https://www.justwatch.com/tr/search?q=The%20Secret%20Life%20of%20Walter%20Mitty"
         },
         song: {
           title: "Viva La Vida - Coldplay",
@@ -692,8 +666,8 @@
         movie: {
           title: "Spider-Man: Into the Spider-Verse",
           why: "Renkleri, müzikleri ve temposuyla ekran başından kalktırmayan bir film.",
-          platformName: "İzleme Platformlarında Ara",
-          platformUrl: "https://www.justwatch.com/tr/film/orumcek-adam-orumcek-evreninde"
+          platformName: "Nerede İzlenir? (JustWatch)",
+          platformUrl: "https://www.justwatch.com/tr/search?q=Spider-Man%20Into%20the%20Spider-Verse"
         },
         song: {
           title: "Blinding Lights - The Weeknd",
@@ -706,14 +680,14 @@
         }
       },
       moody: {
-                badge: "🌧️ Duygusal & Dalgın Mod",
+        badge: "🌧️ Duygusal & Dalgın Mod",
         title: "İçindeki Hissi Yakalayacak 3 Öneri",
         desc: "Biraz derin, biraz duygusal bir yerdesin; tam o hisse eşlik edecek seçimler hazırladım.",
         movie: {
           title: "La La Land",
           why: "Hayaller, aşk ve hüzün arasındaki o çok tanıdık duyguyu güzel anlatıyor.",
-          platformName: "İzleme Platformlarında Ara",
-          platformUrl: "https://www.justwatch.com/tr/film/asiklar-sehri"
+          platformName: "Nerede İzlenir? (JustWatch)",
+          platformUrl: "https://www.justwatch.com/tr/search?q=La%20La%20Land"
         },
         song: {
           title: "Someone Like You - Adele",
@@ -732,8 +706,8 @@
         movie: {
           title: "Inception",
           why: "Zihin oyunları ve kurgusuyla sonuna kadar dikkatini elinde tutan klasik.",
-          platformName: "İzleme Platformlarında Ara",
-          platformUrl: "https://www.justwatch.com/tr/film/baslangic-2010"
+          platformName: "Nerede İzlenir? (JustWatch)",
+          platformUrl: "https://www.justwatch.com/tr/search?q=Inception"
         },
         song: {
           title: "Bohemian Rhapsody - Queen",
@@ -787,7 +761,7 @@
 
       let bodyHtml = "";
 
-      if (round.type === "choice") {
+      if (round.type === "choice" || round.type === "duel" || round.type === "timed") {
         bodyHtml = `
           <div class="options ${round.twoCol ? "two-col" : ""}">
             ${round.options
@@ -826,22 +800,11 @@
             <button class="catch-btn" id="stop-meter-btn">🛑 Durdur ve Modunu Yakala!</button>
           </div>
         `;
-      } else if (round.type === "timed") {
-        bodyHtml = `
-          <div class="options two-col">
-            ${round.options
-              .map(
-                (o) =>
-                  `<button class="opt-btn" onclick="pickMood('${o.mood}', 'pop')">${o.label}</button>`
-              )
-              .join("")}
-          </div>
-        `;
       }
 
       app.innerHTML = `
         <div class="header-row">
-          <span>Adım ${step + 1} / ${ROUNDS.length}</span>
+          <span>Soru ${step + 1} / ${ROUNDS.length}</span>
           <div class="right-controls">
             ${round.type === "timed" ? `<span class="timer-pill" id="timer-badge">⏳ ${round.seconds} sn</span>` : ""}
             <span class="game-tag">${round.tag}</span>
@@ -863,7 +826,7 @@
         let dir = 1;
         const marker = document.getElementById("meter-marker");
         activeInterval = setInterval(() => {
-          pos += dir * 2.4;
+          pos += dir * 2.5;
           if (pos >= 96) {
             pos = 96;
             dir = -1;
@@ -913,7 +876,7 @@
 
       document.getElementById("app").innerHTML = `
         <div class="header-row">
-          <span>Tamamlandı • 10 / 10</span>
+          <span>Tamamlandı • 7 / 7</span>
           <div class="right-controls">
             <span class="game-tag">✨ Sonuç Hazır</span>
             <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">

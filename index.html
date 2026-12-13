@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Rehberi | Film • Şarkı • Dizi</title>
+  <title>Ruh Hali Oyunları | Film • Şarkı • Dizi</title>
   <style>
     :root {
-      --bg: #121018;
-      --card: #1c1826;
-      --text: #f3effa;
-      --muted: #b5aec7;
-      --accent: #a78bfa;
-      --accent-soft: rgba(167, 139, 250, 0.16);
-      --border: rgba(255, 255, 255, 0.1);
+      --bg1: #141224;
+      --bg2: #241838;
+      --card: rgba(27, 23, 46, 0.9);
+      --card-soft: rgba(255, 255, 255, 0.05);
+      --text: #f7f5ff;
+      --muted: #b8b0d4;
+      --accent: #ff6b9d;
+      --accent2: #64dfdf;
+      --border: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -23,368 +25,679 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #221b33 0%, var(--bg) 65%);
-      color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), #102536);
+      background-size: 240% 240%;
+      animation: bgShift 14s ease infinite;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      line-height: 1.55;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .container {
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 260px;
+      height: 260px;
+      background: #ff6b9d;
+      top: -60px;
+      left: -50px;
+    }
+
+    .orb.two {
+      width: 300px;
+      height: 300px;
+      background: #4ea8de;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -22px) scale(1.12); }
+    }
+
+    .box {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: var(--card);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      animation: cardPop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
-    .top-bar {
+    @keyframes cardPop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 12px;
     }
 
-    .progress-wrap {
+    .right-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-btn:hover, .sound-btn.active {
+      border-color: var(--accent2);
+      color: var(--accent2);
+      background: rgba(100, 223, 223, 0.14);
+    }
+
+    .game-tag {
+      background: rgba(255, 107, 157, 0.16);
+      color: #ff9ebb;
+      border: 1px solid rgba(255, 107, 157, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .timer-pill {
+      background: rgba(100, 223, 223, 0.14);
+      color: var(--accent2);
+      border: 1px solid rgba(100, 223, 223, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .progress {
       width: 100%;
-      height: 7px;
+      height: 8px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
-    .progress-bar {
+    .progress-fill {
       height: 100%;
       width: 10%;
-      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
       transition: width 0.35s ease;
     }
 
     h1 {
       font-size: 1.38rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
       margin-bottom: 18px;
-      font-weight: 650;
     }
 
     .options {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 11px;
     }
 
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.04);
+    @media (min-width: 560px) {
+      .options.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opt-btn {
+      background: var(--card-soft);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 14px 16px;
-      border-radius: 14px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-align: left;
       font-size: 0.96rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .option-btn:hover {
-      background: var(--accent-soft);
+    .opt-btn:hover {
+      background: rgba(255, 107, 157, 0.14);
       border-color: var(--accent);
-      transform: translateX(4px);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
 
-    .result-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      padding: 5px 12px;
+    .opt-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .mystery-card {
+      min-height: 145px;
+      background: linear-gradient(145deg, rgba(255, 107, 157, 0.18), rgba(78, 168, 222, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      color: var(--text);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mystery-card:hover {
+      transform: translateY(-5px) rotate(-1deg);
+      border-color: var(--accent2);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .mystery-card .big-emoji {
+      font-size: 2rem;
+      animation: pulseEmoji 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseEmoji {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .meter-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 28px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+      background: linear-gradient(90deg, #5e60ce, #4ea8de, #64dfdf, #ffbe0b, #ff6b9d);
+      overflow: hidden;
+      margin-bottom: 14px;
     }
 
-    .result-desc {
+    .meter-marker {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 10px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 0 14px #ffffff;
+      left: 0%;
+    }
+
+    .zone-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
+    }
+
+    .catch-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), #ff9e44);
+      color: #161024;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .catch-btn:hover {
+      filter: brightness(1.06);
+      transform: scale(1.01);
+    }
+
+    .catch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .mood-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(100, 223, 223, 0.16);
+      border: 1px solid rgba(100, 223, 223, 0.35);
+      color: var(--accent2);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
     }
 
     .picks {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 13px;
+      margin: 18px 0 22px;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 600px) {
       .picks {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .pick-card {
-      background: rgba(255, 255, 255, 0.04);
+    .pick {
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      animation: cardPop 0.45s ease both;
     }
 
-    .pick-type {
-      font-size: 0.78rem;
+    .pick:nth-child(2) { animation-delay: 0.08s; }
+    .pick:nth-child(3) { animation-delay: 0.16s; }
+
+    .pick-kind {
+      font-size: 0.76rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+      letter-spacing: 0.05em;
+      color: #ff9ebb;
       margin-bottom: 6px;
+    }
+
+    .pick-name {
+      font-size: 1.04rem;
       font-weight: 700;
-    }
-
-    .pick-title {
-      font-size: 1.02rem;
-      font-weight: 650;
       margin-bottom: 6px;
     }
 
-    .pick-note {
+    .pick-why {
       font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.45;
     }
 
-    .action-btn {
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .ext-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .ytm-link {
+      background: rgba(255, 59, 92, 0.18);
+      color: #ff8fa3;
+      border: 1px solid rgba(255, 59, 92, 0.4);
+    }
+
+    .spotify-link {
+      background: rgba(30, 215, 96, 0.16);
+      color: #6ee79c;
+      border: 1px solid rgba(30, 215, 96, 0.38);
+    }
+
+    .platform-link {
+      background: rgba(100, 223, 223, 0.16);
+      color: var(--accent2);
+      border: 1px solid rgba(100, 223, 223, 0.38);
+    }
+
+    .restart-btn {
       background: var(--accent);
-      color: #120e1c;
+      color: #160e20;
       border: none;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 650;
-      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
-    .action-btn:hover {
-      opacity: 0.9;
+    .restart-btn:hover {
+      transform: scale(1.03);
     }
   </style>
 </head>
 <body>
-  <div class="container" id="app"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="box" id="app"></div>
 
   <script>
-    const QUESTIONS = [
+    /* ==========================================================================
+       WEB AUDIO SES EFEKTLERİ
+       ========================================================================== */
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.playPop(520);
+        }
+        return this.enabled;
+      }
+
+      playPop(freq = 440) {
+        if (!this.enabled) return;
+        this.ensureCtx();
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.09);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      playCardFlip() {
+        if (!this.enabled) return;
+        this.ensureCtx();
+        const now = this.ctx.currentTime;
+        [330, 495].forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.06);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+          gain.gain.linearRampToValueAtTime(0.09, now + idx * 0.06 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.14);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.15);
+        });
+      }
+
+      playFanfare() {
+        if (!this.enabled) return;
+        this.ensureCtx();
+        const now = this.ctx.currentTime;
+        const notes = [440, 554.37, 659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          const start = now + i * 0.09;
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.1, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.3);
+        });
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    /* ==========================================================================
+       10 ADIMLIK MİNİ OYUNLAR
+       ========================================================================== */
+    const ROUNDS = [
       {
-        q: "1. Şu an günün hangi saatinde gibi hissediyorsun?",
+        type: "choice",
+        tag: "⚡ Hızlı Karar",
+        q: "1. Şu an modun hangisine daha yakın?",
+        sub: "Çok düşünme, ilk aklına geleni seç.",
+        twoCol: true,
         options: [
-          { text: "A) Sabahın ilk ışıkları ve taze bir kahve", mood: "huzurlu" },
-          { text: "B) Gece yarısı, şehir sustuğunda", mood: "melankolik" },
-          { text: "C) Öğleden sonra, hareketli ve kıpır kıpır", mood: "enerjik" },
-          { text: "D) Akşamüstü, biraz düşünceli ve derin", mood: "gizemli" }
+          { label: "🛋️ Evde battaniye & sakinlik", mood: "chill" },
+          { label: "🕺 Dışarı çıkıp kafa dağıtmak", mood: "hype" },
+          { label: "🌧️ Biraz duygusal & dalgın", mood: "moody" },
+          { label: "🕵️ Gizemli & kafa yoran şeyler", mood: "curious" }
         ]
       },
       {
-        q: "2. Şu an odadaki ışık nasıl olsa daha iyi olurdu?",
-        options: [
-          { text: "A) Yumuşak, sıcak ve loş bir abajur ışığı", mood: "huzurlu" },
-          { text: "B) Yalnızca ekran veya sokak lambasının soluk ışığı", mood: "melankolik" },
-          { text: "C) Aydınlık, canlı ve ferah", mood: "enerjik" },
-          { text: "D) Mavi-mor tonlarda hafif gölgeli", mood: "gizemli" }
+        type: "cards",
+        tag: "🃏 Kart Seçimi",
+        q: "2. Önünde 3 kapalı kart var, hangisini çevirirsin?",
+        sub: "Kartın arkasındaki his senin moduna eklenecek.",
+        cards: [
+          { icon: "🌙", label: "Gece Işığı", text: "Sakin ve yumuşak bir his", mood: "chill" },
+          { icon: "🔥", label: "Kıvılcım", text: "Hareket ve coşku dolu bir his", mood: "hype" },
+          { icon: "🎭", label: "Maske", text: "Biraz hüzünlü ama derin bir his", mood: "moody" }
         ]
       },
       {
-        q: "3. İçinde neye daha çok yer var şu an?",
-        options: [
-          { text: "A) Kabulleniş ve dinginlik", mood: "huzurlu" },
-          { text: "B) Eski anılar ve hafif bir sızı", mood: "melankolik" },
-          { text: "C) Yeni bir şeyler deneme isteği", mood: "enerjik" },
-          { text: "D) Çözülmemiş sorular ve merak", mood: "gizemli" }
+        type: "meter",
+        tag: "🎯 Refleks Oyunu",
+        q: "3. Kayan çizgiyi hangi bölgede yakalamak istersin?",
+        sub: "Çizgi kendi kendine kayıyor; tam sevdiğin yerde 'Durdur!'a bas.",
+        zones: [
+          { label: "Sakin Kıyı", mood: "chill" },
+          { label: "Gizemli Sis", mood: "curious" },
+          { label: "Duygusal Dalga", mood: "moody" },
+          { label: "Tam Gaz Enerji", mood: "hype" }
         ]
       },
       {
-        q: "4. Bir doğa manzarası seçecek olsan hangisi?",
+        type: "choice",
+        tag: "🍕 Keyif Seçimi",
+        q: "4. Şu an canın hangisini çekiyor?",
+        sub: "Tamamen keyfine göre seç.",
+        twoCol: true,
         options: [
-          { text: "A) Sabah sisiyle kaplı sakin bir göl", mood: "huzurlu" },
-          { text: "B) Yağmur altında ıslanan sonbahar ormanı", mood: "melankolik" },
-          { text: "C) Güneşli bir sahil ve köpüklü dalgalar", mood: "enerjik" },
-          { text: "D) Yıldızların altında derin bir okyanus", mood: "gizemli" }
+          { label: "☕ Sıcak kahve ya da bitki çayı", mood: "chill" },
+          { label: "🥤 Buz gibi içecek & atıştırmalık", mood: "hype" },
+          { label: "🍫 Bitter çikolata & sessizlik", mood: "moody" },
+          { label: "🍵 Demli çay & uzun sohbet", mood: "curious" }
         ]
       },
       {
-        q: "5. Şu an bir sohbet mi istersin, sessizlik mi?",
+        type: "timed",
+        tag: "⏱️ 6 Saniye Yarışı",
+        q: "5. Süre bitmeden şu anki enerjini yakala!",
+        sub: "6 saniyen var, moduna uyan butona hemen bas.",
+        seconds: 6,
         options: [
-          { text: "A) Sıcak, yormayan kısa bir sohbet", mood: "huzurlu" },
-          { text: "B) Kendi başıma kalmak, kimseyi yormamak", mood: "melankolik" },
-          { text: "C) Kahkahalı, hızlı akan bir muhabbet", mood: "enerjik" },
-          { text: "D) Derin ve anlamlı tek bir cümle", mood: "gizemli" }
+          { label: "😌 Hiç acelem yok, rahatım", mood: "chill" },
+          { label: "⚡ İçimde kıpır kıpır bir enerji var", mood: "hype" },
+          { label: "🥀 Biraz efkar bastı sanki", mood: "moody" },
+          { label: "🧩 Kafamda bin tane fikir dönüyor", mood: "curious" }
         ]
       },
       {
-        q: "6. Aklında dönüp duran duygu hangisine daha yakın?",
+        type: "choice",
+        tag: "🌆 Ortam Oyunu",
+        q: "6. Şu an hangi ortamda olmak isterdin?",
+        sub: "Gözünü kapat ve en çok çekildiğin yeri seç.",
+        twoCol: false,
         options: [
-          { text: "A) Şükür ve yavaşlama", mood: "huzurlu" },
-          { text: "B) Özlem ve içe dönüş", mood: "melankolik" },
-          { text: "C) Heyecan ve çıkış arayışı", mood: "enerjik" },
-          { text: "D) Şaşkınlık ve sorgulama", mood: "gizemli" }
+          { label: "🏡 Cam kenarında yağmur izlerken sıcak bir oda", mood: "moody" },
+          { label: "🎉 Arkadaşlarla gülüp eğlendiğin kalabalık bir yer", mood: "hype" },
+          { label: "🌿 Sabah güneşi vuran sessiz bir balkon", mood: "chill" },
+          { label: "🌌 Yıldızların altında kimsenin olmadığı bir tepe", mood: "curious" }
         ]
       },
       {
-        q: "7. Şu an bir içecek seçsen hangisi olurdu?",
-        options: [
-          { text: "A) Bitki çayı veya ılık süt", mood: "huzurlu" },
-          { text: "B) Sade filtre kahve", mood: "melankolik" },
-          { text: "C) Soğuk limonata veya buzlu latte", mood: "enerjik" },
-          { text: "D) Siyah çay veya sıcak çikolata", mood: "gizemli" }
+        type: "cards",
+        tag: "🎁 Kutu Açma",
+        q: "7. İçinden bir sürpriz çıkacak; hangi kutuyu açarsın?",
+        sub: "Sezgine güven.",
+        cards: [
+          { icon: "🎧", label: "Kulaklık", text: "Kendine ait küçük bir dünya", mood: "moody" },
+          { icon: "🎟️", label: "Bilet", text: "Yeni bir macera ve hareket", mood: "hype" },
+          { icon: "🔍", label: "Anahtar", text: "Çözülmeyi bekleyen bir sır", mood: "curious" }
         ]
       },
       {
-        q: "8. İdeal planın hangisi olurdu?",
+        type: "choice",
+        tag: "💬 Sosyal Mod",
+        q: "8. Telefonun çalsa hangisi daha çok işine gelir?",
+        sub: "Dürüst ol, kimse görmüyor :)",
+        twoCol: false,
         options: [
-          { text: "A) Battaniyeye sarılıp nefes almak", mood: "huzurlu" },
-          { text: "B) Pencereden dışarıyı izlemek", mood: "melankolik" },
-          { text: "C) Dışarı çıkmak, yürümek, hareket etmek", mood: "enerjik" },
-          { text: "D) Kimsenin bilmediği bir dünyaya dalmak", mood: "gizemli" }
+          { label: "😂 En komik arkadaşından gelen saçma bir video", mood: "hype" },
+          { label: "🫶 Seni anlayan birinden gelen içten bir mesaj", mood: "chill" },
+          { label: "🤔 Kimsenin bilmediği ilginç bir olay anlatan biri", mood: "curious" },
+          { label: "📱 Şimdilik kimse aramasa daha iyi", mood: "moody" }
         ]
       },
       {
-        q: "9. Sana şu an hangi tempoda bir ritim iyi gelir?",
+        type: "choice",
+        tag: "🎬 Hikaye Tarzı",
+        q: "9. İzleyeceğin şeyde seni en çok ne sarar?",
+        sub: "Şu anki kafana göre seç.",
+        twoCol: true,
         options: [
-          { text: "A) Ağır, nefes aldıran, yumuşak", mood: "huzurlu" },
-          { text: "B) Yavaş, hüzünlü ama zarif", mood: "melankolik" },
-          { text: "C) Hızlı, ritmik ve hareketli", mood: "enerjik" },
-          { text: "D) Hipnotik, katmanlı ve yoğun", mood: "gizemli" }
+          { label: "😄 Güldüren ve yormayan akış", mood: "hype" },
+          { label: "💛 Sıcacık, samimi ve rahatlatıcı anlar", mood: "chill" },
+          { label: "😢 Kalbe dokunan, derin duygular", mood: "moody" },
+          { label: "🤯 Ters köşeler ve merak uyandıran gizem", mood: "curious" }
         ]
       },
       {
-        q: "10. Bu anı tek bir kelimeyle özetlesen?",
+        type: "choice",
+        tag: "🏁 Final Turu",
+        q: "10. Günün kalanını tek bir cümleyle özetlesek?",
+        sub: "Son karar, önerilerini belirleyecek!",
+        twoCol: true,
         options: [
-          { text: "A) Dinginlik", mood: "huzurlu" },
-          { text: "B) Hüzzam", mood: "melankolik" },
-          { text: "C) Kıvılcım", mood: "enerjik" },
-          { text: "D) Derinlik", mood: "gizemli" }
+          { label: "☁️ Kafamı boşaltıp dinlenmek istiyorum", mood: "chill" },
+          { label: "🚀 Enerjim yerinde, güzel aksın", mood: "hype" },
+          { label: "🌧️ Biraz kendi halimde takılmalık", mood: "moody" },
+          { label: "🔮 İlginç bir şeyler keşfetmelik", mood: "curious" }
         ]
       }
     ];
 
-    // En beğenilen listelerde öne çıkan klasik ve yüksek puanlı öneriler
-    const PROFILES = {
-      huzurlu: {
-        label: "Dingin & Huzurlu Ruh Hali",
-        desc: "Yumuşak geçişli, ferahlatıcı ve içini yatıştıran bir tondasın.",
-        movie: { title: "Forrest Gump (1994)", note: "IMDb'nin en yüksek puanlı klasiklerinden; sade, sıcak ve umut dolu bir yolculuk." },
-        song: { title: "Imagine — John Lennon", note: "Rolling Stone'un tüm zamanların en iyi şarkıları listesinde üst sıralarda yer alan dingin bir klasik." },
-        show: { title: "Planet Earth: Blue Planet II", note: "Metacritic'te en yüksek puanlanan diziler arasında yer alan nefes kesici doğa belgeseli." }
+    /* ==========================================================================
+       SONUÇLAR (1 FİLM + PLATFORM LİNKİ, 1 ŞARKI + YTM & SPOTİFY, 1 DİZİ)
+       ========================================================================== */
+    const MOOD_RESULTS = {
+      chill: {
+        badge: "😌 Rahat & Sakin Mod",
+        title: "Kafanı Dinlendirecek 3 Öneri",
+        desc: "Şu an seni yormayan, sıcak ve akıcı şeylere iyi geleceğin bir moddasın.",
+        movie: {
+          title: "The Secret Life of Walter Mitty",
+          why: "Sıcacık, ilham veren ve izlerken içini ferahlatan harika bir film.",
+          platformName: "Disney+ / Platformda Aç",
+          platformUrl: "https://www.disneyplus.com/search/The%20Secret%20Life%20of%20Walter%20Mitty"
+        },
+        song: {
+          title: "Viva La Vida — Coldplay",
+          query: "Coldplay Viva La Vida",
+          why: "Herkesin bildiği, hem neşeli hem de hafif hüzünlü o efsane ritim."
+        },
+        series: {
+          title: "Brooklyn Nine-Nine",
+          why: "Kafanı hiç yormadan art arda güldürecek çok keyifli bir dizi."
+        }
       },
-      melankolik: {
-        label: "Melankolik & İçe Dönük Ruh Hali",
-        desc: "Duyguların derininde dolaştığın, estetik ve hüzünlü tonların sana iyi geleceği bir andasın.",
-        movie: { title: "The Shawshank Redemption (1994)", note: "IMDb listelerinin zirvesinde yer alan, sabır ve içsel direncin dokunaklı hikayesi." },
-        song: { title: "A Change Is Gonna Come — Sam Cooke", note: "Rolling Stone'un en iyi şarkılar seçkisinde öne çıkan, derin ve etkileyici bir klasik." },
-        show: { title: "The U.S. and the Holocaust", note: "Metacritic'in en beğenilen yapımlar listesinde yer alan, derinlikli ve çarpıcı belgesel dizi." }
-      },
-      enerjik: {
-        label: "Enerjik & Hareketli Ruh Hali",
-        desc: "Canlı, meraklı ve yüksek tempolu anlatımlara açık bir ruh halindesin.",
-        movie: { title: "The Dark Knight (2008)", note: "IMDb'nin en beğenilen filmleri arasında yer alan, temposu hiç düşmeyen ikonik yapım." },
-        song: { title: "Smells Like Teen Spirit — Nirvana", note: "Rolling Stone'un tüm zamanların en iyi şarkıları listesinde yer alan yüksek enerjili marş." },
-        show: { title: "The Office (UK)", note: "Metacritic'in tüm zamanların en iyi dizileri listesinde öne çıkan keskin mizahlı klasik." }
-      },
-      gizemli: {
-        label: "Gizemli & Derin Ruh Hali",
-        desc: "Katmanlı hikayelere, sorgulamaya ve yoğun atmosfere çekildiğin bir zihin halindesin.",
-        movie: { title: "12 Angry Men (1957)", note: "IMDb ve sinema çevrelerinin en çok övdüğü, kapalı mekanda geçen gerilim ve mantık şaheseri." },
-        song: { title: "What's Going On — Marvin Gaye", note: "Rolling Stone listelerinde zirveye oynayan, katmanlı ve düşündürücü bir başyapıt." },
-        show: { title: "O.J.: Made in America", note: "Metacritic'in en yüksek puanlı dizileri arasında yer alan, derinlikli ve sürükleyici inceleme." }
-      }
-    };
-
-    let currentIndex = 0;
-    let scores = { huzurlu: 0, melankolik: 0, enerjik: 0, gizemli: 0 };
-
-    function renderQuestion() {
-      const item = QUESTIONS[currentIndex];
-      const progress = ((currentIndex + 1) / QUESTIONS.length) * 100;
-
-      document.getElementById("app").innerHTML = `
-        <div class="top-bar">
-          <span>Soru ${currentIndex + 1} / ${QUESTIONS.length}</span>
-          <span>Ruh Hali Analizi</span>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-bar" style="width: ${progress}%"></div>
-        </div>
-        <h1>${item.q}</h1>
-        <div class="options">
-          ${item.options
-            .map(
-              (opt) =>
-                `<button class="option-btn" onclick="selectOption('${opt.mood}')">${opt.text}</button>`
-            )
-            .join("")}
-        </div>
-      `;
-    }
-
-    function selectOption(mood) {
-      scores[mood] += 1;
-      currentIndex += 1;
-
-      if (currentIndex < QUESTIONS.length) {
-        renderQuestion();
-      } else {
-        renderResult();
-      }
-    }
-
-    function getTopMood() {
-      return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
-    }
-
-    function renderResult() {
-      const topMood = getTopMood();
-      const profile = PROFILES[topMood];
-
-      document.getElementById("app").innerHTML = `
-        <div class="result-badge">${profile.label}</div>
-        <h1>Senin İçin Seçilen 3 Öneri</h1>
-        <p class="result-desc">${profile.desc}</p>
-
-        <div class="picks">
-          <div class="pick-card">
-            <div class="pick-type">🎬 1 Film</div>
-            <div class="pick-title">${profile.movie.title}</div>
-            <p class="pick-note">${profile.movie.note}</p>
-          </div>
-
-          <div class="pick-card">
-            <div class="pick-type">🎵 1 Şarkı</div>
-            <div class="pick-title">${profile.song.title}</div>
-            <p class="pick-note">${profile.song.note}</p>
-          </div>
-
-          <div class="pick-card">
-            <div class="pick-type">📺 1 Dizi</div>
-            <div class="pick-title">${profile.show.title}</div>
-            <p class="pick-note">${profile.show.note}</p>
-          </div>
-        </div>
-
-        <button class="action-btn" onclick="restart()">Testi Tekrar Çöz</button>
-      `;
-    }
-
-    function restart() {
-      currentIndex = 0;
-      scores = { huzurlu: 0, melankolik: 0, enerjik: 0, gizemli: 0 };
-      renderQuestion();
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
+      hype: {
+        badge: "🔥 Enerjik & Hareketli Mod",
+        title: "Modunu Daha da Yükseltecek 3 Öneri",
+        desc: "Enerjin yüksek; tempoyu koruyacak, heyecanlı ve akıcı şeyler tam senlik.",
+        movie: {
+          title: "Spider-Man: Into the Spider-Verse",
+          why: "Ren

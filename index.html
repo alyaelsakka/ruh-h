@@ -3,39 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Oyunları | 7 Soru • 5 Oyun</title>
+  <title>Ruh Hali Arcade | 7 Mini Oyun • Film, Şarkı & Dizi</title>
   <style>
     :root {
-      --bg1: #141224;
-      --bg2: #241838;
-      --card: rgba(27, 23, 46, 0.92);
-      --card-soft: rgba(255, 255, 255, 0.05);
+      --bg1: #0f1021;
+      --bg2: #1c1635;
+      --card: rgba(23, 21, 44, 0.94);
+      --soft: rgba(255, 255, 255, 0.06);
       --text: #f7f5ff;
-      --muted: #b8b0d4;
+      --muted: #b4add1;
       --accent: #ff6b9d;
       --accent2: #64dfdf;
-      --border: rgba(255, 255, 255, 0.12);
+      --gold: #ffbe0b;
+      --border: rgba(255, 255, 255, 0.13);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      background: linear-gradient(135deg, var(--bg1), var(--bg2), #102536);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), #0f2537);
       background-size: 240% 240%;
       animation: bgShift 14s ease infinite;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      overflow-x: hidden;
-      position: relative;
+      padding: 14px;
     }
 
     @keyframes bgShift {
@@ -44,61 +39,21 @@
       100% { background-position: 0% 50%; }
     }
 
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(70px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.45;
-      animation: floatOrb 9s ease-in-out infinite alternate;
-    }
-
-    .orb.one {
-      width: 260px;
-      height: 260px;
-      background: #ff6b9d;
-      top: -60px;
-      left: -50px;
-    }
-
-    .orb.two {
-      width: 300px;
-      height: 300px;
-      background: #4ea8de;
-      bottom: -80px;
-      right: -60px;
-      animation-delay: -3s;
-    }
-
-    @keyframes floatOrb {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(28px, -22px) scale(1.12); }
-    }
-
     .box {
-      position: relative;
-      z-index: 2;
       width: 100%;
       max-width: 720px;
       background: var(--card);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 26px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-      animation: cardPop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.35s ease;
     }
 
-    @keyframes cardPop {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .header-row {
@@ -106,9 +61,9 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -117,24 +72,6 @@
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-    }
-
-    .sound-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sound-btn:hover, .sound-btn.active {
-      border-color: var(--accent2);
-      color: var(--accent2);
-      background: rgba(100, 223, 223, 0.14);
     }
 
     .game-tag {
@@ -147,14 +84,21 @@
       font-size: 0.76rem;
     }
 
-    .timer-pill {
-      background: rgba(100, 223, 223, 0.14);
-      color: var(--accent2);
-      border: 1px solid rgba(100, 223, 223, 0.3);
-      padding: 4px 11px;
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
       border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 700;
-      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .sound-btn.active {
+      border-color: var(--accent2);
+      color: var(--accent2);
+      background: rgba(100, 223, 223, 0.14);
     }
 
     .progress {
@@ -163,169 +107,215 @@
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .progress-fill {
       height: 100%;
-      width: 14%;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       transition: width 0.35s ease;
     }
 
     h1 {
-      font-size: 1.38rem;
-      line-height: 1.35;
-      margin-bottom: 8px;
+      font-size: 1.32rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
     }
 
     .sub {
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
     }
 
-    .options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
+    .game-stage {
+      background: rgba(10, 10, 22, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    @media (min-width: 560px) {
-      .options.two-col {
-        grid-template-columns: 1fr 1fr;
-      }
+    canvas {
+      border-radius: 12px;
+      background: #090a16;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: 100%;
+      display: block;
     }
 
-    .opt-btn {
-      background: var(--card-soft);
+    .ctrl-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 15px 16px;
-      border-radius: 16px;
-      text-align: left;
-      font-size: 0.96rem;
-      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
-    .opt-btn:hover {
-      background: rgba(255, 107, 157, 0.14);
-      border-color: var(--accent);
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    .ctrl-btn:hover {
+      background: rgba(100, 223, 223, 0.18);
+      border-color: var(--accent2);
     }
 
-    .opt-btn:active {
-      transform: scale(0.98);
+    .ctrl-btn:active {
+      transform: scale(0.95);
     }
 
-    .cards-grid {
+    .primary-btn {
+      background: linear-gradient(90deg, var(--accent), #ff9e44);
+      color: #161024;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Wordle Stilleri */
+    .wordle-board {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wordle-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 6px;
+      grid-template-columns: repeat(5, 44px);
+      gap: 6px;
     }
 
-    @media (max-width: 480px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
+    .w-cell {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    .mystery-card {
-      min-height: 140px;
-      background: linear-gradient(145deg, rgba(255, 107, 157, 0.18), rgba(78, 168, 222, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
+    .w-cell.correct { background: #2ec4b6; color: #09131a; border-color: #2ec4b6; }
+    .w-cell.present { background: #ffbe0b; color: #191304; border-color: #ffbe0b; }
+    .w-cell.absent { background: #2b2d42; color: #8d99ae; border-color: #2b2d42; }
+
+    .kb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      max-width: 460px;
+    }
+
+    .kb-key {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      padding: 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
+    }
+
+    /* Mayın Tarlası & Hafıza Kartları */
+    .grid-4x4 {
+      display: grid;
+      grid-template-columns: repeat(4, 62px);
+      gap: 8px;
+    }
+
+    .tile-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(255, 107, 157, 0.18), rgba(100, 223, 223, 0.14));
+      color: var(--text);
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .tile-btn.revealed {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent2);
+      cursor: default;
+    }
+
+    /* 2048 Mini */
+    .grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .cell-2048 {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 8px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .mystery-card:hover {
-      transform: translateY(-5px) rotate(-1deg);
-      border-color: var(--accent2);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .mystery-card .big-emoji {
-      font-size: 2rem;
-      animation: pulseEmoji 2s infinite ease-in-out;
-    }
-
-    @keyframes pulseEmoji {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-
-    .meter-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    .meter-track {
-      position: relative;
-      height: 28px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #5e60ce, #4ea8de, #64dfdf, #ffbe0b, #ff6b9d);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .meter-marker {
-      position: absolute;
-      top: -4px;
-      bottom: -4px;
-      width: 10px;
-      background: #ffffff;
-      border-radius: 999px;
-      box-shadow: 0 0 14px #ffffff;
-      left: 0%;
-    }
-
-    .zone-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .catch-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(90deg, var(--accent), #ff9e44);
-      color: #161024;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 4px;
+    }
+
+    /* Simon Says */
+    .simon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 110px);
+      gap: 12px;
+    }
+
+    .simon-pad {
+      height: 92px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.2s ease;
+      opacity: 0.72;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .catch-btn:hover {
-      filter: brightness(1.06);
-      transform: scale(1.01);
+    .simon-pad.lit {
+      opacity: 1;
+      transform: scale(1.05);
+      box-shadow: 0 0 24px currentColor;
     }
 
-    .catch-btn:active {
-      transform: scale(0.98);
-    }
-
+    /* Final Öneri Kartları */
     .mood-pill {
       display: inline-block;
       padding: 6px 14px;
@@ -342,47 +332,41 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 13px;
-      margin: 18px 0 22px;
+      margin: 16px 0 20px;
     }
 
     @media (min-width: 600px) {
-      .picks {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .picks { grid-template-columns: repeat(3, 1fr); }
     }
 
     .pick {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      animation: cardPop 0.45s ease both;
     }
 
-    .pick:nth-child(2) { animation-delay: 0.08s; }
-    .pick:nth-child(3) { animation-delay: 0.16s; }
-
     .pick-kind {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #ff9ebb;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .pick-name {
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .pick-why {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.45;
     }
@@ -391,7 +375,6 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      margin-top: 6px;
     }
 
     .ext-link {
@@ -400,56 +383,22 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      padding: 8px 11px;
-      border-radius: 11px;
-      font-size: 0.81rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
       font-weight: 700;
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .ext-link:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-    }
-
-    .ytm-link {
-      background: rgba(255, 59, 92, 0.18);
-      color: #ff8fa3;
-      border: 1px solid rgba(255, 59, 92, 0.4);
-    }
-
-    .spotify-link {
-      background: rgba(30, 215, 96, 0.16);
-      color: #6ee79c;
-      border: 1px solid rgba(30, 215, 96, 0.38);
-    }
-
-    .platform-link {
-      background: rgba(100, 223, 223, 0.16);
-      color: var(--accent2);
-      border: 1px solid rgba(100, 223, 223, 0.38);
-    }
-
-    .restart-btn {
-      background: var(--accent);
-      color: #160e20;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 13px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
       transition: transform 0.15s ease;
     }
 
-    .restart-btn:hover {
-      transform: scale(1.03);
-    }
+    .ext-link:hover { transform: translateY(-1px); }
+
+    .ytm-link { background: rgba(255, 59, 92, 0.18); color: #ff8fa3; border: 1px solid rgba(255, 59, 92, 0.4); }
+    .spotify-link { background: rgba(30, 215, 96, 0.16); color: #6ee79c; border: 1px solid rgba(30, 215, 96, 0.38); }
+    .imdb-link { background: rgba(245, 197, 24, 0.18); color: #ffd644; border: 1px solid rgba(245, 197, 24, 0.42); }
+    .watch-link { background: rgba(100, 223, 223, 0.16); color: var(--accent2); border: 1px solid rgba(100, 223, 223, 0.38); }
   </style>
 </head>
 <body>
-  <div class="orb one"></div>
-  <div class="orb two"></div>
   <div class="box" id="app"></div>
 
   <script>
@@ -458,183 +407,85 @@
         this.ctx = null;
         this.enabled = true;
       }
-
-      ensureCtx() {
+      ensure() {
         if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
         }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
       }
-
       toggle() {
         this.enabled = !this.enabled;
-        if (this.enabled) {
-          this.playPop(520);
-        }
+        if (this.enabled) this.tone(520, 0.08);
         return this.enabled;
       }
-
-      playPop(freq = 440) {
+      tone(freq = 440, dur = 0.1, type = "sine") {
         if (!this.enabled) return;
-        this.ensureCtx();
+        this.ensure();
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "sine";
+        const g = this.ctx.createGain();
+        osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.09);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.09, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.13);
+        osc.stop(now + dur + 0.02);
       }
-
-      playCardFlip() {
-        if (!this.enabled) return;
-        this.ensureCtx();
-        const now = this.ctx.currentTime;
-        [330, 495].forEach((f, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(f, now + idx * 0.06);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
-          gain.gain.linearRampToValueAtTime(0.09, now + idx * 0.06 + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.14);
-
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.06);
-          osc.stop(now + idx * 0.06 + 0.15);
-        });
-      }
-
-      playFanfare() {
-        if (!this.enabled) return;
-        this.ensureCtx();
-        const now = this.ctx.currentTime;
-        const notes = [440, 554.37, 659.25, 880];
-        notes.forEach((freq, i) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "triangle";
-          const start = now + i * 0.09;
-          osc.frequency.setValueAtTime(freq, start);
-
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.linearRampToValueAtTime(0.1, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
-
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(start);
-          osc.stop(start + 0.3);
+      win() {
+        [440, 554, 659, 880].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 0.22, "triangle"), i * 85);
         });
       }
     }
 
     const sfx = new SoundFX();
 
-    /* 7 Soru ve 5 Farklı Oyun Türü:
-       1) choice (Şıklı seçim)
-       2) cards (Kapalı kart açma)
-       3) meter (Kayan çizgi durdurma)
-       4) timed (6 saniye hızlı seçim)
-       5) duel (İki şıklı hızlı ikilem)
-    */
-    const ROUNDS = [
+    const GAMES = [
       {
-        type: "choice",
-        tag: "Oyun 1/5 • Şıklı Seçim",
-        q: "1. Şu an modun hangisine daha yakın?",
-        sub: "İlk aklına gelen şıkkı seç.",
-        twoCol: true,
-        options: [
-          { label: "A) Evde battaniye & sakinlik", mood: "chill" },
-          { label: "B) Dışarı çıkıp kafa dağıtmak", mood: "hype" },
-          { label: "C) Biraz duygusal & dalgın", mood: "moody" },
-          { label: "D) Gizemli & kafa yoran şeyler", mood: "curious" }
-        ]
+        id: "tetris",
+        tag: "Oyun 1/7 • Tetris Mod Blokları",
+        title: "1. Düşen Blokları İstediğin Moda Yerleştir!",
+        sub: "4 mod sütunundan birine (😌 Sakin, 🔥 Enerjik, 🌧️ Duygusal, 🕵️ Gizemli) 3 blok indir."
       },
       {
-        type: "cards",
-        tag: "Oyun 2/5 • Kart Açma",
-        q: "2. Önünde 3 kapalı kart var, hangisini çevirirsin?",
-        sub: "Kartın arkasındaki his moduna eklenecek.",
-        cards: [
-          { icon: "🌙", label: "Gece Işığı", text: "Sakin ve yumuşak", mood: "chill" },
-          { icon: "🔥", label: "Kıvılcım", text: "Hareket ve coşku", mood: "hype" },
-          { icon: "🎭", label: "Maske", text: "Duygusal ve derin", mood: "moody" }
-        ]
+        id: "wordle",
+        tag: "Oyun 2/7 • Wordle His Kelimesi",
+        title: "2. 5 Harfli Ruh Hali Kelimesini Bul!",
+        sub: "Aklındaki mod kelimesini seçip tahmin et: Yeşil doğru yer, sarı yanlış yer."
       },
       {
-        type: "meter",
-        tag: "Oyun 3/5 • Çizgi Yakalama",
-        q: "3. Şu anki enerjin hangi dalgada akıyor?",
-        sub: "Kayan çizgiyi istediğin modda yakalamak için 'Durdur!'a bas.",
-        zones: [
-          { label: "Sakin", mood: "chill" },
-          { label: "Gizem", mood: "curious" },
-          { label: "Duygusal", mood: "moody" },
-          { label: "Enerjik", mood: "hype" }
-        ]
+        id: "mines",
+        tag: "Oyun 3/7 • Mayın Tarlası",
+        title: "3. Mayına Basmadan 3 Güvenli Kare Aç!",
+        sub: "Karelerin altında 😌 🔥 🌧️ 🕵️ mod simgeleri veya 💣 mayın gizli."
       },
       {
-        type: "timed",
-        tag: "Oyun 4/5 • 6 Saniye Yarışı",
-        q: "4. Süre bitmeden şu anki hissine bas!",
-        sub: "6 saniyen var, en yakın şıkkı hemen seç.",
-        seconds: 6,
-        options: [
-          { label: "A) Rahatım, acelem yok", mood: "chill" },
-          { label: "B) Enerjim yüksek, kıpır kıpırım", mood: "hype" },
-          { label: "C) Biraz efkarlıyım", mood: "moody" },
-          { label: "D) Meraklıyım, yeni şeyler arıyorum", mood: "curious" }
-        ]
+        id: "memory",
+        tag: "Oyun 4/7 • Kart Eşleştirme",
+        title: "4. İlk Eşleşen Ruh Hali Çiftini Yakala!",
+        sub: "Kapalı kartları çevir; ilk eşleştirdiğin çift o anki moduna puan ekler."
       },
       {
-        type: "duel",
-        tag: "Oyun 5/5 • İki Şıklı İkilem",
-        q: "5. Şu an hangisi sana daha iyi gelir?",
-        sub: "İki seçenekten birini seç.",
-        twoCol: true,
-        options: [
-          { label: "A) Sıcak bir içecek & sessiz bir köşe", mood: "chill" },
-          { label: "B) Hareketli müzik & yüksek tempo", mood: "hype" }
-        ]
+        id: "flappy",
+        tag: "Oyun 5/7 • Flappy Mood",
+        title: "5. Işık Küresini İstediğin Mod Kapısından Geçir!",
+        sub: "Zıplat butonuna (veya ekrana) basarak istediğin mod geçidinden uç."
       },
       {
-        type: "cards",
-        tag: "Oyun 2/5 • Sürpriz Kutu",
-        q: "6. Şu an hangi sürpriz kutuyu açarsın?",
-        sub: "Sezgine göre birini seç.",
-        cards: [
-          { icon: "🎧", label: "Kulaklık", text: "Kendi dünyan", mood: "moody" },
-          { icon: "🎟️", label: "Bilet", text: "Yeni rota", mood: "hype" },
-          { icon: "🔍", label: "Anahtar", text: "Gizli ipucu", mood: "curious" }
-        ]
+        id: "g2048",
+        tag: "Oyun 6/7 • 2048 His Birleştirme",
+        title: "6. Aynı His Taşlarını Birleştir!",
+        sub: "Yön tuşlarıyla taşları kaydır; ilk birleştirdiğin seviye-4 taş modunu belirler."
       },
       {
-        type: "choice",
-        tag: "Oyun 1/5 • Akşam Planı",
-        q: "7. Bugün vaktini en çok nasıl geçirmek istersin?",
-        sub: "Şıkların arasından sana en yakın olanı seç.",
-        twoCol: true,
-        options: [
-          { label: "A) Kahve/çay alıp uzanmak ve dinlenmek", mood: "chill" },
-          { label: "B) Dışarı çıkmak veya hareketli bir şey yapmak", mood: "hype" },
-          { label: "C) Kendi halimde müzik dinleyip kafa dinlemek", mood: "moody" },
-          { label: "D) Gizemli/sürükleyici bir hikayeye dalmak", mood: "curious" }
-        ]
+        id: "simon",
+        tag: "Oyun 7/7 • Simon Ritim Hafızası",
+        title: "7. Yanan Mod Işıklarını Sırasıyla Tekrarla!",
+        sub: "3 adımlı ışık sırasını izle ve aynı sırayla basarak sonucu aç."
       }
     ];
 
@@ -642,32 +493,34 @@
       chill: {
         badge: "😌 Rahat & Sakin Mod",
         title: "Kafanı Dinlendirecek 3 Öneri",
-        desc: "Şu an seni yormayan, sıcak ve akıcı şeylere iyi geleceğin bir moddasın.",
+        desc: "Oyunlarda en çok sakin ve huzurlu enerjiyi topladın. Seni yormayacak harika seçimler:",
         movie: {
           title: "The Secret Life of Walter Mitty",
-          why: "Sıcacık, ilham veren ve izlerken içini ferahlatan harika bir film.",
-          platformName: "Nerede İzlenir? (JustWatch)",
-          platformUrl: "https://www.justwatch.com/tr/search?q=The%20Secret%20Life%20of%20Walter%20Mitty"
+          why: "Sıcacık atmosferi ve müzikleriyle izlerken içini ferahlatan harika bir film.",
+          imdbUrl: "https://www.imdb.com/find/?q=The%20Secret%20Life%20of%20Walter%20Mitty",
+          watchUrl: "https://www.google.com/search?q=The+Secret+Life+of+Walter+Mitty+nerede+izlenir",
+          trailerUrl: "https://www.youtube.com/results?search_query=The+Secret+Life+of+Walter+Mitty+fragman"
         },
         song: {
           title: "Viva La Vida - Coldplay",
           query: "Coldplay Viva La Vida",
-          why: "Herkesin bildiği, hem neşeli hem de hafif hüzünlü o efsane ritim."
+          why: "Herkesin bildiği, hem huzurlu hem de hafif hüzünlü o efsane ritim."
         },
         series: {
           title: "Brooklyn Nine-Nine",
-          why: "Kafanı hiç yormadan art arda güldürecek çok keyifli bir dizi."
+          why: "Kafanı hiç yormadan art arda güldürecek çok keyifli bir komedi dizisi."
         }
       },
       hype: {
         badge: "🔥 Enerjik & Hareketli Mod",
         title: "Modunu Daha da Yükseltecek 3 Öneri",
-        desc: "Enerjin yüksek; tempoyu koruyacak, heyecanlı ve akıcı şeyler tam senlik.",
+        desc: "Oyunlarda tempon yüksekti! Enerjini koruyacak akıcı ve heyecanlı öneriler:",
         movie: {
           title: "Spider-Man: Into the Spider-Verse",
           why: "Renkleri, müzikleri ve temposuyla ekran başından kalktırmayan bir film.",
-          platformName: "Nerede İzlenir? (JustWatch)",
-          platformUrl: "https://www.justwatch.com/tr/search?q=Spider-Man%20Into%20the%20Spider-Verse"
+          imdbUrl: "https://www.imdb.com/find/?q=Spider-Man%20Into%20the%20Spider-Verse",
+          watchUrl: "https://www.google.com/search?q=Spider-Man+Into+the+Spider-Verse+nerede+izlenir",
+          trailerUrl: "https://www.youtube.com/results?search_query=Spider-Man+Into+the+Spider-Verse+fragman"
         },
         song: {
           title: "Blinding Lights - The Weeknd",
@@ -682,12 +535,13 @@
       moody: {
         badge: "🌧️ Duygusal & Dalgın Mod",
         title: "İçindeki Hissi Yakalayacak 3 Öneri",
-        desc: "Biraz derin, biraz duygusal bir yerdesin; tam o hisse eşlik edecek seçimler hazırladım.",
+        desc: "Biraz derin ve duygusal bir yerdesin; tam o hisse eşlik edecek seçimler:",
         movie: {
           title: "La La Land",
           why: "Hayaller, aşk ve hüzün arasındaki o çok tanıdık duyguyu güzel anlatıyor.",
-          platformName: "Nerede İzlenir? (JustWatch)",
-          platformUrl: "https://www.justwatch.com/tr/search?q=La%20La%20Land"
+          imdbUrl: "https://www.imdb.com/find/?q=La%20La%20Land",
+          watchUrl: "https://www.google.com/search?q=La+La+Land+nerede+izlenir",
+          trailerUrl: "https://www.youtube.com/results?search_query=La+La+Land+fragman"
         },
         song: {
           title: "Someone Like You - Adele",
@@ -702,12 +556,13 @@
       curious: {
         badge: "🕵️ Meraklı & Gizemli Mod",
         title: "Kafanı Saracak 3 Öneri",
-        desc: "Sıradan şeyler yerine merak uyandıran, sürükleyici hikayelere açıksın.",
+        desc: "Merak duygun ön planda! Sürükleyici ve gizemli hikayeler tam senlik:",
         movie: {
           title: "Inception",
           why: "Zihin oyunları ve kurgusuyla sonuna kadar dikkatini elinde tutan klasik.",
-          platformName: "Nerede İzlenir? (JustWatch)",
-          platformUrl: "https://www.justwatch.com/tr/search?q=Inception"
+          imdbUrl: "https://www.imdb.com/find/?q=Inception",
+          watchUrl: "https://www.google.com/search?q=Inception+nerede+izlenir",
+          trailerUrl: "https://www.youtube.com/results?search_query=Inception+fragman"
         },
         song: {
           title: "Bohemian Rhapsody - Queen",
@@ -723,151 +578,505 @@
 
     let step = 0;
     let scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
-    let activeInterval = null;
+    let cleanupFn = null;
 
-    function clearTimers() {
-      if (activeInterval) clearInterval(activeInterval);
-      activeInterval = null;
-    }
-
-    function pickMood(mood, soundType = "pop") {
-      clearTimers();
-      if (soundType === "card") sfx.playCardFlip();
-      else sfx.playPop(460);
-
-      scores[mood] += 1;
-      step += 1;
-      if (step < ROUNDS.length) {
-        renderRound();
-      } else {
-        renderFinal();
-      }
+    function addPointAndNext(mood) {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      sfx.tone(580, 0.12, "triangle");
+      scores[mood] = (scores[mood] || 0) + 1;
+      step++;
+      if (step < GAMES.length) renderStep();
+      else renderFinal();
     }
 
     function toggleSound() {
-      const isOn = sfx.toggle();
-      const btn = document.getElementById("sound-btn");
-      if (btn) {
-        btn.textContent = isOn ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
-        btn.classList.toggle("active", isOn);
+      const on = sfx.toggle();
+      const b = document.getElementById("sound-btn");
+      if (b) {
+        b.textContent = on ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
+        b.classList.toggle("active", on);
       }
     }
 
-    function renderRound() {
-      clearTimers();
-      const round = ROUNDS[step];
-      const pct = ((step + 1) / ROUNDS.length) * 100;
+    function renderStep() {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      const g = GAMES[step];
+      const pct = ((step + 1) / GAMES.length) * 100;
       const app = document.getElementById("app");
-
-      let bodyHtml = "";
-
-      if (round.type === "choice" || round.type === "duel" || round.type === "timed") {
-        bodyHtml = `
-          <div class="options ${round.twoCol ? "two-col" : ""}">
-            ${round.options
-              .map(
-                (o) =>
-                  `<button class="opt-btn" onclick="pickMood('${o.mood}', 'pop')">${o.label}</button>`
-              )
-              .join("")}
-          </div>
-        `;
-      } else if (round.type === "cards") {
-        bodyHtml = `
-          <div class="cards-grid">
-            ${round.cards
-              .map(
-                (c) => `
-                  <button class="mystery-card" onclick="pickMood('${c.mood}', 'card')">
-                    <span class="big-emoji">${c.icon}</span>
-                    <strong>${c.label}</strong>
-                    <span style="font-size:0.8rem;color:var(--muted);">${c.text}</span>
-                  </button>
-                `
-              )
-              .join("")}
-          </div>
-        `;
-      } else if (round.type === "meter") {
-        bodyHtml = `
-          <div class="meter-box">
-            <div class="zone-labels">
-              ${round.zones.map((z) => `<span>${z.label}</span>`).join("")}
-            </div>
-            <div class="meter-track">
-              <div class="meter-marker" id="meter-marker"></div>
-            </div>
-            <button class="catch-btn" id="stop-meter-btn">🛑 Durdur ve Modunu Yakala!</button>
-          </div>
-        `;
-      }
 
       app.innerHTML = `
         <div class="header-row">
-          <span>Soru ${step + 1} / ${ROUNDS.length}</span>
+          <span>Aşama ${step + 1} / ${GAMES.length}</span>
           <div class="right-controls">
-            ${round.type === "timed" ? `<span class="timer-pill" id="timer-badge">⏳ ${round.seconds} sn</span>` : ""}
-            <span class="game-tag">${round.tag}</span>
+            <span class="game-tag">${g.tag}</span>
             <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
               ${sfx.enabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı"}
             </button>
           </div>
         </div>
-        <div class="progress">
-          <div class="progress-fill" style="width:${pct}%"></div>
-        </div>
-        <h1>${round.q}</h1>
-        <p class="sub">${round.sub}</p>
-        ${bodyHtml}
+        <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <h1>${g.title}</h1>
+        <p class="sub">${g.sub}</p>
+        <div class="game-stage" id="stage"></div>
       `;
 
-      if (round.type === "meter") {
-        let pos = 0;
-        let dir = 1;
-        const marker = document.getElementById("meter-marker");
-        activeInterval = setInterval(() => {
-          pos += dir * 2.5;
-          if (pos >= 96) {
-            pos = 96;
-            dir = -1;
-          } else if (pos <= 0) {
-            pos = 0;
-            dir = 1;
-          }
-          if (marker) marker.style.left = pos + "%";
-        }, 20);
-
-        document.getElementById("stop-meter-btn").onclick = () => {
-          const idx = Math.min(
-            round.zones.length - 1,
-            Math.floor((pos / 100) * round.zones.length)
-          );
-          pickMood(round.zones[idx].mood, "card");
-        };
-      }
-
-      if (round.type === "timed") {
-        let left = round.seconds;
-        const badge = document.getElementById("timer-badge");
-        activeInterval = setInterval(() => {
-          left -= 1;
-          if (badge) badge.textContent = `⏳ ${Math.max(0, left)} sn`;
-          if (left <= 0) {
-            const randomOpt = round.options[Math.floor(Math.random() * round.options.length)];
-            pickMood(randomOpt.mood, "pop");
-          }
-        }, 1000);
-      }
+      const stage = document.getElementById("stage");
+      if (g.id === "tetris") initTetris(stage);
+      else if (g.id === "wordle") initWordle(stage);
+      else if (g.id === "mines") initMines(stage);
+      else if (g.id === "memory") initMemory(stage);
+      else if (g.id === "flappy") initFlappy(stage);
+      else if (g.id === "g2048") init2048(stage);
+      else if (g.id === "simon") initSimon(stage);
     }
 
+    /* ---------------- 1. TETRIS MOD BLOKLARI ---------------- */
+    function initTetris(stage) {
+      const cols = [
+        { mood: "chill", label: "😌 Sakin", color: "#4ea8de" },
+        { mood: "hype", label: "🔥 Enerji", color: "#ff6b9d" },
+        { mood: "moody", label: "🌧️ Duygu", color: "#9b5de5" },
+        { mood: "curious", label: "🕵️ Gizem", color: "#00bbf9" }
+      ];
+      stage.innerHTML = `
+        <canvas id="tetris-cv" width="320" height="250"></canvas>
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="t-left">⬅️ Sol</button>
+          <button class="ctrl-btn" id="t-drop">⬇️ Hızlı İndir</button>
+          <button class="ctrl-btn" id="t-right">➡️ Sağ</button>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="t-info">Yerleşen Blok: 0 / 3</div>
+      `;
+      const cv = document.getElementById("tetris-cv");
+      const ctx = cv.getContext("2d");
+      const colW = 80;
+      const grid = [0, 0, 0, 0];
+      const landedMoods = [];
+      let curCol = 1;
+      let curY = 10;
+      let curColor = cols[1].color;
+
+      function spawn() {
+        curCol = Math.floor(Math.random() * 4);
+        curY = 10;
+        curColor = cols[Math.floor(Math.random() * 4)].color;
+      }
+
+      function landBlock() {
+        sfx.tone(360, 0.08);
+        grid[curCol]++;
+        landedMoods.push(cols[curCol].mood);
+        document.getElementById("t-info").textContent = `Yerleşen Blok: ${landedMoods.length} / 3`;
+        if (landedMoods.length >= 3) {
+          const counts = {};
+          landedMoods.forEach(m => counts[m] = (counts[m] || 0) + 1);
+          const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+          setTimeout(() => addPointAndNext(best), 250);
+        } else {
+          spawn();
+        }
+      }
+
+      document.getElementById("t-left").onclick = () => { if (curCol > 0) { curCol--; sfx.tone(420, 0.04); } };
+      document.getElementById("t-right").onclick = () => { if (curCol < 3) { curCol++; sfx.tone(420, 0.04); } };
+      document.getElementById("t-drop").onclick = () => { landBlock(); };
+
+      const timer = setInterval(() => {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (let i = 0; i < 4; i++) {
+          ctx.strokeStyle = "rgba(255,255,255,0.08)";
+          ctx.strokeRect(i * colW, 0, colW, 210);
+          ctx.fillStyle = "rgba(255,255,255,0.08)";
+          ctx.fillRect(i * colW + 2, 212, colW - 4, 34);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(cols[i].label, i * colW + colW / 2, 233);
+
+          for (let b = 0; b < grid[i]; b++) {
+            ctx.fillStyle = cols[i].color;
+            ctx.fillRect(i * colW + 8, 210 - (b + 1) * 32, colW - 16, 28);
+          }
+        }
+        const floorY = 210 - (grid[curCol] + 1) * 32;
+        curY += 3.2;
+        ctx.fillStyle = curColor;
+        ctx.fillRect(curCol * colW + 8, Math.min(curY, floorY), colW - 16, 28);
+        if (curY >= floorY) landBlock();
+      }, 30);
+
+      cleanupFn = () => clearInterval(timer);
+    }
+
+    /* ---------------- 2. WORDLE HİS KELİMESİ ---------------- */
+    function initWordle(stage) {
+      const bank = [
+        { word: "HUZUR", mood: "chill", hint: "Sakinlik & dinginlik" },
+        { word: "COŞKU", mood: "hype", hint: "Yüksek enerji & neşe" },
+        { word: "HÜZÜN", mood: "moody", hint: "Duygusal derinlik" },
+        { word: "GİZEM", mood: "curious", hint: "Merak & bilinmezlik" }
+      ];
+      let chosen = bank[0];
+      let guesses = [];
+      let current = "";
+      const letters = ["H", "U", "Z", "R", "C", "O", "Ş", "K", "Ü", "N", "G", "İ", "E", "M"];
+
+      stage.innerHTML = `
+        <div class="ctrl-row" id="w-presets">
+          ${bank.map((b, i) => `<button class="ctrl-btn" data-idx="${i}">${b.word} (${b.hint})</button>`).join("")}
+        </div>
+        <div class="wordle-board" id="w-board"></div>
+        <div class="kb-grid" id="w-kb"></div>
+      `;
+
+      function drawBoard() {
+        const board = document.getElementById("w-board");
+        board.innerHTML = "";
+        for (let r = 0; r < 3; r++) {
+          const row = document.createElement("div");
+          row.className = "wordle-row";
+          const g = guesses[r] || (r === guesses.length ? current : "");
+          for (let c = 0; c < 5; c++) {
+            const cell = document.createElement("div");
+            cell.className = "w-cell";
+            const ch = g[c] || "";
+            cell.textContent = ch;
+            if (guesses[r]) {
+              if (ch === chosen.word[c]) cell.classList.add("correct");
+              else if (chosen.word.includes(ch)) cell.classList.add("present");
+              else cell.classList.add("absent");
+            }
+            row.appendChild(cell);
+          }
+          board.appendChild(row);
+        }
+      }
+
+      document.querySelectorAll("#w-presets button").forEach(btn => {
+        btn.onclick = () => {
+          chosen = bank[Number(btn.dataset.idx)];
+          guesses = [chosen.word];
+          drawBoard();
+          setTimeout(() => addPointAndNext(chosen.mood), 450);
+        };
+      });
+
+      const kb = document.getElementById("w-kb");
+      letters.forEach(l => {
+        const k = document.createElement("button");
+        k.className = "kb-key";
+        k.textContent = l;
+        k.onclick = () => {
+          if (current.length < 5) {
+            current += l;
+            sfx.tone(480, 0.04);
+            drawBoard();
+            if (current.length === 5) {
+              guesses.push(current);
+              const match = bank.find(b => b.word === current);
+              current = "";
+              drawBoard();
+              if (match) {
+                setTimeout(() => addPointAndNext(match.mood), 450);
+              } else if (guesses.length >= 3) {
+                setTimeout(() => addPointAndNext(chosen.mood), 450);
+              }
+            }
+          }
+        };
+        kb.appendChild(k);
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "kb-key";
+      delBtn.textContent = "⌫ Sil";
+      delBtn.onclick = () => { current = current.slice(0, -1); drawBoard(); };
+      kb.appendChild(delBtn);
+
+      drawBoard();
+    }
+
+    /* ---------------- 3. MAYIN TARLASI ---------------- */
+    function initMines(stage) {
+      const pool = [
+        { icon: "😌", mood: "chill" },
+        { icon: "🔥", mood: "hype" },
+        { icon: "🌧️", mood: "moody" },
+        { icon: "🕵️", mood: "curious" }
+      ];
+      const items = [];
+      for (let i = 0; i < 13; i++) items.push(pool[i % 4]);
+      for (let i = 0; i < 3; i++) items.push({ icon: "💣", bomb: true });
+      items.sort(() => Math.random() - 0.5);
+
+      let opened = [];
+      stage.innerHTML = `
+        <div class="grid-4x4" id="mine-grid"></div>
+        <div id="mine-status" style="font-size:0.84rem;color:var(--muted);">Açılan Güvenli Kare: 0 / 3</div>
+      `;
+      const gridEl = document.getElementById("mine-grid");
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tile-btn";
+        btn.textContent = "?";
+        btn.onclick = () => {
+          if (btn.classList.contains("revealed")) return;
+          btn.classList.add("revealed");
+          btn.textContent = item.icon;
+          if (item.bomb) {
+            sfx.tone(160, 0.25, "sawtooth");
+            document.getElementById("mine-status").textContent = "💥 Mayına denk geldin! Yeni tur açılıyor...";
+            setTimeout(() => initMines(stage), 650);
+            return;
+          }
+          sfx.tone(540, 0.07);
+          opened.push(item.mood);
+          document.getElementById("mine-status").textContent = `Açılan Güvenli Kare: ${opened.length} / 3`;
+          if (opened.length >= 3) {
+            const counts = {};
+            opened.forEach(m => counts[m] = (counts[m] || 0) + 1);
+            const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+            setTimeout(() => addPointAndNext(best), 350);
+          }
+        };
+        gridEl.appendChild(btn);
+      });
+    }
+
+    /* ---------------- 4. HAFIZA KARTLARI (MEMORY) ---------------- */
+    function initMemory(stage) {
+      const pairs = [
+        { icon: "😌", mood: "chill" },
+        { icon: "🔥", mood: "hype" },
+        { icon: "🌧️", mood: "moody" },
+        { icon: "🕵️", mood: "curious" },
+        { icon: "😌", mood: "chill" },
+        { icon: "🔥", mood: "hype" },
+        { icon: "🌧️", mood: "moody" },
+        { icon: "🕵️", mood: "curious" }
+      ].sort(() => Math.random() - 0.5);
+
+      let flipped = [];
+      let lock = false;
+
+      stage.innerHTML = `<div class="grid-4x4" id="mem-grid"></div>`;
+      const gridEl = document.getElementById("mem-grid");
+
+      pairs.forEach((card, i) => {
+        const btn = document.createElement("button");
+        btn.className = "tile-btn";
+        btn.textContent = "🎴";
+        btn.onclick = () => {
+          if (lock || btn.classList.contains("revealed")) return;
+          btn.classList.add("revealed");
+          btn.textContent = card.icon;
+          sfx.tone(460, 0.06);
+          flipped.push({ btn, card });
+
+          if (flipped.length === 2) {
+            lock = true;
+            const [a, b] = flipped;
+            if (a.card.mood === b.card.mood) {
+              setTimeout(() => addPointAndNext(a.card.mood), 400);
+            } else {
+              setTimeout(() => {
+                a.btn.classList.remove("revealed");
+                b.btn.classList.remove("revealed");
+                a.btn.textContent = "🎴";
+                b.btn.textContent = "🎴";
+                flipped = [];
+                lock = false;
+              }, 600);
+            }
+          }
+        };
+        gridEl.appendChild(btn);
+      });
+    }
+
+    /* ---------------- 5. FLAPPY MOOD ---------------- */
+    function initFlappy(stage) {
+      const gates = [
+        { label: "😌 Sakin", mood: "chill", y1: 0, y2: 65, color: "#4ea8de" },
+        { label: "🔥 Enerji", mood: "hype", y1: 65, y2: 130, color: "#ff6b9d" },
+        { label: "🌧️ Duygu", mood: "moody", y1: 130, y2: 195, color: "#9b5de5" },
+        { label: "🕵️ Gizem", mood: "curious", y1: 195, y2: 260, color: "#00bbf9" }
+      ];
+      stage.innerHTML = `
+        <canvas id="flappy-cv" width="360" height="260"></canvas>
+        <button class="primary-btn" id="flap-btn">🪽 Zıplat!</button>
+      `;
+      const cv = document.getElementById("flappy-cv");
+      const ctx = cv.getContext("2d");
+      let birdY = 120;
+      let vel = 0;
+      let gateX = 330;
+
+      function flap() {
+        vel = -4.6;
+        sfx.tone(520, 0.05);
+      }
+      document.getElementById("flap-btn").onclick = flap;
+      cv.onclick = flap;
+
+      const timer = setInterval(() => {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        vel += 0.24;
+        birdY = Math.max(12, Math.min(248, birdY + vel));
+        gateX -= 2.2;
+
+        gates.forEach(g => {
+          ctx.fillStyle = g.color + "33";
+          ctx.fillRect(gateX - 55, g.y1, 55, g.y2 - g.y1);
+          ctx.strokeStyle = g.color;
+          ctx.strokeRect(gateX - 55, g.y1, 55, g.y2 - g.y1);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillText(g.label, gateX - 50, (g.y1 + g.y2) / 2 + 4);
+        });
+
+        ctx.beginPath();
+        ctx.arc(70, birdY, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffbe0b";
+        ctx.fill();
+
+        if (gateX - 55 <= 75) {
+          const hit = gates.find(g => birdY >= g.y1 && birdY <= g.y2) || gates[0];
+          clearInterval(timer);
+          addPointAndNext(hit.mood);
+        }
+      }, 25);
+
+      cleanupFn = () => clearInterval(timer);
+    }
+
+    /* ---------------- 6. 2048 HİS BİRLEŞTİRME ---------------- */
+    function init2048(stage) {
+      const types = [
+        { icon: "😌", name: "Sakin", mood: "chill" },
+        { icon: "🔥", name: "Enerji", mood: "hype" },
+        { icon: "🌧️", name: "Duygu", mood: "moody" },
+        { icon: "🕵️", name: "Gizem", mood: "curious" }
+      ];
+      let cells = [
+        { ...types[0], lvl: 2 }, { ...types[0], lvl: 2 }, { ...types[1], lvl: 2 },
+        { ...types[1], lvl: 2 }, null, { ...types[2], lvl: 2 },
+        { ...types[2], lvl: 2 }, { ...types[3], lvl: 2 }, { ...types[3], lvl: 2 }
+      ];
+
+      stage.innerHTML = `
+        <div class="grid-3x3" id="g2048-grid"></div>
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="m-left">⬅️ Sola Kaydır</button>
+          <button class="ctrl-btn" id="m-right">➡️ Sağa Kaydır</button>
+        </div>
+      `;
+
+      function renderGrid() {
+        const g = document.getElementById("g2048-grid");
+        g.innerHTML = "";
+        cells.forEach(c => {
+          const d = document.createElement("div");
+          d.className = "cell-2048";
+          if (c) {
+            d.style.background = c.lvl >= 4 ? "rgba(100,223,223,0.28)" : "rgba(255,255,255,0.1)";
+            d.innerHTML = `<span style="font-size:1.3rem;">${c.icon}</span><span>${c.name} x${c.lvl}</span>`;
+          }
+          g.appendChild(d);
+        });
+      }
+
+      function slide(dir) {
+        sfx.tone(420, 0.06);
+        let winnerMood = null;
+        for (let r = 0; r < 3; r++) {
+          const row = [cells[r * 3], cells[r * 3 + 1], cells[r * 3 + 2]].filter(Boolean);
+          if (row.length >= 2 && row[0].mood === row[1].mood) {
+            row[0] = { ...row[0], lvl: row[0].lvl * 2 };
+            row.splice(1, 1);
+            winnerMood = row[0].mood;
+          }
+          while (row.length < 3) dir === "left" ? row.push(null) : row.unshift(null);
+          cells[r * 3] = row[0];
+          cells[r * 3 + 1] = row[1];
+          cells[r * 3 + 2] = row[2];
+        }
+        renderGrid();
+        if (winnerMood) setTimeout(() => addPointAndNext(winnerMood), 400);
+      }
+
+      document.getElementById("m-left").onclick = () => slide("left");
+      document.getElementById("m-right").onclick = () => slide("right");
+      renderGrid();
+    }
+
+    /* ---------------- 7. SIMON RİTİM HAFIZASI ---------------- */
+    function initSimon(stage) {
+      const pads = [
+        { label: "😌 Sakin", mood: "chill", color: "#4ea8de", freq: 330 },
+        { label: "🔥 Enerji", mood: "hype", color: "#ff6b9d", freq: 440 },
+        { label: "🌧️ Duygu", mood: "moody", color: "#9b5de5", freq: 523 },
+        { label: "🕵️ Gizem", mood: "curious", color: "#00bbf9", freq: 659 }
+      ];
+      const seq = [
+        Math.floor(Math.random() * 4),
+        Math.floor(Math.random() * 4),
+        Math.floor(Math.random() * 4)
+      ];
+      let userSeq = [];
+      let playing = true;
+
+      stage.innerHTML = `
+        <div class="simon-grid" id="simon-box">
+          ${pads.map((p, i) => `<button class="simon-pad" data-i="${i}" style="background:${p.color};color:${p.color};"><span style="color:#fff;">${p.label}</span></button>`).join("")}
+        </div>
+        <div id="simon-msg" style="font-size:0.84rem;color:var(--muted);">Işık sırasını izle...</div>
+      `;
+
+      const padEls = document.querySelectorAll(".simon-pad");
+
+      function flash(idx) {
+        const el = padEls[idx];
+        el.classList.add("lit");
+        sfx.tone(pads[idx].freq, 0.18);
+        setTimeout(() => el.classList.remove("lit"), 320);
+      }
+
+      seq.forEach((idx, stepIdx) => {
+        setTimeout(() => {
+          flash(idx);
+          if (stepIdx === seq.length - 1) {
+            setTimeout(() => {
+              playing = false;
+              document.getElementById("simon-msg").textContent = "Şimdi aynı sırayla bas! (0 / 3)";
+            }, 400);
+          }
+        }, 500 + stepIdx * 550);
+      });
+
+      padEls.forEach(el => {
+        el.onclick = () => {
+          if (playing) return;
+          const idx = Number(el.dataset.i);
+          flash(idx);
+          userSeq.push(idx);
+          document.getElementById("simon-msg").textContent = `İlerleme: ${userSeq.length} / 3`;
+          if (userSeq.length >= 3) {
+            playing = true;
+            setTimeout(() => addPointAndNext(pads[idx].mood), 350);
+          }
+        };
+      });
+    }
+
+    /* ---------------- FINAL SONUÇ EKRANI ---------------- */
     function getWinnerMood() {
       return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
     }
 
     function renderFinal() {
-      clearTimers();
-      sfx.playFanfare();
-
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      sfx.win();
       const moodKey = getWinnerMood();
       const data = MOOD_RESULTS[moodKey];
       const encodedSong = encodeURIComponent(data.song.query);
@@ -876,7 +1085,7 @@
 
       document.getElementById("app").innerHTML = `
         <div class="header-row">
-          <span>Tamamlandı • 7 / 7</span>
+          <span>Tamamlandı • 7 / 7 Oyun</span>
           <div class="right-controls">
             <span class="game-tag">✨ Sonuç Hazır</span>
             <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
@@ -884,9 +1093,7 @@
             </button>
           </div>
         </div>
-        <div class="progress">
-          <div class="progress-fill" style="width:100%"></div>
-        </div>
+        <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
         <div class="mood-pill">${data.badge}</div>
         <h1>${data.title}</h1>
         <p class="sub">${data.desc}</p>
@@ -899,8 +1106,14 @@
               <p class="pick-why">${data.movie.why}</p>
             </div>
             <div class="link-group">
-              <a class="ext-link platform-link" href="${data.movie.platformUrl}" target="_blank" rel="noopener noreferrer">
-                ▶ ${data.movie.platformName}
+              <a class="ext-link imdb-link" href="${data.movie.imdbUrl}" target="_blank" rel="noopener noreferrer">
+                ⭐ IMDb Sayfası
+              </a>
+              <a class="ext-link watch-link" href="${data.movie.watchUrl}" target="_blank" rel="noopener noreferrer">
+                📺 Nerede İzlenir?
+              </a>
+              <a class="ext-link ytm-link" href="${data.movie.trailerUrl}" target="_blank" rel="noopener noreferrer">
+                ▶ Fragmanı İzle
               </a>
             </div>
           </div>
@@ -930,19 +1143,18 @@
           </div>
         </div>
 
-        <button class="restart-btn" onclick="restartAll()">🔄 Oyunları Tekrar Oyna</button>
+        <button class="primary-btn" onclick="restartAll()">🔄 7 Oyunu Tekrar Oyna</button>
       `;
     }
 
     function restartAll() {
-      clearTimers();
-      sfx.playPop(500);
+      sfx.tone(500, 0.08);
       step = 0;
       scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
-      renderRound();
+      renderStep();
     }
 
-    renderRound();
+    renderStep();
   </script>
 </body>
 </html>

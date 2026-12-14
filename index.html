@@ -8,14 +8,12 @@
     :root {
       --bg1: #0f1021;
       --bg2: #1c1635;
-      --card: rgba(23, 21, 44, 0.94);
-      --soft: rgba(255, 255, 255, 0.06);
+      --card: rgba(23, 21, 44, 0.96);
       --text: #f7f5ff;
       --muted: #b4add1;
       --accent: #ff6b9d;
       --accent2: #64dfdf;
-      --gold: #ffbe0b;
-      --border: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
@@ -25,35 +23,20 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background: linear-gradient(135deg, var(--bg1), var(--bg2), #0f2537);
-      background-size: 240% 240%;
-      animation: bgShift 14s ease infinite;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
 
-    @keyframes bgShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
     .box {
       width: 100%;
       max-width: 740px;
       background: var(--card);
-      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
-      animation: popIn 0.35s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
     .header-row {
@@ -113,23 +96,14 @@
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
-    h1 {
-      font-size: 1.32rem;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
+    h1 { font-size: 1.3rem; line-height: 1.3; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
 
     .game-stage {
-      background: rgba(10, 10, 22, 0.65);
+      background: rgba(10, 10, 22, 0.72);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -164,15 +138,12 @@
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.2s ease;
     }
 
     .ctrl-btn:hover {
       background: rgba(100, 223, 223, 0.18);
       border-color: var(--accent2);
     }
-
-    .ctrl-btn:active { transform: scale(0.95); }
 
     .primary-btn {
       background: linear-gradient(90deg, var(--accent), #ff9e44);
@@ -232,7 +203,7 @@
       height: 62px;
       border-radius: 13px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      background: linear-gradient(145deg, rgba(255, 107, 157, 0.18), rgba(100, 223, 223, 0.14));
+      background: rgba(255, 107, 157, 0.16);
       color: var(--text);
       font-size: 1.45rem;
       font-weight: 800;
@@ -240,7 +211,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease;
     }
     .tile-btn.revealed {
       background: rgba(255, 255, 255, 0.08);
@@ -281,12 +251,11 @@
       font-size: 0.9rem;
       cursor: pointer;
       opacity: 0.72;
-      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .simon-pad.lit {
       opacity: 1;
       transform: scale(1.05);
-      box-shadow: 0 0 24px currentColor;
     }
 
     .mood-pill {
@@ -332,11 +301,7 @@
       margin-bottom: 5px;
     }
 
-    .pick-name {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .pick-name { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; }
 
     .pick-synopsis {
       font-size: 0.82rem;
@@ -349,11 +314,7 @@
       line-height: 1.4;
     }
 
-    .pick-why {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .pick-why { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 
     .link-group { display: flex; flex-direction: column; gap: 7px; }
     .ext-link {
@@ -366,10 +327,7 @@
       border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 700;
-      transition: transform 0.15s ease;
     }
-    .ext-link:hover { transform: translateY(-1px); }
-
     .ytm-link { background: rgba(255, 59, 92, 0.18); color: #ff8fa3; border: 1px solid rgba(255, 59, 92, 0.4); }
     .spotify-link { background: rgba(30, 215, 96, 0.16); color: #6ee79c; border: 1px solid rgba(30, 215, 96, 0.38); }
     .imdb-link { background: rgba(245, 197, 24, 0.18); color: #ffd644; border: 1px solid rgba(245, 197, 24, 0.42); }
@@ -386,11 +344,13 @@
         this.enabled = true;
       }
       ensure() {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AC();
-        }
-        if (this.ctx.state === "suspended") this.ctx.resume();
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        } catch (_) {}
       }
       toggle() {
         this.enabled = !this.enabled;
@@ -400,22 +360,25 @@
       tone(freq = 440, dur = 0.1, type = "sine") {
         if (!this.enabled) return;
         this.ensure();
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.09, now + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(g);
-        g.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.08, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (_) {}
       }
       win() {
         [440, 554, 659, 880].forEach((f, i) => {
-          setTimeout(() => this.tone(f, 0.22, "triangle"), i * 85);
+          setTimeout(() => this.tone(f, 0.2, "triangle"), i * 85);
         });
       }
     }
@@ -656,9 +619,8 @@
         const baseM = m.movieBase[i % m.movieBase.length];
         const themeM = m.movieThemes[Math.floor(i / m.movieBase.length) % m.movieThemes.length];
         const cycleM = Math.floor(i / m.movieBase.length) + 1;
-        const mTitle = cycleM === 1 ? baseM[0] : `${baseM[0]} (${themeM} Seçkisi #${cycleM})`;
         movies.push({
-          title: mTitle,
+          title: cycleM === 1 ? baseM[0] : `${baseM[0]} (${themeM} Seçkisi #${cycleM})`,
           searchName: baseM[0],
           synopsis: baseM[1],
           why: `${baseM[2]} (${themeM} tonu)`
@@ -667,9 +629,8 @@
         const baseS = m.songBase[i % m.songBase.length];
         const tagS = m.songTags[Math.floor(i / m.songBase.length) % m.songTags.length];
         const cycleS = Math.floor(i / m.songBase.length) + 1;
-        const sTitle = cycleS === 1 ? baseS[0] : `${baseS[0]} • ${tagS} #${cycleS}`;
         songs.push({
-          title: sTitle,
+          title: cycleS === 1 ? baseS[0] : `${baseS[0]} • ${tagS} #${cycleS}`,
           query: baseS[1],
           why: `${baseS[2]} (${tagS})`
         });
@@ -677,9 +638,8 @@
         const baseD = m.seriesBase[i % m.seriesBase.length];
         const tagD = m.seriesTags[Math.floor(i / m.seriesBase.length) % m.seriesTags.length];
         const cycleD = Math.floor(i / m.seriesBase.length) + 1;
-        const dTitle = cycleD === 1 ? baseD[0] : `${baseD[0]} (${tagD} Seçkisi #${cycleD})`;
         series.push({
-          title: dTitle,
+          title: cycleD === 1 ? baseD[0] : `${baseD[0]} (${tagD} Seçkisi #${cycleD})`,
           synopsis: baseD[1],
           why: `${baseD[2]} (${tagD})`
         });
@@ -695,8 +655,11 @@
       curious: build100Pool("curious")
     };
 
-    const SEEN_KEY = "arcade_seen_picks_v1";
-    let seenPicks = JSON.parse(localStorage.getItem(SEEN_KEY) || '{"movies":[],"songs":[],"series":[]}');
+    const SEEN_KEY = "arcade_seen_picks_v2";
+    let seenPicks = { movies: [], songs: [], series: [] };
+    try {
+      seenPicks = JSON.parse(localStorage.getItem(SEEN_KEY) || '{"movies":[],"songs":[],"series":[]}');
+    } catch (_) {}
 
     function pickFreshItem(list, seenList) {
       const unseen = list.filter(item => !seenList.includes(item.title));
@@ -704,7 +667,9 @@
       const chosen = source[Math.floor(Math.random() * source.length)];
       seenList.push(chosen.title);
       if (seenList.length > 250) seenList.splice(0, seenList.length - 250);
-      localStorage.setItem(SEEN_KEY, JSON.stringify(seenPicks));
+      try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify(seenPicks));
+      } catch (_) {}
       return chosen;
     }
 
@@ -915,7 +880,7 @@
           chosen = bank[Number(btn.dataset.idx)];
           guesses = [chosen.word];
           drawBoard();
-          setTimeout(() => addPointAndNext(chosen.mood), 450);
+          setTimeout(() => addPointAndNext(chosen.mood), 400);
         };
       });
 
@@ -935,8 +900,8 @@
               const match = bank.find(b => b.word === current);
               current = "";
               drawBoard();
-              if (match) setTimeout(() => addPointAndNext(match.mood), 450);
-              else if (guesses.length >= 3) setTimeout(() => addPointAndNext(chosen.mood), 450);
+              if (match) setTimeout(() => addPointAndNext(match.mood), 400);
+              else if (guesses.length >= 3) setTimeout(() => addPointAndNext(chosen.mood), 400);
             }
           }
         };
@@ -981,7 +946,7 @@
           if (item.bomb) {
             sfx.tone(160, 0.25, "sawtooth");
             document.getElementById("mine-status").textContent = "💥 Mayına bastın! Yeni tur...";
-            setTimeout(() => initMines(stage), 600);
+            setTimeout(() => initMines(stage), 550);
             return;
           }
           sfx.tone(540, 0.07);
@@ -1031,7 +996,7 @@
             lock = true;
             const [a, b] = flipped;
             if (a.card.mood === b.card.mood) {
-              setTimeout(() => addPointAndNext(a.card.mood), 400);
+              setTimeout(() => addPointAndNext(a.card.mood), 380);
             } else {
               setTimeout(() => {
                 a.btn.classList.remove("revealed");
@@ -1040,7 +1005,7 @@
                 b.btn.textContent = "🎴";
                 flipped = [];
                 lock = false;
-              }, 600);
+              }, 550);
             }
           }
         };
@@ -1172,7 +1137,7 @@
         }
 
         renderGrid();
-        if (mergedMood) setTimeout(() => addPointAndNext(mergedMood), 450);
+        if (mergedMood) setTimeout(() => addPointAndNext(mergedMood), 400);
       }
 
       document.getElementById("m-left").onclick = () => slide("left");
@@ -1198,7 +1163,7 @@
 
       stage.innerHTML = `
         <div class="simon-grid" id="simon-box">
-          ${pads.map((p, i) => `<button class="simon-pad" data-i="${i}" style="background:${p.color};color:${p.color};"><span style="color:#fff;">${p.label}</span></button>`).join("")}
+          ${pads.map((p, i) => `<button class="simon-pad" data-i="${i}" style="background:${p.color};"><span style="color:#fff;">${p.label}</span></button>`).join("")}
         </div>
         <div id="simon-msg" style="font-size:0.84rem;color:var(--muted);">Işık sırasını izle...</div>
       `;

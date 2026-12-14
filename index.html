@@ -187,7 +187,6 @@
       cursor: pointer;
     }
 
-    /* Wordle Stilleri */
     .wordle-board {
       display: flex;
       flex-direction: column;
@@ -236,7 +235,6 @@
       cursor: pointer;
     }
 
-    /* Mayın Tarlası & Hafıza Kartları */
     .grid-4x4 {
       display: grid;
       grid-template-columns: repeat(4, 62px);
@@ -265,10 +263,9 @@
       cursor: default;
     }
 
-    /* 2048 Mini */
     .grid-3x3 {
       display: grid;
-      grid-template-columns: repeat(3, 76px);
+      grid-template-columns: repeat(3, 82px);
       gap: 8px;
       background: rgba(255, 255, 255, 0.05);
       padding: 10px;
@@ -276,8 +273,8 @@
     }
 
     .cell-2048 {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.07);
       display: flex;
@@ -285,12 +282,11 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-align: center;
       padding: 4px;
     }
 
-    /* Simon Says */
     .simon-grid {
       display: grid;
       grid-template-columns: repeat(2, 110px);
@@ -315,7 +311,6 @@
       box-shadow: 0 0 24px currentColor;
     }
 
-    /* Final Öneri Kartları */
     .mood-pill {
       display: inline-block;
       padding: 6px 14px;
@@ -449,7 +444,7 @@
         id: "tetris",
         tag: "Oyun 1/7 • Tetris Mod Blokları",
         title: "1. Düşen Blokları İstediğin Moda Yerleştir!",
-        sub: "4 mod sütunundan birine (😌 Sakin, 🔥 Enerjik, 🌧️ Duygusal, 🕵️ Gizemli) 3 blok indir."
+        sub: "4 mod sütunundan birine (😌 Sakin, 🔥 Enerji, 🌧️ Duygu, 🕵️ Gizem) 3 blok indir."
       },
       {
         id: "wordle",
@@ -478,8 +473,8 @@
       {
         id: "g2048",
         tag: "Oyun 6/7 • 2048 His Birleştirme",
-        title: "6. Aynı His Taşlarını Birleştir!",
-        sub: "Yön tuşlarıyla taşları kaydır; ilk birleştirdiğin seviye-4 taş modunu belirler."
+        title: "6. Aynı His Taşlarını Kaydırıp Birleştir!",
+        sub: "Sola/sağa kaydırarak aynı mod taşlarını yan yana getir ve birleştir."
       },
       {
         id: "simon",
@@ -579,8 +574,11 @@
     let step = 0;
     let scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
     let cleanupFn = null;
+    let isTransitioning = false;
 
     function addPointAndNext(mood) {
+      if (isTransitioning) return;
+      isTransitioning = true;
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       sfx.tone(580, 0.12, "triangle");
       scores[mood] = (scores[mood] || 0) + 1;
@@ -600,6 +598,7 @@
 
     function renderStep() {
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      isTransitioning = false;
       const g = GAMES[step];
       const pct = ((step + 1) / GAMES.length) * 100;
       const app = document.getElementById("app");
@@ -653,35 +652,51 @@
       const grid = [0, 0, 0, 0];
       const landedMoods = [];
       let curCol = 1;
-      let curY = 10;
+      let curY = -28;
       let curColor = cols[1].color;
+      let timer = null;
 
       function spawn() {
         curCol = Math.floor(Math.random() * 4);
-        curY = 10;
+        curY = -28;
         curColor = cols[Math.floor(Math.random() * 4)].color;
       }
 
+      function finishTetris() {
+        if (timer) { clearInterval(timer); timer = null; }
+        const counts = {};
+        landedMoods.forEach(m => counts[m] = (counts[m] || 0) + 1);
+        const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+        setTimeout(() => addPointAndNext(best), 250);
+      }
+
       function landBlock() {
+        if (isTransitioning) return;
         sfx.tone(360, 0.08);
-        grid[curCol]++;
+        grid[curCol] = Math.min(4, grid[curCol] + 1);
         landedMoods.push(cols[curCol].mood);
-        document.getElementById("t-info").textContent = `Yerleşen Blok: ${landedMoods.length} / 3`;
+        const infoEl = document.getElementById("t-info");
+        if (infoEl) infoEl.textContent = `Yerleşen Blok: ${landedMoods.length} / 3`;
+
         if (landedMoods.length >= 3) {
-          const counts = {};
-          landedMoods.forEach(m => counts[m] = (counts[m] || 0) + 1);
-          const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-          setTimeout(() => addPointAndNext(best), 250);
+          finishTetris();
         } else {
           spawn();
         }
       }
 
-      document.getElementById("t-left").onclick = () => { if (curCol > 0) { curCol--; sfx.tone(420, 0.04); } };
-      document.getElementById("t-right").onclick = () => { if (curCol < 3) { curCol++; sfx.tone(420, 0.04); } };
-      document.getElementById("t-drop").onclick = () => { landBlock(); };
+      document.getElementById("t-left").onclick = () => {
+        if (curCol > 0) { curCol--; sfx.tone(420, 0.04); }
+      };
+      document.getElementById("t-right").onclick = () => {
+        if (curCol < 3) { curCol++; sfx.tone(420, 0.04); }
+      };
+      document.getElementById("t-drop").onclick = () => {
+        landBlock();
+      };
 
-      const timer = setInterval(() => {
+      timer = setInterval(() => {
+        if (isTransitioning) return;
         ctx.clearRect(0, 0, cv.width, cv.height);
         for (let i = 0; i < 4; i++) {
           ctx.strokeStyle = "rgba(255,255,255,0.08)";
@@ -699,22 +714,25 @@
           }
         }
         const floorY = 210 - (grid[curCol] + 1) * 32;
-        curY += 3.2;
+        curY += 1.6;
         ctx.fillStyle = curColor;
         ctx.fillRect(curCol * colW + 8, Math.min(curY, floorY), colW - 16, 28);
-        if (curY >= floorY) landBlock();
+
+        if (curY >= floorY) {
+          landBlock();
+        }
       }, 30);
 
-      cleanupFn = () => clearInterval(timer);
+      cleanupFn = () => { if (timer) clearInterval(timer); };
     }
 
     /* ---------------- 2. WORDLE HİS KELİMESİ ---------------- */
     function initWordle(stage) {
       const bank = [
-        { word: "HUZUR", mood: "chill", hint: "Sakinlik & dinginlik" },
-        { word: "COŞKU", mood: "hype", hint: "Yüksek enerji & neşe" },
-        { word: "HÜZÜN", mood: "moody", hint: "Duygusal derinlik" },
-        { word: "GİZEM", mood: "curious", hint: "Merak & bilinmezlik" }
+        { word: "HUZUR", mood: "chill", hint: "Sakinlik" },
+        { word: "COŞKU", mood: "hype", hint: "Enerji" },
+        { word: "HÜZÜN", mood: "moody", hint: "Duygu" },
+        { word: "GİZEM", mood: "curious", hint: "Gizem" }
       ];
       let chosen = bank[0];
       let guesses = [];
@@ -731,6 +749,7 @@
 
       function drawBoard() {
         const board = document.getElementById("w-board");
+        if (!board) return;
         board.innerHTML = "";
         for (let r = 0; r < 3; r++) {
           const row = document.createElement("div");
@@ -754,6 +773,7 @@
 
       document.querySelectorAll("#w-presets button").forEach(btn => {
         btn.onclick = () => {
+          if (isTransitioning) return;
           chosen = bank[Number(btn.dataset.idx)];
           guesses = [chosen.word];
           drawBoard();
@@ -767,6 +787,7 @@
         k.className = "kb-key";
         k.textContent = l;
         k.onclick = () => {
+          if (isTransitioning) return;
           if (current.length < 5) {
             current += l;
             sfx.tone(480, 0.04);
@@ -815,18 +836,18 @@
         <div id="mine-status" style="font-size:0.84rem;color:var(--muted);">Açılan Güvenli Kare: 0 / 3</div>
       `;
       const gridEl = document.getElementById("mine-grid");
-      items.forEach((item, idx) => {
+      items.forEach((item) => {
         const btn = document.createElement("button");
         btn.className = "tile-btn";
         btn.textContent = "?";
         btn.onclick = () => {
-          if (btn.classList.contains("revealed")) return;
+          if (isTransitioning || btn.classList.contains("revealed")) return;
           btn.classList.add("revealed");
           btn.textContent = item.icon;
           if (item.bomb) {
             sfx.tone(160, 0.25, "sawtooth");
-            document.getElementById("mine-status").textContent = "💥 Mayına denk geldin! Yeni tur açılıyor...";
-            setTimeout(() => initMines(stage), 650);
+            document.getElementById("mine-status").textContent = "💥 Mayına bastın! Yeni tur...";
+            setTimeout(() => initMines(stage), 600);
             return;
           }
           sfx.tone(540, 0.07);
@@ -862,12 +883,12 @@
       stage.innerHTML = `<div class="grid-4x4" id="mem-grid"></div>`;
       const gridEl = document.getElementById("mem-grid");
 
-      pairs.forEach((card, i) => {
+      pairs.forEach((card) => {
         const btn = document.createElement("button");
         btn.className = "tile-btn";
         btn.textContent = "🎴";
         btn.onclick = () => {
-          if (lock || btn.classList.contains("revealed")) return;
+          if (isTransitioning || lock || btn.classList.contains("revealed")) return;
           btn.classList.add("revealed");
           btn.textContent = card.icon;
           sfx.tone(460, 0.06);
@@ -910,20 +931,21 @@
       const ctx = cv.getContext("2d");
       let birdY = 120;
       let vel = 0;
-      let gateX = 330;
+      let gateX = 340;
 
       function flap() {
-        vel = -4.6;
+        vel = -4.2;
         sfx.tone(520, 0.05);
       }
       document.getElementById("flap-btn").onclick = flap;
       cv.onclick = flap;
 
       const timer = setInterval(() => {
+        if (isTransitioning) return;
         ctx.clearRect(0, 0, cv.width, cv.height);
-        vel += 0.24;
+        vel += 0.22;
         birdY = Math.max(12, Math.min(248, birdY + vel));
-        gateX -= 2.2;
+        gateX -= 1.8;
 
         gates.forEach(g => {
           ctx.fillStyle = g.color + "33";
@@ -941,8 +963,8 @@
         ctx.fill();
 
         if (gateX - 55 <= 75) {
-          const hit = gates.find(g => birdY >= g.y1 && birdY <= g.y2) || gates[0];
           clearInterval(timer);
+          const hit = gates.find(g => birdY >= g.y1 && birdY <= g.y2) || gates[0];
           addPointAndNext(hit.mood);
         }
       }, 25);
@@ -958,10 +980,11 @@
         { icon: "🌧️", name: "Duygu", mood: "moody" },
         { icon: "🕵️", name: "Gizem", mood: "curious" }
       ];
+      // Başlangıçta yan yana aynı mood yok; kaydırarak yan yana getirip birleştiriyorsun
       let cells = [
-        { ...types[0], lvl: 2 }, { ...types[0], lvl: 2 }, { ...types[1], lvl: 2 },
-        { ...types[1], lvl: 2 }, null, { ...types[2], lvl: 2 },
-        { ...types[2], lvl: 2 }, { ...types[3], lvl: 2 }, { ...types[3], lvl: 2 }
+        { ...types[0], lvl: 2 }, null, { ...types[0], lvl: 2 },
+        { ...types[1], lvl: 2 }, null, { ...types[1], lvl: 2 },
+        { ...types[2], lvl: 2 }, null, { ...types[3], lvl: 2 }
       ];
 
       stage.innerHTML = `
@@ -970,10 +993,12 @@
           <button class="ctrl-btn" id="m-left">⬅️ Sola Kaydır</button>
           <button class="ctrl-btn" id="m-right">➡️ Sağa Kaydır</button>
         </div>
+        <div id="g2048-hint" style="font-size:0.8rem;color:var(--muted);">Aynı simgeleri buluşturup birleştir!</div>
       `;
 
       function renderGrid() {
         const g = document.getElementById("g2048-grid");
+        if (!g) return;
         g.innerHTML = "";
         cells.forEach(c => {
           const d = document.createElement("div");
@@ -987,22 +1012,39 @@
       }
 
       function slide(dir) {
+        if (isTransitioning) return;
         sfx.tone(420, 0.06);
-        let winnerMood = null;
+        let mergedMood = null;
+
         for (let r = 0; r < 3; r++) {
-          const row = [cells[r * 3], cells[r * 3 + 1], cells[r * 3 + 2]].filter(Boolean);
-          if (row.length >= 2 && row[0].mood === row[1].mood) {
-            row[0] = { ...row[0], lvl: row[0].lvl * 2 };
-            row.splice(1, 1);
-            winnerMood = row[0].mood;
+          const line = [cells[r * 3], cells[r * 3 + 1], cells[r * 3 + 2]].filter(Boolean);
+          if (dir === "right") line.reverse();
+
+          const out = [];
+          let i = 0;
+          while (i < line.length) {
+            if (i + 1 < line.length && line[i].mood === line[i + 1].mood && line[i].lvl === line[i + 1].lvl) {
+              const merged = { ...line[i], lvl: line[i].lvl * 2 };
+              out.push(merged);
+              mergedMood = merged.mood;
+              i += 2;
+            } else {
+              out.push(line[i]);
+              i += 1;
+            }
           }
-          while (row.length < 3) dir === "left" ? row.push(null) : row.unshift(null);
-          cells[r * 3] = row[0];
-          cells[r * 3 + 1] = row[1];
-          cells[r * 3 + 2] = row[2];
+          while (out.length < 3) out.push(null);
+          if (dir === "right") out.reverse();
+
+          cells[r * 3] = out[0];
+          cells[r * 3 + 1] = out[1];
+          cells[r * 3 + 2] = out[2];
         }
+
         renderGrid();
-        if (winnerMood) setTimeout(() => addPointAndNext(winnerMood), 400);
+        if (mergedMood) {
+          setTimeout(() => addPointAndNext(mergedMood), 450);
+        }
       }
 
       document.getElementById("m-left").onclick = () => slide("left");
@@ -1025,6 +1067,7 @@
       ];
       let userSeq = [];
       let playing = true;
+      const timeouts = [];
 
       stage.innerHTML = `
         <div class="simon-grid" id="simon-box">
@@ -1037,36 +1080,45 @@
 
       function flash(idx) {
         const el = padEls[idx];
+        if (!el) return;
         el.classList.add("lit");
         sfx.tone(pads[idx].freq, 0.18);
-        setTimeout(() => el.classList.remove("lit"), 320);
+        const t = setTimeout(() => el.classList.remove("lit"), 320);
+        timeouts.push(t);
       }
 
       seq.forEach((idx, stepIdx) => {
-        setTimeout(() => {
+        const t1 = setTimeout(() => {
           flash(idx);
           if (stepIdx === seq.length - 1) {
-            setTimeout(() => {
+            const t2 = setTimeout(() => {
               playing = false;
-              document.getElementById("simon-msg").textContent = "Şimdi aynı sırayla bas! (0 / 3)";
+              const msg = document.getElementById("simon-msg");
+              if (msg) msg.textContent = "Şimdi aynı sırayla bas! (0 / 3)";
             }, 400);
+            timeouts.push(t2);
           }
         }, 500 + stepIdx * 550);
+        timeouts.push(t1);
       });
 
       padEls.forEach(el => {
         el.onclick = () => {
-          if (playing) return;
+          if (playing || isTransitioning) return;
           const idx = Number(el.dataset.i);
           flash(idx);
           userSeq.push(idx);
-          document.getElementById("simon-msg").textContent = `İlerleme: ${userSeq.length} / 3`;
+          const msg = document.getElementById("simon-msg");
+          if (msg) msg.textContent = `İlerleme: ${userSeq.length} / 3`;
           if (userSeq.length >= 3) {
             playing = true;
-            setTimeout(() => addPointAndNext(pads[idx].mood), 350);
+            const t3 = setTimeout(() => addPointAndNext(pads[idx].mood), 350);
+            timeouts.push(t3);
           }
         };
       });
+
+      cleanupFn = () => timeouts.forEach(id => clearTimeout(id));
     }
 
     /* ---------------- FINAL SONUÇ EKRANI ---------------- */
@@ -1076,6 +1128,7 @@
 
     function renderFinal() {
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      isTransitioning = false;
       sfx.win();
       const moodKey = getWinnerMood();
       const data = MOOD_RESULTS[moodKey];
@@ -1148,6 +1201,7 @@
     }
 
     function restartAll() {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       sfx.tone(500, 0.08);
       step = 0;
       scores = { chill: 0, hype: 0, moody: 0, curious: 0 };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Arcade | 7 Mini Oyun</title>
+  <title>Ruh Hali Arcade | Bulmaca & Labirent</title>
   <style>
     :root {
       --bg1: #0d0f1e;
@@ -104,7 +104,7 @@
       background: rgba(9, 10, 22, 0.78);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -121,7 +121,7 @@
 
     .ctrl-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
@@ -131,10 +131,10 @@
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
@@ -165,94 +165,72 @@
       cursor: pointer;
     }
 
-    .wordle-board { display: flex; flex-direction: column; gap: 6px; }
-    .wordle-row { display: grid; grid-template-columns: repeat(5, 44px); gap: 6px; }
-    .w-cell {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    /* XO Izgarası */
+    .xo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 78px);
+      gap: 8px;
+    }
+    .xo-cell {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 2rem;
+      font-weight: 800;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      background: rgba(255, 255, 255, 0.04);
     }
-    .w-cell.correct { background: #2ec4b6; color: #09131a; border-color: #2ec4b6; }
-    .w-cell.present { background: #ffbe0b; color: #191304; border-color: #ffbe0b; }
-    .w-cell.absent { background: #2b2d42; color: #8d99ae; border-color: #2b2d42; }
-
-    .kb-grid { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 450px; }
-    .kb-key {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
+    .xo-cell:hover {
+      border-color: var(--accent2);
+      background: rgba(92, 225, 230, 0.12);
     }
 
-    .grid-4x4 { display: grid; grid-template-columns: repeat(4, 62px); gap: 8px; }
-    .tile-btn {
-      width: 62px;
-      height: 62px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    /* Blok Kaydırma Izgarası */
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 8px;
+    }
+    .slide-tile {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 107, 157, 0.16);
       color: var(--text);
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .tile-btn.revealed {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--accent2);
+    .slide-tile.empty {
+      background: transparent;
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.15);
       cursor: default;
     }
 
-    .grid-3x3 {
+    .fw-controls {
       display: grid;
-      grid-template-columns: repeat(3, 82px);
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .fw-box {
       background: rgba(255, 255, 255, 0.05);
-      padding: 10px;
-      border-radius: 14px;
-    }
-    .cell-2048 {
-      width: 82px;
-      height: 82px;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.8rem;
+      padding: 8px;
       text-align: center;
-      padding: 4px;
-    }
-
-    .simon-grid { display: grid; grid-template-columns: repeat(2, 110px); gap: 12px; }
-    .simon-pad {
-      height: 90px;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      opacity: 0.72;
-    }
-    .simon-pad.lit {
-      opacity: 1;
-      transform: scale(1.04);
+      font-size: 0.8rem;
     }
 
     .mood-pill {
@@ -367,13 +345,30 @@
     };
 
     const GAMES = [
-      { id: "tetris", tag: "Oyun 1/7 • Tetris", title: "1. Blokları İstediğin Moda İndir!", sub: "4 mod sütunundan birine (😌 Sakin, 🔥 Enerji, 🌧️ Duygu, 🕵️ Gizem) 3 blok yerleştir." },
-      { id: "wordle", tag: "Oyun 2/7 • Wordle", title: "2. 5 Harfli Ruh Hali Kelimesini Seç!", sub: "Aklındaki kelimenin butonuna bas veya harflerle yaz." },
-      { id: "mines", tag: "Oyun 3/7 • Mayın Tarlası", title: "3. Mayına Basmadan 3 Kare Aç!", sub: "Karelerin altında mod simgeleri veya 💣 mayın gizli." },
-      { id: "memory", tag: "Oyun 4/7 • Eşleştirme", title: "4. İlk Eşleşen Mod Çiftini Bul!", sub: "Kartları aç; eşleştirdiğin ilk çift o moda puan verir." },
-      { id: "flappy", tag: "Oyun 5/7 • Flappy Mood", title: "5. Küreyi İstediğin Mod Kapısından Geçir!", sub: "Zıplat tuşuyla istediğin geçide yönel." },
-      { id: "g2048", tag: "Oyun 6/7 • 2048", title: "6. Aynı His Taşlarını Kaydırıp Birleştir!", sub: "Sola veya sağa kaydırarak aynı simgeleri buluştur." },
-      { id: "simon", tag: "Oyun 7/7 • Simon Ritim", title: "7. Yanan Işıkları Sırasıyla Tekrarla!", sub: "3 adımlı ışık sırasını izle ve aynı sırayla bas." }
+      {
+        id: "xo",
+        tag: "Oyun 1/4 • XO",
+        title: "1. XO Tahtasında Hamleni Yap!",
+        sub: "Köşeleri, merkezi veya kenarları seçerek maçı bitir; oyun tarzın ruh haline puan yazar."
+      },
+      {
+        id: "slide",
+        tag: "Oyun 2/4 • Blok Kaydırma",
+        title: "2. Taşları 1'den 8'e Sırala!",
+        sub: "Boşluğun yanındaki taşlara tıklayarak bulmacayı çöz (hamle hızın modunu belirler)."
+      },
+      {
+        id: "car",
+        tag: "Oyun 3/4 • Araba Sürme Bulmaca",
+        title: "3. Aracı İstediğin Mod Parkına Sür!",
+        sub: "Ok tuşları veya yön butonlarıyla engelleri aş ve 4 mod park yerinden (😌 🔥 🌧️ 🕵️) birine gir."
+      },
+      {
+        id: "fw",
+        tag: "Oyun 4/4 • Ateş & Su Labirent",
+        title: "4. Ateş ve Suyu Kendi Kapılarına Ulaştır!",
+        sub: "🔥 Ateş (A/D) ve 💧 Su (←/→) karakterlerini kendi kapılarına götür; önce varan moduna puan verir."
+      }
     ];
 
     const CATALOG = {
@@ -473,7 +468,7 @@
           ["Ocean's Eleven", "Kusursuz bir planla büyük bir soygun organize eden karizmatik bir ekibi konu alıyor.", "Kıvrak zekası ve akıcı kurgusuyla hiç sıkmıyor."],
           ["Kingsman: The Secret Service", "Sıradan bir gencin gizli ve seçkin bir istihbarat teşkilatına kabul edilme sürecini anlatıyor.", "Dinamik aksiyonu ve enerjik tarzıyla dikkat çekiyor."],
           ["The Gentlemen", "İşini devretmeye çalışan bir girişimcinin etrafında gelişen zekice hamleleri izliyoruz.", "Hızlı diyalogları ve hareketli kurgusuyla sürüklüyor."],
-          ["bullet Train", "Hızlı trende yolları kesişen farklı karakterlerin karmaşık karşılaşmasını konu alıyor.", "Renkli temposu ve kara mizahıyla dinamik ilerliyor."],
+          ["Bullet Train", "Hızlı trende yolları kesişen farklı karakterlerin karmaşık karşılaşmasını konu alıyor.", "Renkli temposu ve kara mizahıyla dinamik ilerliyor."],
           ["Rush", "Pistlerde birbirini sonuna kadar zorlayan iki Formula 1 pilotunun rekabetini anlatıyor.", "Hız, tutku ve rekabet enerjisini doğrudan hissettiriyor."],
           ["Now You See Me", "Sahne gösterileri sırasında büyük soygunlar gerçekleştiren illüzyonist ekibini izliyoruz.", "Sürprizli akışı ve canlı ritmiyle dikkati diri tutuyor."]
         ],
@@ -521,7 +516,7 @@
           ["Vikings", "Bilinmeyen denizlere yelken açan kuzeyli savaşçıların keşif ve mücadelelerini izliyoruz.", "Coşkulu savaş sahneleriyle yüksek enerji sunuyor."],
           ["Fallout", "Yer altındaki sığınaktan çıkıp bambaşka bir dış dünyayla karşılaşan genç bir kadını anlatıyor.", "Kara mizahı ve macera temposuyla sürükliyor."],
           ["Jack Ryan", "Masa başı analizlerden saha operasyonlarına uzanan bir istihbarat uzmanını takip ediyor.", "Küresel gerilimi ve temposuyla heyecanı koruyor."],
-          ["3Body", "Bilim insanlarını etkileyen sıra dışı olayların ardındaki büyük sırrı araştıran ekibi izliyoruz.", "Büyük ölçekli merak ve temposuyla içine çekiyor."]
+          ["3 Body Problem", "Bilim insanlarını etkileyen sıra dışı olayların ardındaki büyük sırrı araştıran ekibi izliyoruz.", "Büyük ölçekli merak ve temposuyla içine çekiyor."]
         ],
         seriesNotes: ["Bölümler arka arkaya akıp gidecek.", "Yüksek enerjisiyle ekran başına kilitler.", "Heyecan ve tempo arayanlar için birebir.", "Dinamik kurgusuyla hiç hız kesmiyor.", "Adrenalini canlı tutan sürükleyici seri."]
       },
@@ -645,10 +640,10 @@
           ["Seven Nation Army - The White Stripes", "The White Stripes Seven Nation Army", "Tekrarlayan bas hattıyla gerilim ve odak hissi veriyor."],
           ["Veridis Quo - Daft Punk", "Daft Punk Veridis Quo", "Döngüsel ve gizemli melodisiyle düşüncelere eşlik ediyor."],
           ["Chamber of Reflection - Mac DeMarco", "Mac DeMarco Chamber of Reflection", "Yankılı synth tınısıyla hafif sürreal bir hava estiriyor."],
-          ["intro - The xx", "The xx Intro", "Sade ama gerilimli yükselişiyle gece yolculuğu hissi veriyor."],
+          ["Intro - The xx", "The xx Intro", "Sade ama gerilimli yükselişiyle gece yolculuğu hissi veriyor."],
           ["Experience - Ludovico Einaudi", "Ludovico Einaudi Experience", "Hızlanarak büyüyen yapısıyla zihinsel bir ivme yaratıyor."]
         ],
-        songNotes: ["Gizemli ve hipnotik bir ses atmosferi.", "Gece odaklanırken zihnini besleyen tını.", "Koyu ve sinematik dokusuyla dikkat çeker.", "Sürprizli yapısıyla merak duygunu canlı tutar.", "Tekinsiz ama çekici bir ritim."] ,
+        songNotes: ["Gizemli ve hipnotik bir ses atmosferi.", "Gece odaklanırken zihnini besleyen tını.", "Koyu ve sinematik dokusuyla dikkat çeker.", "Sürprizli yapısıyla merak duygunu canlı tutar.", "Tekinsiz ama çekici bir ritim."],
         series: [
           ["Dark", "Bir kasabada kaybolan çocukların ardından dört ailenin kuşaklar boyu uzanan sırlarını anlatıyor.", "Karmaşık bağları ve gizemiyle merakı sürekli ayakta tutuyor."],
           ["Severance", "İş ve özel anılarını birbirinden tamamen ayıran bir şirkette çalışanları izliyoruz.", "Tekinsiz kurgusu ve gizli sorularıyla bölüm sonlarını merak ettiriyor."],
@@ -675,7 +670,7 @@
       }
     };
 
-    const SEEN_KEY = "arcade_seen_v3";
+    const SEEN_KEY = "arcade_seen_v4";
     let seen = { movies: [], songs: [], series: [] };
     try {
       seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{"movies":[],"songs":[],"series":[]}');
@@ -747,457 +742,327 @@
       `;
 
       const stage = document.getElementById("stage");
-      if (g.id === "tetris") initTetris(stage);
-      else if (g.id === "wordle") initWordle(stage);
-      else if (g.id === "mines") initMines(stage);
-      else if (g.id === "memory") initMemory(stage);
-      else if (g.id === "flappy") initFlappy(stage);
-      else if (g.id === "g2048") init2048(stage);
-      else if (g.id === "simon") initSimon(stage);
+      if (g.id === "xo") initXO(stage);
+      else if (g.id === "slide") initSlide(stage);
+      else if (g.id === "car") initCar(stage);
+      else if (g.id === "fw") initFW(stage);
     }
 
-    function initTetris(stage) {
-      const cols = [
-        { mood: "chill", label: "😌 Sakin", color: "#4ea8de" },
-        { mood: "hype", label: "🔥 Enerji", color: "#ff6b9d" },
-        { mood: "moody", label: "🌧️ Duygu", color: "#9b5de5" },
-        { mood: "curious", label: "🕵️ Gizem", color: "#00bbf9" }
-      ];
-      stage.innerHTML = `
-        <canvas id="tetris-cv" width="320" height="240"></canvas>
-        <div class="ctrl-row">
-          <button class="ctrl-btn" id="t-left">⬅️ Sol</button>
-          <button class="ctrl-btn" id="t-drop">⬇️ Hızlı İndir</button>
-          <button class="ctrl-btn" id="t-right">➡️ Sağ</button>
-        </div>
-        <div style="font-size:0.8rem;color:var(--muted);" id="t-info">Yerleşen Blok: 0 / 3</div>
-      `;
-      const cv = document.getElementById("tetris-cv");
-      const ctx = cv.getContext("2d");
-      const grid = [0, 0, 0, 0];
-      const landed = [];
-      let curCol = 1;
-      let curY = -26;
-      let curColor = cols[1].color;
+    /* 1. XO OYUNU */
+    function initXO(stage) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let board = Array(9).fill("");
+      let firstMove = null;
+      let over = false;
 
-      function landBlock() {
-        if (locked) return;
-        sfx.tone(360, 0.07);
-        grid[curCol] = Math.min(4, grid[curCol] + 1);
-        landed.push(cols[curCol].mood);
-        const info = document.getElementById("t-info");
-        if (info) info.textContent = `Yerleşen Blok: ${landed.length} / 3`;
-        if (landed.length >= 3) {
-          const counts = {};
-          landed.forEach(m => counts[m] = (counts[m] || 0) + 1);
-          const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-          addPointAndNext(best);
-        } else {
-          curCol = Math.floor(Math.random() * 4);
-          curY = -26;
-          curColor = cols[Math.floor(Math.random() * 4)].color;
+      stage.innerHTML = `
+        <div class="xo-grid" id="xo-grid"></div>
+        <div id="xo-status" style="font-size:0.84rem;color:var(--muted);">Sıra sende (X) — İlk hamlen stratejini belirler</div>
+      `;
+
+      function checkWinner(b) {
+        for (const [a, c, d] of wins) {
+          if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
         }
+        return b.includes("") ? null : "draw";
       }
 
-      document.getElementById("t-left").onclick = () => { if (curCol > 0) curCol--; };
-      document.getElementById("t-right").onclick = () => { if (curCol < 3) curCol++; };
-      document.getElementById("t-drop").onclick = landBlock;
-
-      const timer = setInterval(() => {
-        if (locked) return;
-        ctx.clearRect(0, 0, 320, 240);
-        for (let i = 0; i < 4; i++) {
-          ctx.strokeStyle = "rgba(255,255,255,0.08)";
-          ctx.strokeRect(i * 80, 0, 80, 204);
-          ctx.fillStyle = "rgba(255,255,255,0.08)";
-          ctx.fillRect(i * 80 + 2, 206, 76, 30);
-          ctx.fillStyle = "#fff";
-          ctx.font = "bold 12px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(cols[i].label, i * 80 + 40, 225);
-          for (let b = 0; b < grid[i]; b++) {
-            ctx.fillStyle = cols[i].color;
-            ctx.fillRect(i * 80 + 8, 204 - (b + 1) * 30, 64, 26);
-          }
-        }
-        const floorY = 204 - (grid[curCol] + 1) * 30;
-        curY += 1.7;
-        ctx.fillStyle = curColor;
-        ctx.fillRect(curCol * 80 + 8, Math.min(curY, floorY), 64, 26);
-        if (curY >= floorY) landBlock();
-      }, 30);
-
-      cleanupFn = () => clearInterval(timer);
-    }
-
-    function initWordle(stage) {
-      const bank = [
-        { word: "HUZUR", mood: "chill", hint: "Sakinlik" },
-        { word: "COŞKU", mood: "hype", hint: "Enerji" },
-        { word: "HÜZÜN", mood: "moody", hint: "Duygu" },
-        { word: "GİZEM", mood: "curious", hint: "Gizem" }
-      ];
-      let chosen = bank[0];
-      let guesses = [];
-      let current = "";
-      const letters = ["H", "U", "Z", "R", "C", "O", "Ş", "K", "Ü", "N", "G", "İ", "E", "M"];
-
-      stage.innerHTML = `
-        <div class="ctrl-row" id="w-presets">
-          ${bank.map((b, i) => `<button class="ctrl-btn" data-idx="${i}">${b.word} (${b.hint})</button>`).join("")}
-        </div>
-        <div class="wordle-board" id="w-board"></div>
-        <div class="kb-grid" id="w-kb"></div>
-      `;
+      function inferMood(res) {
+        if (res === "X") return "hype";
+        if (res === "O") return "moody";
+        if (firstMove === 4) return "curious";
+        return "chill";
+      }
 
       function draw() {
-        const board = document.getElementById("w-board");
-        if (!board) return;
-        board.innerHTML = "";
-        for (let r = 0; r < 3; r++) {
-          const row = document.createElement("div");
-          row.className = "wordle-row";
-          const g = guesses[r] || (r === guesses.length ? current : "");
-          for (let c = 0; c < 5; c++) {
-            const cell = document.createElement("div");
-            cell.className = "w-cell";
-            const ch = g[c] || "";
-            cell.textContent = ch;
-            if (guesses[r]) {
-              if (ch === chosen.word[c]) cell.classList.add("correct");
-              else if (chosen.word.includes(ch)) cell.classList.add("present");
-              else cell.classList.add("absent");
+        const grid = document.getElementById("xo-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        board.forEach((v, i) => {
+          const btn = document.createElement("button");
+          btn.className = "xo-cell";
+          btn.textContent = v;
+          btn.style.color = v === "X" ? "#5ce1e6" : "#ff6b9d";
+          btn.onclick = () => {
+            if (locked || over || board[i]) return;
+            if (firstMove === null) firstMove = i;
+            board[i] = "X";
+            sfx.tone(500, 0.05);
+
+            let res = checkWinner(board);
+            if (res) {
+              over = true;
+              draw();
+              document.getElementById("xo-status").textContent =
+                res === "X" ? "Kazandın! 🔥" : "Berabere! 😌";
+              setTimeout(() => addPointAndNext(inferMood(res)), 450);
+              return;
             }
-            row.appendChild(cell);
-          }
-          board.appendChild(row);
-        }
-      }
 
-      document.querySelectorAll("#w-presets button").forEach(btn => {
-        btn.onclick = () => {
-          if (locked) return;
-          chosen = bank[Number(btn.dataset.idx)];
-          guesses = [chosen.word];
-          draw();
-          setTimeout(() => addPointAndNext(chosen.mood), 350);
-        };
-      });
-
-      const kb = document.getElementById("w-kb");
-      letters.forEach(l => {
-        const k = document.createElement("button");
-        k.className = "kb-key";
-        k.textContent = l;
-        k.onclick = () => {
-          if (locked || current.length >= 5) return;
-          current += l;
-          sfx.tone(480, 0.04);
-          draw();
-          if (current.length === 5) {
-            guesses.push(current);
-            const match = bank.find(b => b.word === current);
-            current = "";
+            const empty = board.map((x, idx) => x === "" ? idx : null).filter(x => x !== null);
+            if (empty.length) {
+              const ai = empty[Math.floor(Math.random() * empty.length)];
+              board[ai] = "O";
+              res = checkWinner(board);
+              if (res) {
+                over = true;
+                draw();
+                document.getElementById("xo-status").textContent =
+                  res === "O" ? "O kazandı! 🌧️" : "Berabere! 😌";
+                setTimeout(() => addPointAndNext(inferMood(res)), 450);
+                return;
+              }
+            }
             draw();
-            if (match) setTimeout(() => addPointAndNext(match.mood), 350);
-            else if (guesses.length >= 3) setTimeout(() => addPointAndNext(chosen.mood), 350);
-          }
-        };
-        kb.appendChild(k);
-      });
-
-      const delBtn = document.createElement("button");
-      delBtn.className = "kb-key";
-      delBtn.textContent = "⌫";
-      delBtn.onclick = () => { current = current.slice(0, -1); draw(); };
-      kb.appendChild(delBtn);
+          };
+          grid.appendChild(btn);
+        });
+      }
 
       draw();
     }
 
-    function initMines(stage) {
-      const pool = [
-        { icon: "😌", mood: "chill" },
-        { icon: "🔥", mood: "hype" },
-        { icon: "🌧️", mood: "moody" },
-        { icon: "🕵️", mood: "curious" }
-      ];
-      const items = [];
-      for (let i = 0; i < 13; i++) items.push(pool[i % 4]);
-      for (let i = 0; i < 3; i++) items.push({ icon: "💣", bomb: true });
-      items.sort(() => Math.random() - 0.5);
+    /* 2. BLOK KAYDIRMA (8-PUZZLE) */
+    function initSlide(stage) {
+      let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+      let moves = 0;
 
-      let opened = [];
-      stage.innerHTML = `
-        <div class="grid-4x4" id="mine-grid"></div>
-        <div id="mine-status" style="font-size:0.84rem;color:var(--muted);">Açılan Güvenli Kare: 0 / 3</div>
-      `;
-      const gridEl = document.getElementById("mine-grid");
-      items.forEach(item => {
-        const btn = document.createElement("button");
-        btn.className = "tile-btn";
-        btn.textContent = "?";
-        btn.onclick = () => {
-          if (locked || btn.classList.contains("revealed")) return;
-          btn.classList.add("revealed");
-          btn.textContent = item.icon;
-          if (item.bomb) {
-            sfx.tone(160, 0.2, "sawtooth");
-            document.getElementById("mine-status").textContent = "💥 Mayına bastın! Yenileniyor...";
-            setTimeout(() => initMines(stage), 500);
-            return;
-          }
-          sfx.tone(540, 0.06);
-          opened.push(item.mood);
-          document.getElementById("mine-status").textContent = `Açılan Güvenli Kare: ${opened.length} / 3`;
-          if (opened.length >= 3) {
-            const counts = {};
-            opened.forEach(m => counts[m] = (counts[m] || 0) + 1);
-            const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-            setTimeout(() => addPointAndNext(best), 300);
-          }
-        };
-        gridEl.appendChild(btn);
-      });
-    }
-
-    function initMemory(stage) {
-      const pairs = [
-        { icon: "😌", mood: "chill" },
-        { icon: "🔥", mood: "hype" },
-        { icon: "🌧️", mood: "moody" },
-        { icon: "🕵️", mood: "curious" },
-        { icon: "😌", mood: "chill" },
-        { icon: "🔥", mood: "hype" },
-        { icon: "🌧️", mood: "moody" },
-        { icon: "🕵️", mood: "curious" }
-      ].sort(() => Math.random() - 0.5);
-
-      let flipped = [];
-      let busy = false;
-
-      stage.innerHTML = `<div class="grid-4x4" id="mem-grid"></div>`;
-      const gridEl = document.getElementById("mem-grid");
-
-      pairs.forEach(card => {
-        const btn = document.createElement("button");
-        btn.className = "tile-btn";
-        btn.textContent = "🎴";
-        btn.onclick = () => {
-          if (locked || busy || btn.classList.contains("revealed")) return;
-          btn.classList.add("revealed");
-          btn.textContent = card.icon;
-          sfx.tone(460, 0.05);
-          flipped.push({ btn, card });
-
-          if (flipped.length === 2) {
-            busy = true;
-            const [a, b] = flipped;
-            if (a.card.mood === b.card.mood) {
-              setTimeout(() => addPointAndNext(a.card.mood), 320);
-            } else {
-              setTimeout(() => {
-                a.btn.classList.remove("revealed");
-                b.btn.classList.remove("revealed");
-                a.btn.textContent = "🎴";
-                b.btn.textContent = "🎴";
-                flipped = [];
-                busy = false;
-              }, 500);
-            }
-          }
-        };
-        gridEl.appendChild(btn);
-      });
-    }
-
-    function initFlappy(stage) {
-      const gates = [
-        { label: "😌 Sakin", mood: "chill", y1: 0, y2: 60, color: "#4ea8de" },
-        { label: "🔥 Enerji", mood: "hype", y1: 60, y2: 120, color: "#ff6b9d" },
-        { label: "🌧️ Duygu", mood: "moody", y1: 120, y2: 180, color: "#9b5de5" },
-        { label: "🕵️ Gizem", mood: "curious", y1: 180, y2: 240, color: "#00bbf9" }
-      ];
-      stage.innerHTML = `
-        <canvas id="flappy-cv" width="350" height="240"></canvas>
-        <button class="primary-btn" id="flap-btn">🪽 Zıplat!</button>
-      `;
-      const cv = document.getElementById("flappy-cv");
-      const ctx = cv.getContext("2d");
-      let birdY = 110;
-      let vel = 0;
-      let gateX = 330;
-
-      function flap() {
-        vel = -4.1;
-        sfx.tone(520, 0.04);
+      // Çözülebilir olması için hedef dizilimden geçerli hamlelerle karıştır
+      let empty = 8;
+      for (let i = 0; i < 18; i++) {
+        const r = Math.floor(empty / 3), c = empty % 3, opts = [];
+        if (r > 0) opts.push(empty - 3);
+        if (r < 2) opts.push(empty + 3);
+        if (c > 0) opts.push(empty - 1);
+        if (c < 2) opts.push(empty + 1);
+        const pick = opts[Math.floor(Math.random() * opts.length)];
+        [tiles[empty], tiles[pick]] = [tiles[pick], tiles[empty]];
+        empty = pick;
       }
-      document.getElementById("flap-btn").onclick = flap;
-      cv.onclick = flap;
 
-      const timer = setInterval(() => {
-        if (locked) return;
-        ctx.clearRect(0, 0, 350, 240);
-        vel += 0.22;
-        birdY = Math.max(12, Math.min(228, birdY + vel));
-        gateX -= 1.8;
+      stage.innerHTML = `
+        <div class="slide-grid" id="slide-grid"></div>
+        <div id="slide-status" style="font-size:0.84rem;color:var(--muted);">Hamle: 0 • 1'den 8'e sırala</div>
+      `;
 
-        gates.forEach(g => {
-          ctx.fillStyle = g.color + "33";
-          ctx.fillRect(gateX - 55, g.y1, 55, 60);
-          ctx.strokeStyle = g.color;
-          ctx.strokeRect(gateX - 55, g.y1, 55, 60);
-          ctx.fillStyle = "#fff";
-          ctx.font = "bold 11px sans-serif";
-          ctx.fillText(g.label, gateX - 50, g.y1 + 34);
+      function draw() {
+        const grid = document.getElementById("slide-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        const emptyIdx = tiles.indexOf(0);
+
+        tiles.forEach((val, idx) => {
+          const d = document.createElement("button");
+          d.className = "slide-tile" + (val === 0 ? " empty" : "");
+          d.textContent = val === 0 ? "" : val;
+          d.onclick = () => {
+            if (locked || val === 0) return;
+            const r1 = Math.floor(idx / 3), c1 = idx % 3;
+            const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+            if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+              [tiles[idx], tiles[emptyIdx]] = [tiles[emptyIdx], tiles[idx]];
+              moves++;
+              sfx.tone(440, 0.05);
+              document.getElementById("slide-status").textContent = `Hamle: ${moves} • 1'den 8'e sırala`;
+              draw();
+
+              if ([1, 2, 3, 4, 5, 6, 7, 8, 0].every((n, i) => tiles[i] === n)) {
+                const mood = moves <= 12 ? "hype" : (moves <= 24 ? "curious" : "chill");
+                document.getElementById("slide-status").textContent = `Tamamlandı (${moves} hamle)!`;
+                setTimeout(() => addPointAndNext(mood), 420);
+              }
+            }
+          };
+          grid.appendChild(d);
+        });
+      }
+
+      draw();
+    }
+
+    /* 3. ARABA SÜRME BULMACA */
+    function initCar(stage) {
+      const GRID = 7, CELL = 40;
+      const walls = new Set(["1,1","2,1","4,1","2,3","3,3","5,3","1,5","3,5","4,5"]);
+      const goals = [
+        { x: 6, y: 0, label: "😌", mood: "chill", color: "#4ea8de" },
+        { x: 6, y: 6, label: "🔥", mood: "hype", color: "#ff6b9d" },
+        { x: 0, y: 6, label: "🌧️", mood: "moody", color: "#9b5de5" },
+        { x: 3, y: 2, label: "🕵️", mood: "curious", color: "#00bbf9" }
+      ];
+      let car = { x: 0, y: 0 };
+
+      stage.innerHTML = `
+        <canvas id="car-cv" width="280" height="280"></canvas>
+        <div class="ctrl-row">
+          <button class="ctrl-btn" id="c-up">⬆️</button>
+          <button class="ctrl-btn" id="c-left">⬅️</button>
+          <button class="ctrl-btn" id="c-down">⬇️</button>
+          <button class="ctrl-btn" id="c-right">➡️</button>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);">4 park noktasından (😌 🔥 🌧️ 🕵️) birine ulaş</div>
+      `;
+
+      const cv = document.getElementById("car-cv");
+      const ctx = cv.getContext("2d");
+
+      function draw() {
+        ctx.clearRect(0, 0, 280, 280);
+        for (let y = 0; y < GRID; y++) {
+          for (let x = 0; x < GRID; x++) {
+            ctx.fillStyle = walls.has(`${x},${y}`) ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.05)";
+            ctx.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4);
+          }
+        }
+        goals.forEach(g => {
+          ctx.fillStyle = g.color + "44";
+          ctx.fillRect(g.x * CELL + 3, g.y * CELL + 3, CELL - 6, CELL - 6);
+          ctx.font = "18px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(g.label, g.x * CELL + CELL / 2, g.y * CELL + CELL / 2);
         });
 
-        ctx.beginPath();
-        ctx.arc(70, birdY, 11, 0, Math.PI * 2);
+        // Araba
         ctx.fillStyle = "#ffbe0b";
+        ctx.fillRect(car.x * CELL + 8, car.y * CELL + 10, CELL - 16, CELL - 20);
+        ctx.fillStyle = "#161024";
+        ctx.fillRect(car.x * CELL + 12, car.y * CELL + 13, CELL - 24, 6);
+      }
+
+      function stepCar(dx, dy) {
+        if (locked) return;
+        const nx = car.x + dx, ny = car.y + dy;
+        if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID || walls.has(`${nx},${ny}`)) return;
+        car = { x: nx, y: ny };
+        sfx.tone(420, 0.04);
+        draw();
+        const hit = goals.find(g => g.x === car.x && g.y === car.y);
+        if (hit) setTimeout(() => addPointAndNext(hit.mood), 260);
+      }
+
+      document.getElementById("c-up").onclick = () => stepCar(0, -1);
+      document.getElementById("c-down").onclick = () => stepCar(0, 1);
+      document.getElementById("c-left").onclick = () => stepCar(-1, 0);
+      document.getElementById("c-right").onclick = () => stepCar(1, 0);
+
+      const onKey = (e) => {
+        if (e.key === "ArrowUp") { e.preventDefault(); stepCar(0, -1); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); stepCar(0, 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); stepCar(-1, 0); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); stepCar(1, 0); }
+      };
+      window.addEventListener("keydown", onKey);
+      cleanupFn = () => window.removeEventListener("keydown", onKey);
+
+      draw();
+    }
+
+    /* 4. ATEŞ VE SU LABİRENT */
+    function initFW(stage) {
+      let fx = 24, wx = 58;
+      let fireDone = false, waterDone = false;
+      let firstArrived = null;
+
+      stage.innerHTML = `
+        <canvas id="fw-cv" width="340" height="190"></canvas>
+        <div class="fw-controls">
+          <div class="fw-box">
+            <strong style="color:#ff6b9d;">🔥 Ateş (A / D)</strong>
+            <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
+              <button class="ctrl-btn" id="f-left">⬅️</button>
+              <button class="ctrl-btn" id="f-right">➡️</button>
+            </div>
+          </div>
+          <div class="fw-box">
+            <strong style="color:#5ce1e6;">💧 Su (← / →)</strong>
+            <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
+              <button class="ctrl-btn" id="w-left">⬅️</button>
+              <button class="ctrl-btn" id="w-right">➡️</button>
+            </div>
+          </div>
+        </div>
+        <div id="fw-status" style="font-size:0.82rem;color:var(--muted);">İkisini de kendi kapısına ulaştır!</div>
+      `;
+
+      const cv = document.getElementById("fw-cv");
+      const ctx = cv.getContext("2d");
+
+      function draw() {
+        ctx.clearRect(0, 0, 340, 190);
+        // Zemin platformu
+        ctx.fillStyle = "rgba(255,255,255,0.14)";
+        ctx.fillRect(0, 146, 340, 44);
+
+        // Ateş kapısı
+        ctx.fillStyle = "rgba(255, 107, 157, 0.35)";
+        ctx.fillRect(268, 96, 28, 50);
+        ctx.strokeStyle = "#ff6b9d";
+        ctx.strokeRect(268, 96, 28, 50);
+
+        // Su kapısı
+        ctx.fillStyle = "rgba(92, 225, 230, 0.35)";
+        ctx.fillRect(302, 96, 28, 50);
+        ctx.strokeStyle = "#5ce1e6";
+        ctx.strokeRect(302, 96, 28, 50);
+
+        // Ateş karakteri
+        ctx.fillStyle = "#ff6b9d";
+        ctx.beginPath();
+        ctx.arc(fx, 134, 12, 0, Math.PI * 2);
         ctx.fill();
 
-        if (gateX - 55 <= 74) {
-          clearInterval(timer);
-          const hit = gates.find(g => birdY >= g.y1 && birdY <= g.y2) || gates[0];
-          addPointAndNext(hit.mood);
-        }
-      }, 25);
-
-      cleanupFn = () => clearInterval(timer);
-    }
-
-    function init2048(stage) {
-      const types = [
-        { icon: "😌", name: "Sakin", mood: "chill" },
-        { icon: "🔥", name: "Enerji", mood: "hype" },
-        { icon: "🌧️", name: "Duygu", mood: "moody" },
-        { icon: "🕵️", name: "Gizem", mood: "curious" }
-      ];
-      let cells = [
-        { ...types[0], lvl: 2 }, null, { ...types[0], lvl: 2 },
-        { ...types[1], lvl: 2 }, null, { ...types[1], lvl: 2 },
-        { ...types[2], lvl: 2 }, null, { ...types[3], lvl: 2 }
-      ];
-
-      stage.innerHTML = `
-        <div class="grid-3x3" id="g2048-grid"></div>
-        <div class="ctrl-row">
-          <button class="ctrl-btn" id="m-left">⬅️ Sola Kaydır</button>
-          <button class="ctrl-btn" id="m-right">➡️ Sağa Kaydır</button>
-        </div>
-      `;
-
-      function renderGrid() {
-        const g = document.getElementById("g2048-grid");
-        if (!g) return;
-        g.innerHTML = "";
-        cells.forEach(c => {
-          const d = document.createElement("div");
-          d.className = "cell-2048";
-          if (c) {
-            d.style.background = c.lvl >= 4 ? "rgba(92,225,230,0.28)" : "rgba(255,255,255,0.1)";
-            d.innerHTML = `<span style="font-size:1.25rem;">${c.icon}</span><span>${c.name}</span>`;
-          }
-          g.appendChild(d);
-        });
+        // Su karakteri
+        ctx.fillStyle = "#5ce1e6";
+        ctx.beginPath();
+        ctx.arc(wx, 134, 12, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      function slide(dir) {
+      function moveChar(who, dir) {
         if (locked) return;
-        sfx.tone(420, 0.05);
-        let mergedMood = null;
-
-        for (let r = 0; r < 3; r++) {
-          const line = [cells[r * 3], cells[r * 3 + 1], cells[r * 3 + 2]].filter(Boolean);
-          if (dir === "right") line.reverse();
-          const out = [];
-          let i = 0;
-          while (i < line.length) {
-            if (i + 1 < line.length && line[i].mood === line[i + 1].mood && line[i].lvl === line[i + 1].lvl) {
-              const merged = { ...line[i], lvl: line[i].lvl * 2 };
-              out.push(merged);
-              mergedMood = merged.mood;
-              i += 2;
-            } else {
-              out.push(line[i]);
-              i += 1;
-            }
+        sfx.tone(who === "fire" ? 520 : 390, 0.04);
+        if (who === "fire" && !fireDone) {
+          fx = Math.max(16, Math.min(282, fx + dir * 22));
+          if (fx >= 268) {
+            fireDone = true;
+            if (!firstArrived) firstArrived = "hype";
           }
-          while (out.length < 3) out.push(null);
-          if (dir === "right") out.reverse();
-          cells[r * 3] = out[0];
-          cells[r * 3 + 1] = out[1];
-          cells[r * 3 + 2] = out[2];
         }
+        if (who === "water" && !waterDone) {
+          wx = Math.max(16, Math.min(316, wx + dir * 22));
+          if (wx >= 302) {
+            waterDone = true;
+            if (!firstArrived) firstArrived = "chill";
+          }
+        }
+        draw();
 
-        renderGrid();
-        if (mergedMood) setTimeout(() => addPointAndNext(mergedMood), 350);
+        if (fireDone && waterDone) {
+          document.getElementById("fw-status").textContent = "İkisi de kapıda! Önerilerin hazırlanıyor...";
+          setTimeout(() => addPointAndNext(firstArrived || "curious"), 320);
+        } else if (fireDone || waterDone) {
+          document.getElementById("fw-status").textContent = fireDone
+            ? "🔥 Ateş kapıda! Şimdi 💧 Suyu ulaştır."
+            : "💧 Su kapıda! Şimdi 🔥 Ateşi ulaştır.";
+        }
       }
 
-      document.getElementById("m-left").onclick = () => slide("left");
-      document.getElementById("m-right").onclick = () => slide("right");
-      renderGrid();
-    }
+      document.getElementById("f-left").onclick = () => moveChar("fire", -1);
+      document.getElementById("f-right").onclick = () => moveChar("fire", 1);
+      document.getElementById("w-left").onclick = () => moveChar("water", -1);
+      document.getElementById("w-right").onclick = () => moveChar("water", 1);
 
-    function initSimon(stage) {
-      const pads = [
-        { label: "😌 Sakin", mood: "chill", color: "#4ea8de", freq: 330 },
-        { label: "🔥 Enerji", mood: "hype", color: "#ff6b9d", freq: 440 },
-        { label: "🌧️ Duygu", mood: "moody", color: "#9b5de5", freq: 523 },
-        { label: "🕵️ Gizem", mood: "curious", color: "#00bbf9", freq: 659 }
-      ];
-      const seq = [Math.floor(Math.random() * 4), Math.floor(Math.random() * 4), Math.floor(Math.random() * 4)];
-      let userSeq = [];
-      let playing = true;
-      const timers = [];
+      const onKey = (e) => {
+        if (e.key.toLowerCase() === "a") moveChar("fire", -1);
+        else if (e.key.toLowerCase() === "d") moveChar("fire", 1);
+        else if (e.key === "ArrowLeft") { e.preventDefault(); moveChar("water", -1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); moveChar("water", 1); }
+      };
+      window.addEventListener("keydown", onKey);
+      cleanupFn = () => window.removeEventListener("keydown", onKey);
 
-      stage.innerHTML = `
-        <div class="simon-grid">
-          ${pads.map((p, i) => `<button class="simon-pad" data-i="${i}" style="background:${p.color};">${p.label}</button>`).join("")}
-        </div>
-        <div id="simon-msg" style="font-size:0.84rem;color:var(--muted);">Işık sırasını izle...</div>
-      `;
-
-      const padEls = document.querySelectorAll(".simon-pad");
-
-      function flash(idx) {
-        const el = padEls[idx];
-        if (!el) return;
-        el.classList.add("lit");
-        sfx.tone(pads[idx].freq, 0.16);
-        timers.push(setTimeout(() => el.classList.remove("lit"), 300));
-      }
-
-      seq.forEach((idx, sIdx) => {
-        timers.push(setTimeout(() => {
-          flash(idx);
-          if (sIdx === seq.length - 1) {
-            timers.push(setTimeout(() => {
-              playing = false;
-              const msg = document.getElementById("simon-msg");
-              if (msg) msg.textContent = "Şimdi aynı sırayla bas! (0 / 3)";
-            }, 380));
-          }
-        }, 450 + sIdx * 520));
-      });
-
-      padEls.forEach(el => {
-        el.onclick = () => {
-          if (playing || locked) return;
-          const idx = Number(el.dataset.i);
-          flash(idx);
-          userSeq.push(idx);
-          const msg = document.getElementById("simon-msg");
-          if (msg) msg.textContent = `İlerleme: ${userSeq.length} / 3`;
-          if (userSeq.length >= 3) {
-            playing = true;
-            setTimeout(() => addPointAndNext(pads[idx].mood), 300);
-          }
-        };
-      });
-
-      cleanupFn = () => timers.forEach(id => clearTimeout(id));
+      draw();
     }
 
     function paintCards(moodKey) {
@@ -1268,7 +1133,7 @@
 
       document.getElementById("app").innerHTML = `
         <div class="header-row">
-          <span>Tamamlandı • 7 / 7 Oyun</span>
+          <span>Tamamlandı • 4 / 4 Oyun</span>
           <div class="right-controls">
             <span class="game-tag">✨ Her Kategori 100 İhtimal</span>
             <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
@@ -1283,7 +1148,7 @@
         <div class="picks" id="picks-container"></div>
         <div class="ctrl-row" style="justify-content:flex-start;">
           <button class="secondary-btn" onclick="rerollMood()">🎲 Aynı Modda Farklı Öneri Çek</button>
-          <button class="primary-btn" onclick="restartAll()">🔄 7 Oyunu Tekrar Oyna</button>
+          <button class="primary-btn" onclick="restartAll()">🔄 4 Oyunu Tekrar Oyna</button>
         </div>
       `;
 

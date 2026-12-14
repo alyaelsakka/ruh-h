@@ -467,7 +467,6 @@
       }
     ];
 
-    /* Her kategori ve her mod için 100'er farklı öneri üreten kurgu havuzu */
     const MOOD_META = {
       chill: {
         badge: "😌 Rahat & Sakin Mod",
@@ -647,7 +646,6 @@
       }
     ];
 
-    /* Her mod için 100 farklı film, 100 farklı şarkı ve 100 farklı dizi üretir */
     function build100Pool(moodKey) {
       const m = MOOD_META[moodKey];
       const movies = [];
@@ -782,7 +780,6 @@
       else if (g.id === "simon") initSimon(stage);
     }
 
-    /* ---------------- 1. TETRIS MOD BLOKLARI ---------------- */
     function initTetris(stage) {
       const cols = [
         { mood: "chill", label: "😌 Sakin", color: "#4ea8de" },
@@ -868,7 +865,6 @@
       cleanupFn = () => { if (timer) clearInterval(timer); };
     }
 
-    /* ---------------- 2. WORDLE HİS KELİMESİ ---------------- */
     function initWordle(stage) {
       const bank = [
         { word: "HUZUR", mood: "chill", hint: "Sakinlik" },
@@ -956,7 +952,6 @@
       drawBoard();
     }
 
-    /* ---------------- 3. MAYIN TARLASI ---------------- */
     function initMines(stage) {
       const pool = [
         { icon: "😌", mood: "chill" },
@@ -1003,7 +998,6 @@
       });
     }
 
-    /* ---------------- 4. HAFIZA KARTLARI (MEMORY) ---------------- */
     function initMemory(stage) {
       const pairs = [
         { icon: "😌", mood: "chill" },
@@ -1054,7 +1048,6 @@
       });
     }
 
-    /* ---------------- 5. FLAPPY MOOD ---------------- */
     function initFlappy(stage) {
       const gates = [
         { label: "😌 Sakin", mood: "chill", y1: 0, y2: 65, color: "#4ea8de" },
@@ -1111,7 +1104,6 @@
       cleanupFn = () => clearInterval(timer);
     }
 
-    /* ---------------- 6. 2048 HİS BİRLEŞTİRME ---------------- */
     function init2048(stage) {
       const types = [
         { icon: "😌", name: "Sakin", mood: "chill" },
@@ -1188,7 +1180,6 @@
       renderGrid();
     }
 
-    /* ---------------- 7. SIMON RİTİM HAFIZASI ---------------- */
     function initSimon(stage) {
       const pads = [
         { label: "😌 Sakin", mood: "chill", color: "#4ea8de", freq: 330 },
@@ -1257,7 +1248,6 @@
       cleanupFn = () => timeouts.forEach(id => clearTimeout(id));
     }
 
-    /* ---------------- FINAL SONUÇ EKRANI ---------------- */
     function getWinnerMood() {
       return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
     }

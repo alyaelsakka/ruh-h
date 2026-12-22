@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Arcade | Duygu Durumu & Öneri Sitesi</title>
+  <title>Ruh Hali Arcade | XO, Sorular & Blok Kaydırma</title>
   <style>
     :root {
       --bg1: #0d0f1e;
@@ -79,12 +79,7 @@
       transition: all 0.2s ease;
     }
 
-    .top-btn:hover {
-      border-color: var(--accent2);
-      color: var(--accent2);
-    }
-
-    .top-btn.active {
+    .top-btn:hover, .top-btn.active {
       border-color: var(--accent2);
       color: var(--accent2);
     }
@@ -116,60 +111,6 @@
       flex-direction: column;
       align-items: center;
       gap: 12px;
-    }
-
-    canvas {
-      border-radius: 12px;
-      background: #080914;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      max-width: 100%;
-      display: block;
-    }
-
-    .ctrl-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .ctrl-btn {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(92, 225, 230, 0.18);
-      border-color: var(--accent2);
-    }
-
-    .primary-btn {
-      background: linear-gradient(90deg, var(--accent), #ff9e44);
-      color: #161024;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .secondary-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
     }
 
     .xo-grid {
@@ -222,20 +163,63 @@
       cursor: default;
     }
 
-    .fw-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .quiz-grid {
       width: 100%;
-      max-width: 360px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
-    .fw-box {
+    @media (min-width: 580px) {
+      .quiz-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .quiz-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .quiz-btn:hover {
+      border-color: var(--accent2);
+      background: rgba(92, 225, 230, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, var(--accent), #ff9e44);
+      color: #161024;
+      border: none;
+      padding: 11px 18px;
       border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-      font-size: 0.8rem;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
     }
 
     .mood-pill {
@@ -256,7 +240,6 @@
       gap: 12px;
       margin: 14px 0 18px;
     }
-
     @media (min-width: 640px) {
       .picks { grid-template-columns: repeat(3, 1fr); }
     }
@@ -349,38 +332,125 @@
       }
     };
 
-    const GAMES = [
+    const QUESTIONS_PART_1 = [
       {
-        id: "xo",
-        tag: "Aşama 1/4 • XO",
-        title: "1. XO Tahtasında Hamleni Yap!",
-        sub: "Köşeleri, merkezi veya kenarları seçerek maçı bitir; oyun tarzın ruh haline puan yazar."
+        title: "Soru 1/5 • Şu an zihninin temposu nasıl?",
+        sub: "İçindeki ritme en yakın şıkkı seç.",
+        options: [
+          { label: "A) Yumuşak, yavaş ve yorulmadan akan", mood: "chill" },
+          { label: "B) Hareketli, kıpır kıpır ve aksiyon arayan", mood: "hype" },
+          { label: "C) Biraz ağır, dalgın ve içe dönük", mood: "moody" },
+          { label: "D) Meraklı, tetikte ve çözüm arayan", mood: "curious" }
+        ]
       },
       {
-        id: "slide",
-        tag: "Aşama 2/4 • Blok Kaydırma",
-        title: "2. Taşları 1'den 8'e Sırala!",
-        sub: "Boşluğun yanındaki taşlara tıklayarak bulmacayı çöz (hamle hızın modunu belirler)."
+        title: "Soru 2/5 • Boş bir akşamda ortamın nasıl olsun?",
+        sub: "Sana en iyi gelecek atmosferi seç.",
+        options: [
+          { label: "A) Sıcak ışıklar, battaniye ve huzur", mood: "chill" },
+          { label: "B) Kalabalık, yüksek ses ve canlı enerji", mood: "hype" },
+          { label: "C) Camdan yağmur izlerken sessizlik", mood: "moody" },
+          { label: "D) Loş oda, notlar ve ters köşe teoriler", mood: "curious" }
+        ]
       },
       {
-        id: "car",
-        tag: "Aşama 3/4 • Araba Sürme Bulmaca",
-        title: "3. Aracı İstediğin Mod Parkına Sür!",
-        sub: "Ok tuşları veya yön butonlarıyla engelleri aş ve 4 mod park yerinden (😌 🔥 🌧️ 🕵️) birine gir."
+        title: "Soru 3/5 • Şu an hangi duygu ağır basıyor?",
+        sub: "Kendine en dürüst gelen cevabı ver.",
+        options: [
+          { label: "A) Rahatlama ve denge isteği", mood: "chill" },
+          { label: "B) Coşku, rekabet ve heyecan", mood: "hype" },
+          { label: "C) Hafif sızı, nostalji veya hüzün", mood: "moody" },
+          { label: "D) Şüphe, keşif ve 'acaba?' hissi", mood: "curious" }
+        ]
       },
       {
-        id: "fw",
-        tag: "Aşama 4/4 • Ateş & Su Labirent",
-        title: "4. Ateş ve Suyu Kendi Kapılarına Ulaştır!",
-        sub: "🔥 Ateş (A/D) ve 💧 Su (←/→) karakterlerini kendi kapılarına götür; önce varan moduna puan verir."
+        title: "Soru 4/5 • İzleyeceğin şeyde ilk neye bakarsın?",
+        sub: "Önceliğini seç.",
+        options: [
+          { label: "A) Samimiyet ve yormayan akış", mood: "chill" },
+          { label: "B) Tempo, sahne gücü ve hız", mood: "hype" },
+          { label: "C) Karakterlerin iç dünyası ve duygu", mood: "moody" },
+          { label: "D) Kurgu, ipuçları ve gizem", mood: "curious" }
+        ]
+      },
+      {
+        title: "Soru 5/5 • Şarkı açarken neyi hedeflersin?",
+        sub: "Kulaklıktaki ilk etkiyi seç.",
+        options: [
+          { label: "A) Kafamı boşaltsın, arka planda aksın", mood: "chill" },
+          { label: "B) Modumu anında yukarı çeksin", mood: "hype" },
+          { label: "C) İçimdeki hisse tercüman olsun", mood: "moody" },
+          { label: "D) Hipnotik ve farklı bir tını versin", mood: "curious" }
+        ]
       }
+    ];
+
+    const QUESTIONS_PART_2 = [
+      {
+        title: "Soru 6/5 • Karşına beklenmedik bir sorun çıksa?",
+        sub: "Tepkine en yakın şıkkı seç.",
+        options: [
+          { label: "A) Derin nefes alır, akışa bırakırım", mood: "chill" },
+          { label: "B) Hemen harekete geçer, çözerim", mood: "hype" },
+          { label: "C) Bir süre içimde tartar, kırılırım", mood: "moody" },
+          { label: "D) Altındaki asıl sebebi araştırırım", mood: "curious" }
+        ]
+      },
+      {
+        title: "Soru 7/5 • Hangi mekân şu an daha çekici?",
+        sub: "Gözünde canlanan yeri seç.",
+        options: [
+          { label: "A) Sahil kasabasında sabah kahvesi", mood: "chill" },
+          { label: "B) Festival alanı veya gece yarısı otoyolu", mood: "hype" },
+          { label: "C) Eski bir tren penceresi", mood: "moody" },
+          { label: "D) Arşiv odası veya gizli geçit", mood: "curious" }
+        ]
+      },
+      {
+        title: "Soru 8/5 • Diyalog tarzı nasıl olsun?",
+        sub: "Sana hitap eden dili seç.",
+        options: [
+          { label: "A) Sıcak, esprili ve doğal", mood: "chill" },
+          { label: "B) Keskin, hızlı ve iddialı", mood: "hype" },
+          { label: "C) Az ama derin, yarım kalan", mood: "moody" },
+          { label: "D) Çift anlamlı ve sorgulatan", mood: "curious" }
+        ]
+      },
+      {
+        title: "Soru 9/5 • Bittiğinde nasıl hissetmek istersin?",
+        sub: "Finaldeki duyguyu seç.",
+        options: [
+          { label: "A) Hafiflemiş ve gülümseyerek", mood: "chill" },
+          { label: "B) Şarj olmuş ve gaza gelmiş", mood: "hype" },
+          { label: "C) Etkilenmiş ve biraz dalgın", mood: "moody" },
+          { label: "D) 'Vay be' diyerek düşünecek şekilde", mood: "curious" }
+        ]
+      },
+      {
+        title: "Soru 10/5 • Son bir kontrol: şu anki modun?",
+        sub: "Önerilerini netleştirecek son seçimi yap.",
+        options: [
+          { label: "A) Sakin liman", mood: "chill" },
+          { label: "B) Yüksek voltaj", mood: "hype" },
+          { label: "C) Gece melankolisi", mood: "moody" },
+          { label: "D) Gizem avcısı", mood: "curious" }
+        ]
+      }
+    ];
+
+    // Sıralama: XO -> 5 Soru -> Blok Kaydırma -> 5 Soru -> Final
+    const STEPS = [
+      { kind: "xo", tag: "1/12 • XO Oyunu", title: "1. XO Tahtasında Hamleni Yap!", sub: "Köşeleri, merkezi veya kenarları seçerek maçı bitir." },
+      ...QUESTIONS_PART_1.map((q, i) => ({ kind: "quiz", tag: `${i + 2}/12 • Ruh Hali Sorusu`, ...q })),
+      { kind: "slide", tag: "7/12 • Blok Kaydırma", title: "2. Taşları 1'den 8'e Sırala!", sub: "Boşluğun yanındaki taşlara tıklayarak bulmacayı çöz." },
+      ...QUESTIONS_PART_2.map((q, i) => ({ kind: "quiz", tag: `${i + 8}/12 • Ruh Hali Sorusu`, ...q }))
     ];
 
     const CATALOG = {
       chill: {
         badge: "😌 Rahat & Sakin Mod",
         title: "Kafanı Dinlendirecek 3 Öneri",
-        desc: "Sakin ve huzurlu bir frekanstasın. Seni yormadan akacak seçimler:",
+        desc: "Seçimlerin ve oyun tarzın sakin, dengeli bir frekansı gösteriyor:",
         movies: [
           ["The Secret Life of Walter Mitty", "Gündelik hayatın içinde sıkışmış bir adamın kendi dünyasında cesur adımlar atmasını anlatıyor.", "Sıcacık manzaraları ve rahatlatıcı temposuyla zihni dinlendiriyor."],
           ["Chef", "Büyük bir mutfaktan ayrılıp küçük bir yemek kamyonuyla yola çıkan bir şefin hikayesini izliyoruz.", "Yemekleri, müzikleri ve samimi havasıyla iç açıyor."],
@@ -424,7 +494,7 @@
       hype: {
         badge: "🔥 Enerjik & Hareketli Mod",
         title: "Modunu Yükseltecek 3 Öneri",
-        desc: "Oyunlarda tempon yüksekti! Enerjini canlı tutacak akıcı öneriler:",
+        desc: "Seçimlerin ve oyun tarzın yüksek tempolu, canlı bir enerji gösteriyor:",
         movies: [
           ["Spider-Man: Into the Spider-Verse", "Farklı evrenlerden gelen örümcek kahramanların ortak bir tehdit karşısında birleşmesini anlatıyor.", "Renkli görselleri ve yüksek temposuyla ekran başından kalktırmıyor."],
           ["Baby Driver", "Müzik ritmine göre araç kullanan genç bir sürücünün son bir işe karışmasını izliyoruz.", "Kurgusu ve enerjik sahneleriyle tempoyu hiç düşürmüyor."],
@@ -468,7 +538,7 @@
       moody: {
         badge: "🌧️ Duygusal & Dalgın Mod",
         title: "İçindeki Hissi Yakalayacak 3 Öneri",
-        desc: "Biraz derin ve duygusal bir yerdesin; tam o hisse eşlik edecek seçimler:",
+        desc: "Seçimlerin ve oyun tarzın derin, duygusal bir atmosfer gösteriyor:",
         movies: [
           ["La La Land", "Los Angeles'ta hayallerinin peşinden koşan iki sanatçının kesişen yollarını ve seçimlerini anlatıyor.", "Müzikleri ve buruk duygusuyla akılda kalıyor."],
           ["Her", "Yalnızlık hissindeki bir adamın gelişmiş bir yapay zeka asistanla kurduğu derin bağı izliyoruz.", "Sakin, içe dönük ve duygusal bir atmosfer kuruyor."],
@@ -512,7 +582,7 @@
       curious: {
         badge: "🕵️ Meraklı & Gizemli Mod",
         title: "Kafanı Saracak 3 Öneri",
-        desc: "Merak duygun ön planda! Sürükleyici ve gizemli hikayeler tam senlik:",
+        desc: "Seçimlerin ve oyun tarzın meraklı, gizem odaklı bir mod gösteriyor:",
         movies: [
           ["Inception", "Zihinlere sızarak fikir yerleştirme fikri etrafında şekillenen çok katmanlı bir gerilimi anlatıyor.", "Kurgusu ve zeka oyunlarıyla merakı canlı tutuyor."],
           ["Arrival", "Dünyaya inen gizemli uzay gemileriyle iletişim kurmaya çalışan bir dilbilimciyi izliyoruz.", "Zaman ve dil üzerine düşündüren gerilimli bir atmosfer kuruyor."],
@@ -555,7 +625,7 @@
       }
     };
 
-    const SEEN_KEY = "arcade_seen_v5";
+    const SEEN_KEY = "arcade_seen_v6";
     let seen = { movies: [], songs: [], series: [] };
     try {
       seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{"movies":[],"songs":[],"series":[]}');
@@ -579,18 +649,16 @@
 
     let step = 0;
     let scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
-    let cleanupFn = null;
     let locked = false;
     let currentMood = "chill";
 
     function addPointAndNext(mood) {
       if (locked) return;
       locked = true;
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       sfx.tone(580, 0.1, "triangle");
       scores[mood] = (scores[mood] || 0) + 1;
       step++;
-      if (step < GAMES.length) renderStep();
+      if (step < STEPS.length) renderStep();
       else renderFinal();
     }
 
@@ -605,7 +673,6 @@
     }
 
     function goHome() {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       locked = false;
       step = 0;
       scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
@@ -629,24 +696,35 @@
     }
 
     function renderStep() {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       locked = false;
-      const g = GAMES[step];
-      const pct = ((step + 1) / GAMES.length) * 100;
+      const s = STEPS[step];
+      const pct = ((step + 1) / (STEPS.length + 1)) * 100;
 
       document.getElementById("app").innerHTML = `
-        ${topBarHTML(`Aşama ${step + 1} / ${GAMES.length}`, g.tag)}
+        ${topBarHTML(`Adım ${step + 1} / ${STEPS.length}`, s.tag)}
         <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <h1>${g.title}</h1>
-        <p class="sub">${g.sub}</p>
+        <h1>${s.title}</h1>
+        <p class="sub">${s.sub}</p>
         <div class="game-stage" id="stage"></div>
       `;
 
       const stage = document.getElementById("stage");
-      if (g.id === "xo") initXO(stage);
-      else if (g.id === "slide") initSlide(stage);
-      else if (g.id === "car") initCar(stage);
-      else if (g.id === "fw") initFW(stage);
+      if (s.kind === "xo") initXO(stage);
+      else if (s.kind === "slide") initSlide(stage);
+      else if (s.kind === "quiz") initQuiz(stage, s);
+    }
+
+    function initQuiz(stage, q) {
+      stage.innerHTML = `
+        <div class="quiz-grid">
+          ${q.options.map(opt => `
+            <button type="button" class="quiz-btn" data-mood="${opt.mood}">${opt.label}</button>
+          `).join("")}
+        </div>
+      `;
+      stage.querySelectorAll(".quiz-btn").forEach(btn => {
+        btn.onclick = () => addPointAndNext(btn.dataset.mood);
+      });
     }
 
     function initXO(stage) {
@@ -694,8 +772,7 @@
             if (res) {
               over = true;
               draw();
-              document.getElementById("xo-status").textContent =
-                res === "X" ? "Kazandın! 🔥" : "Berabere! 😌";
+              document.getElementById("xo-status").textContent = res === "X" ? "Kazandın! 🔥" : "Berabere! 😌";
               setTimeout(() => addPointAndNext(inferMood(res)), 450);
               return;
             }
@@ -708,8 +785,7 @@
               if (res) {
                 over = true;
                 draw();
-                document.getElementById("xo-status").textContent =
-                  res === "O" ? "O kazandı! 🌧️" : "Berabere! 😌";
+                document.getElementById("xo-status").textContent = res === "O" ? "O kazandı! 🌧️" : "Berabere! 😌";
                 setTimeout(() => addPointAndNext(inferMood(res)), 450);
                 return;
               }
@@ -780,183 +856,6 @@
       draw();
     }
 
-    function initCar(stage) {
-      const GRID = 7, CELL = 40;
-      const walls = new Set(["1,1","2,1","4,1","2,3","3,3","5,3","1,5","3,5","4,5"]);
-      const goals = [
-        { x: 6, y: 0, label: "😌", mood: "chill", color: "#4ea8de" },
-        { x: 6, y: 6, label: "🔥", mood: "hype", color: "#ff6b9d" },
-        { x: 0, y: 6, label: "🌧️", mood: "moody", color: "#9b5de5" },
-        { x: 3, y: 2, label: "🕵️", mood: "curious", color: "#00bbf9" }
-      ];
-      let car = { x: 0, y: 0 };
-
-      stage.innerHTML = `
-        <canvas id="car-cv" width="280" height="280"></canvas>
-        <div class="ctrl-row">
-          <button type="button" class="ctrl-btn" id="c-up">⬆️</button>
-          <button type="button" class="ctrl-btn" id="c-left">⬅️</button>
-          <button type="button" class="ctrl-btn" id="c-down">⬇️</button>
-          <button type="button" class="ctrl-btn" id="c-right">➡️</button>
-        </div>
-        <div style="font-size:0.8rem;color:var(--muted);">4 park noktasından (😌 🔥 🌧️ 🕵️) birine ulaş</div>
-      `;
-
-      const cv = document.getElementById("car-cv");
-      const ctx = cv.getContext("2d");
-
-      function draw() {
-        ctx.clearRect(0, 0, 280, 280);
-        for (let y = 0; y < GRID; y++) {
-          for (let x = 0; x < GRID; x++) {
-            ctx.fillStyle = walls.has(`${x},${y}`) ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.05)";
-            ctx.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4);
-          }
-        }
-        goals.forEach(g => {
-          ctx.fillStyle = g.color + "44";
-          ctx.fillRect(g.x * CELL + 3, g.y * CELL + 3, CELL - 6, CELL - 6);
-          ctx.font = "18px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(g.label, g.x * CELL + CELL / 2, g.y * CELL + CELL / 2);
-        });
-
-        ctx.fillStyle = "#ffbe0b";
-        ctx.fillRect(car.x * CELL + 8, car.y * CELL + 10, CELL - 16, CELL - 20);
-        ctx.fillStyle = "#161024";
-        ctx.fillRect(car.x * CELL + 12, car.y * CELL + 13, CELL - 24, 6);
-      }
-
-      function stepCar(dx, dy) {
-        if (locked) return;
-        const nx = car.x + dx, ny = car.y + dy;
-        if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID || walls.has(`${nx},${ny}`)) return;
-        car = { x: nx, y: ny };
-        sfx.tone(420, 0.04);
-        draw();
-        const hit = goals.find(g => g.x === car.x && g.y === car.y);
-        if (hit) setTimeout(() => addPointAndNext(hit.mood), 260);
-      }
-
-      document.getElementById("c-up").onclick = () => stepCar(0, -1);
-      document.getElementById("c-down").onclick = () => stepCar(0, 1);
-      document.getElementById("c-left").onclick = () => stepCar(-1, 0);
-      document.getElementById("c-right").onclick = () => stepCar(1, 0);
-
-      const onKey = (e) => {
-        if (e.key === "ArrowUp") { e.preventDefault(); stepCar(0, -1); }
-        else if (e.key === "ArrowDown") { e.preventDefault(); stepCar(0, 1); }
-        else if (e.key === "ArrowLeft") { e.preventDefault(); stepCar(-1, 0); }
-        else if (e.key === "ArrowRight") { e.preventDefault(); stepCar(1, 0); }
-      };
-      window.addEventListener("keydown", onKey);
-      cleanupFn = () => window.removeEventListener("keydown", onKey);
-
-      draw();
-    }
-
-    function initFW(stage) {
-      let fx = 24, wx = 58;
-      let fireDone = false, waterDone = false;
-      let firstArrived = null;
-
-      stage.innerHTML = `
-        <canvas id="fw-cv" width="340" height="190"></canvas>
-        <div class="fw-controls">
-          <div class="fw-box">
-            <strong style="color:#ff6b9d;">🔥 Ateş (A / D)</strong>
-            <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
-              <button type="button" class="ctrl-btn" id="f-left">⬅️</button>
-              <button type="button" class="ctrl-btn" id="f-right">➡️</button>
-            </div>
-          </div>
-          <div class="fw-box">
-            <strong style="color:#5ce1e6;">💧 Su (← / →)</strong>
-            <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
-              <button type="button" class="ctrl-btn" id="w-left">⬅️</button>
-              <button type="button" class="ctrl-btn" id="w-right">➡️</button>
-            </div>
-          </div>
-        </div>
-        <div id="fw-status" style="font-size:0.82rem;color:var(--muted);">İkisini de kendi kapısına ulaştır!</div>
-      `;
-
-      const cv = document.getElementById("fw-cv");
-      const ctx = cv.getContext("2d");
-
-      function draw() {
-        ctx.clearRect(0, 0, 340, 190);
-        ctx.fillStyle = "rgba(255,255,255,0.14)";
-        ctx.fillRect(0, 146, 340, 44);
-
-        ctx.fillStyle = "rgba(255, 107, 157, 0.35)";
-        ctx.fillRect(268, 96, 28, 50);
-        ctx.strokeStyle = "#ff6b9d";
-        ctx.strokeRect(268, 96, 28, 50);
-
-        ctx.fillStyle = "rgba(92, 225, 230, 0.35)";
-        ctx.fillRect(302, 96, 28, 50);
-        ctx.strokeStyle = "#5ce1e6";
-        ctx.strokeRect(302, 96, 28, 50);
-
-        ctx.fillStyle = "#ff6b9d";
-        ctx.beginPath();
-        ctx.arc(fx, 134, 12, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#5ce1e6";
-        ctx.beginPath();
-        ctx.arc(wx, 134, 12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function moveChar(who, dir) {
-        if (locked) return;
-        sfx.tone(who === "fire" ? 520 : 390, 0.04);
-        if (who === "fire" && !fireDone) {
-          fx = Math.max(16, Math.min(282, fx + dir * 22));
-          if (fx >= 268) {
-            fireDone = true;
-            if (!firstArrived) firstArrived = "hype";
-          }
-        }
-        if (who === "water" && !waterDone) {
-          wx = Math.max(16, Math.min(316, wx + dir * 22));
-          if (wx >= 302) {
-            waterDone = true;
-            if (!firstArrived) firstArrived = "chill";
-          }
-        }
-        draw();
-
-        if (fireDone && waterDone) {
-          document.getElementById("fw-status").textContent = "İkisi de kapıda! Önerilerin hazırlanıyor...";
-          setTimeout(() => addPointAndNext(firstArrived || "curious"), 320);
-        } else if (fireDone || waterDone) {
-          document.getElementById("fw-status").textContent = fireDone
-            ? "🔥 Ateş kapıda! Şimdi 💧 Suyu ulaştır."
-            : "💧 Su kapıda! Şimdi 🔥 Ateşi ulaştır.";
-        }
-      }
-
-      document.getElementById("f-left").onclick = () => moveChar("fire", -1);
-      document.getElementById("f-right").onclick = () => moveChar("fire", 1);
-      document.getElementById("w-left").onclick = () => moveChar("water", -1);
-      document.getElementById("w-right").onclick = () => moveChar("water", 1);
-
-      const onKey = (e) => {
-        if (e.key.toLowerCase() === "a") moveChar("fire", -1);
-        else if (e.key.toLowerCase() === "d") moveChar("fire", 1);
-        else if (e.key === "ArrowLeft") { e.preventDefault(); moveChar("water", -1); }
-        else if (e.key === "ArrowRight") { e.preventDefault(); moveChar("water", 1); }
-      };
-      window.addEventListener("keydown", onKey);
-      cleanupFn = () => window.removeEventListener("keydown", onKey);
-
-      draw();
-    }
-
     function paintCards(moodKey) {
       currentMood = moodKey;
       const cat = CATALOG[moodKey];
@@ -1017,14 +916,13 @@
     }
 
     function renderFinal() {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       locked = false;
       sfx.win();
       const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
       const cat = CATALOG[winner];
 
       document.getElementById("app").innerHTML = `
-        ${topBarHTML("Tamamlandı • 4 / 4 Oyun", "✨ Ruh Hali Önerileri")}
+        ${topBarHTML("Tamamlandı • 12 / 12 Adım", "✨ Ruh Hali Önerileri")}
         <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
         <div class="mood-pill">${cat.badge}</div>
         <h1>${cat.title}</h1>

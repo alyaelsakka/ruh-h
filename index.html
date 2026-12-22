@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruh Hali Arcade | Bulmaca & Labirent</title>
+  <title>Ruh Hali Arcade | Duygu Durumu & Öneri Sitesi</title>
   <style>
     :root {
       --bg1: #0d0f1e;
@@ -54,6 +54,7 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .game-tag {
@@ -66,7 +67,7 @@
       font-size: 0.76rem;
     }
 
-    .sound-btn {
+    .top-btn {
       background: rgba(255, 255, 255, 0.07);
       color: var(--text);
       border: 1px solid var(--border);
@@ -75,9 +76,15 @@
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .sound-btn.active {
+    .top-btn:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    .top-btn.active {
       border-color: var(--accent2);
       color: var(--accent2);
     }
@@ -165,7 +172,6 @@
       cursor: pointer;
     }
 
-    /* XO Izgarası */
     .xo-grid {
       display: grid;
       grid-template-columns: repeat(3, 78px);
@@ -190,7 +196,6 @@
       background: rgba(92, 225, 230, 0.12);
     }
 
-    /* Blok Kaydırma Izgarası */
     .slide-grid {
       display: grid;
       grid-template-columns: repeat(3, 76px);
@@ -347,25 +352,25 @@
     const GAMES = [
       {
         id: "xo",
-        tag: "Oyun 1/4 • XO",
+        tag: "Aşama 1/4 • XO",
         title: "1. XO Tahtasında Hamleni Yap!",
         sub: "Köşeleri, merkezi veya kenarları seçerek maçı bitir; oyun tarzın ruh haline puan yazar."
       },
       {
         id: "slide",
-        tag: "Oyun 2/4 • Blok Kaydırma",
+        tag: "Aşama 2/4 • Blok Kaydırma",
         title: "2. Taşları 1'den 8'e Sırala!",
         sub: "Boşluğun yanındaki taşlara tıklayarak bulmacayı çöz (hamle hızın modunu belirler)."
       },
       {
         id: "car",
-        tag: "Oyun 3/4 • Araba Sürme Bulmaca",
+        tag: "Aşama 3/4 • Araba Sürme Bulmaca",
         title: "3. Aracı İstediğin Mod Parkına Sür!",
         sub: "Ok tuşları veya yön butonlarıyla engelleri aş ve 4 mod park yerinden (😌 🔥 🌧️ 🕵️) birine gir."
       },
       {
         id: "fw",
-        tag: "Oyun 4/4 • Ateş & Su Labirent",
+        tag: "Aşama 4/4 • Ateş & Su Labirent",
         title: "4. Ateş ve Suyu Kendi Kapılarına Ulaştır!",
         sub: "🔥 Ateş (A/D) ve 💧 Su (←/→) karakterlerini kendi kapılarına götür; önce varan moduna puan verir."
       }
@@ -386,17 +391,7 @@
           ["Paterson", "Sıradan bir otobüs şoförünün günlük rutinleri içinde şiir yazma alışkanlığını konu alıyor.", "Sakin akışı ve gözlem gücüyle zihni yavaşlatıyor."],
           ["My Neighbor Totoro", "Kırsala taşınan iki kardeşin ormandaki doğa ruhlarıyla kurduğu sıcak bağı anlatıyor.", "Saf ve telaşsız dünyasıyla kafa dağıtıyor."],
           ["About Time", "Zamanı hafifçe geri sarabilen bir gencin günlük anların değerini fark edişini izliyoruz.", "Sıcak aile ilişkileri ve huzurlu tonuyla öne çıkıyor."],
-          ["The Intouchables", "Birbirinden çok farklı iki insanın beklenmedik dostluğunu ve gündelik uyumunu konu alıyor.", "Samimi esprileri ve içtenliğiyle keyif veriyor."],
-          ["Midnight in Paris", "Paris tatilinde geceleri farklı bir döneme adım atan bir yazarın hikayesini anlatıyor.", "Romantik ve masalsı sokak atmosferiyle dinlendiriyor."],
-          ["Julie & Julia", "Farklı dönemlerde yaşayan iki kadının yemek pişirme tutkusu etrafında kesişen hikayesini izliyoruz.", "Sıcak mutfak sahneleri ve iyimser tonuyla keyif veriyor."],
-          ["The Intern", "Emekli bir adamın genç bir girişim ekibinde stajyer olarak işe başlamasını konu alıyor.", "Yumuşak mizahı ve dingin temposuyla rahat izleniyor."],
-          ["Whisper of the Heart", "Kitap okumayı seven genç bir kızın kendi hikayesini yazma yolculuğunu anlatıyor.", "Sade, sıcak ve ilham veren bir ritmi var."],
-          ["Little Forest", "Şehir hayatını bırakıp köyündeki evde mevsimlere göre yemekler hazırlayan bir genci izliyoruz.", "Doğa sesleri ve sade yaşam ritmiyle zihni boşaltıyor."],
-          ["Coda", "İşitme engelli ailesinin tek duyan üyesi olan genç bir kızın müzik tutkusunu konu alıyor.", "İçten aile bağları ve aydınlık tonuyla iyi hissettiriyor."],
-          ["Green Book", "1960'larda bir konser turnesine çıkan iki zıt karakterin yolculuk boyunca kurduğu dostluğu anlatıyor.", "Diyalogları ve sıcak temposuyla keyifli akıyor."],
-          ["School of Rock", "Kendini bir okulda müzik öğretmeni olarak bulan bir müzisyenin öğrencilerle kurduğu bağı izliyoruz.", "Neşeli enerjisi ve yormayan mizahıyla gülümsetiyor."],
-          ["The Terminal", "Bürokratik bir engel yüzünden havalimanında mahsur kalan bir yolcunun günlük yaşamını konu alıyor.", "Sıcak insan ilişkileri ve tatlı temposuyla akıyor."],
-          ["A Good Year", "Londra'daki yoğun işini bırakıp Güney Fransa'da miras kalan bir bağa giden adamı anlatıyor.", "Güneşli manzaraları ve yavaşlayan temposuyla dinlendiriyor."]
+          ["The Intouchables", "Birbirinden çok farklı iki insanın beklenmedik dostluğunu ve gündelik uyumunu konu alıyor.", "Samimi esprileri ve içtenliğiyle keyif veriyor."]
         ],
         movieNotes: ["Hafta sonu dinginliği için birebir.", "Günün yorgunluğunu hafifleten sıcak bir ton.", "Zihni yavaşlatan akıcı bir anlatım.", "Sade ve içten atmosferiyle öne çıkıyor.", "Kafa dağıtmaya uygun yumuşak bir seçim."],
         songs: [
@@ -409,17 +404,7 @@
           ["Put Your Records On - Corinne Bailey Rae", "Corinne Bailey Rae Put Your Records On", "Sıcak ve içten vokaliyle günün yorgunluğunu alıyor."],
           ["Sunflower - Rex Orange County", "Rex Orange County Sunflower", "Hafif ve neşeli ritmiyle kafayı yormadan akıyor."],
           ["Pink + White - Frank Ocean", "Frank Ocean Pink White", "Durgun ve katmanlı düzenlemesiyle sakinlik veriyor."],
-          ["Here Comes The Sun - The Beatles", "The Beatles Here Comes The Sun", "Aydınlık melodisiyle içe ferahlık getiriyor."],
-          ["Bloom - The Paper Kites", "The Paper Kites Bloom", "Fısıltı gibi yumuşak vokaliyle sakinleştiriyor."],
-          ["Budapest - George Ezra", "George Ezra Budapest", "Sıcak tonu ve sade ritmiyle keyifli bir akış sunuyor."],
-          ["Riptide - Vance Joy", "Vance Joy Riptide", "Hafif ve tanıdık melodisiyle modunu tazeliyor."],
-          ["Sunday Morning - Maroon 5", "Maroon 5 Sunday Morning", "Yumuşak caz dokunuşlarıyla huzurlu bir ritim kuruyor."],
-          ["Yellow - Coldplay", "Coldplay Yellow", "Sıcak gitar tonlarıyla dingin bir atmosfer yaratıyor."],
-          ["River Flows in You - Yiruma", "Yiruma River Flows in You", "Sade piyano ezgisiyle zihni dinlendiriyor."],
-          ["Landslide - Fleetwood Mac", "Fleetwood Mac Landslide", "Akustik dokusuyla zamansız bir sakinlik sunuyor."],
-          ["Dreams - Fleetwood Mac", "Fleetwood Mac Dreams", "Akıcı ve yumuşak bas çizgisiyle rahatlatıyor."],
-          ["Flightless Bird - Iron & Wine", "Iron and Wine Flightless Bird", "Durgun ve naif tınısıyla dingin bir alan açıyor."],
-          ["Location - Khalid", "Khalid Location", "Yumuşak ritmiyle yormayan modern bir akşam parçası."]
+          ["Here Comes The Sun - The Beatles", "The Beatles Here Comes The Sun", "Aydınlık melodisiyle içe ferahlık getiriyor."]
         ],
         songNotes: ["Arka planda akıp giden dingin bir tını.", "Kulaklığı takıp gevşemek için ideal.", "Yumuşak temposuyla ritmini dengeler.", "Sade ve ferah bir ses atmosferi.", "Günün stresini azaltan sakin melodi."],
         series: [
@@ -432,17 +417,7 @@
           ["A Man on the Inside", "Emekli bir adamın gizli bir gözlem görevine dahil olmasını izliyoruz.", "Sakin, meraklı ve gülümseten bir ton sunuyor."],
           ["Chef's Table", "Farklı coğrafyalardaki şeflerin mutfak felsefelerini ve yaratım süreçlerini anlatıyor.", "Görsel dinginliği ve ilham veren anlatımıyla dinlendiriyor."],
           ["Somebody Feed Phil", "Sunucunun şehir şehir gezip yerel lezzetleri ve insanları tanıdığı bir yolculuğu konu alıyor.", "Neşeli ve samimi enerjisiyle mod yükseltiyor."],
-          ["Anne with an E", "Hayal gücü kuvvetli genç bir kızın yeni çevresindeki uyum arayışını izliyoruz.", "Doğa manzaraları ve sıcak hikayesiyle sarıyor."],
-          ["Friends", "New York'ta yaşayan altı yakın arkadaşın gündelik hayatlarını ve dostluklarını takip ediyor.", "Tanıdık ve rahatlatıcı atmosferiyle kafa dağıtıyor."],
-          ["How I Met Your Mother", "Bir arkadaş grubunun şehirdeki anılarını ve maceralarını sıcak bir dille anlatıyor.", "Akıcı ve eğlenceli yapısıyla yormadan izleniyor."],
-          ["New Girl", "Ayrılık sonrası üç erkekle aynı eve taşınan neşeli bir öğretmenin hayatını konu alıyor.", "Hafif komedisi ve samimi karakterleriyle keyif veriyor."],
-          ["Community", "Bir halk yüksekokulunda kurulan çalışma grubunun absürt ama sıcak maceralarını izliyoruz.", "Yaratıcı bölümleriyle sıkmadan eğlendiriyor."],
-          ["Kim's Convenience", "Toronto'da küçük bir market işleten ailenin gündelik diyaloglarını konu alıyor.", "Sıcak, kısa ve içten bölümleriyle dinlendiriyor."],
-          ["Derry Girls", "1990'larda küçük bir kasabada liseye giden dört arkadaşın telaşlı günlerini anlatıyor.", "Enerjik ama sıcacık mizahıyla yüz güldürüyor."],
-          ["Ghosts", "Eski bir malikaneye taşınan genç bir çiftin evdeki tuhaf ama zararsız sakinlerle uyumunu izliyoruz.", "Hafif fantastik dokusu ve tatlı esprileriyle akıyor."],
-          ["Our Planet", "Dünyanın farklı ekosistemlerini ve doğanın döngüsünü büyüleyici görüntülerle sunuyor.", "Görsel huzuru ve sakin anlatımıyla zihni dinlendiriyor."],
-          ["Gilmore Girls", "Küçük bir kasabada yaşayan anne ve kızının hızlı diyaloglarla dolu günlük yaşamını anlatıyor.", "Kahve kokulu kasaba atmosferiyle sakinlik veriyor."],
-          ["Midnight Diner: Tokyo Stories", "Gece yarısı açılan küçük bir lokantaya gelen müşterilerin kısa hayat kesitlerini izliyoruz.", "Yavaş, sade ve huzurlu anlatımıyla dinginlik sağlıyor."]
+          ["Anne with an E", "Hayal gücü kuvvetli genç bir kızın yeni çevresindeki uyum arayışını izliyoruz.", "Doğa manzaraları ve sıcak hikayesiyle sarıyor."]
         ],
         seriesNotes: ["Kısa ve yormayan bölümlerle akıyor.", "Arka planda bile iyi hissettiren sıcak ton.", "Zihni dinlendiren samimi bir dünya.", "Hafta sonu molası için ideal seçim.", "Gülümseten ve sakinleştiren bir atmosfer."]
       },
@@ -460,17 +435,7 @@
           ["Scott Pilgrim vs. the World", "Bir gencin hoşlandığı kişinin eski sevgilileriyle sıra dışı düellolara girmesini anlatıyor.", "Oyun estetiği ve hızlı kurgusuyla canlı bir enerji sunuyor."],
           ["Dungeons & Dragons: Honor Among Thieves", "Uyumsuz bir hırsız ekibinin kayıp bir yadigarı bulmak için yola çıkışını izliyoruz.", "Macera ve mizah dengesiyle eğlenceli akıyor."],
           ["Everything Everywhere All at Once", "Çoklu evrenler arasında geçiş yapan bir kadının sıra dışı mücadelesini konu alıyor.", "Yaratıcılığı ve temposuyla şaşırtıcı bir ivme yakalıyor."],
-          ["The Mitchells vs. the Machines", "Yolculuk halindeki sıradan bir ailenin beklenmedik bir krizle başa çıkışını anlatıyor.", "Hızlı esprileri ve renkli tarzıyla enerji veriyor."],
-          ["Mission: Impossible - Fallout", "Zamana karşı yarışan bir ajanın imkansız görünen bir görevi durdurma çabasını izliyoruz.", "Nefes kesen kovalamacalarıyla tempoyu zirvede tutuyor."],
-          ["John Wick", "Eski hayatından uzaklaşmış bir adamın yeniden yeraltı dünyasına dönüşünü konu alıyor.", "Akıcı aksiyon koreografisiyle yüksek tempo sunuyor."],
-          ["Guardians of the Galaxy", "Galaksinin farklı köşelerinden gelen uyumsuz bir ekibin bir araya gelişini anlatıyor.", "Müzikleri, mizahı ve macerasıyla enerji katıyor."],
-          ["Ford v Ferrari", "1966 Le Mans yarışı için sınırları zorlayan bir tasarımcı ve pilotun mücadelesini izliyoruz.", "Yarış sahneleri ve rekabet duygusuyla heyecan veriyor."],
-          ["Ocean's Eleven", "Kusursuz bir planla büyük bir soygun organize eden karizmatik bir ekibi konu alıyor.", "Kıvrak zekası ve akıcı kurgusuyla hiç sıkmıyor."],
-          ["Kingsman: The Secret Service", "Sıradan bir gencin gizli ve seçkin bir istihbarat teşkilatına kabul edilme sürecini anlatıyor.", "Dinamik aksiyonu ve enerjik tarzıyla dikkat çekiyor."],
-          ["The Gentlemen", "İşini devretmeye çalışan bir girişimcinin etrafında gelişen zekice hamleleri izliyoruz.", "Hızlı diyalogları ve hareketli kurgusuyla sürüklüyor."],
-          ["Bullet Train", "Hızlı trende yolları kesişen farklı karakterlerin karmaşık karşılaşmasını konu alıyor.", "Renkli temposu ve kara mizahıyla dinamik ilerliyor."],
-          ["Rush", "Pistlerde birbirini sonuna kadar zorlayan iki Formula 1 pilotunun rekabetini anlatıyor.", "Hız, tutku ve rekabet enerjisini doğrudan hissettiriyor."],
-          ["Now You See Me", "Sahne gösterileri sırasında büyük soygunlar gerçekleştiren illüzyonist ekibini izliyoruz.", "Sürprizli akışı ve canlı ritmiyle dikkati diri tutuyor."]
+          ["The Mitchells vs. the Machines", "Yolculuk halindeki sıradan bir ailenin beklenmedik bir krizle başa çıkışını anlatıyor.", "Hızlı esprileri ve renkli tarzıyla enerji veriyor."]
         ],
         movieNotes: ["Temposu bir an bile düşmeyen akıcı bir seçim.", "Enerjini yukarı çekecek dinamik sahneler.", "Heyecanı diri tutan sürükleyici kurgu.", "Canlı atmosferiyle modunu ateşler.", "Tek oturuşta bitireceğin yüksek ritim."],
         songs: [
@@ -483,17 +448,7 @@
           ["Feel It Still - Portugal. The Man", "Portugal The Man Feel It Still", "Akıcı ve ritmik yapısıyla tempoyu yüksek tutuyor."],
           ["Starboy - The Weeknd", "The Weeknd Starboy", "Keskin ritmiyle odak ve hareket hissi uyandırıyor."],
           ["Dog Days Are Over - Florence + The Machine", "Florence The Machine Dog Days Are Over", "Katmanlı ve coşkulu yükselişiyle enerjiyi zirveye taşıyor."],
-          ["Levels - Avicii", "Avicii Levels", "Bilindik melodisiyle anında hareket isteği uyandırıyor."],
-          ["Don't Stop Me Now - Queen", "Queen Dont Stop Me Now", "İlk saniyeden itibaren coşku ve neşe veriyor."],
-          ["Believer - Imagine Dragons", "Imagine Dragons Believer", "Güçlü davullarıyla yüksek enerji ve motivasyon sağlıyor."],
-          ["Run the World - Beyoncé", "Beyonce Run the World", "Sert ritmiyle özgüven ve hareket enerjisi katıyor."],
-          ["Daft Punk - Harder, Better, Faster, Stronger", "Daft Punk Harder Better Faster Stronger", "Elektronik ritmiyle tempoyu hızlandırıyor."],
-          ["Industry Baby - Lil Nas X", "Lil Nas X Industry Baby", "Bando üflemelileri ve enerjik ritmiyle yükseltiyor."],
-          ["Physical - Dua Lipa", "Dua Lipa Physical", "80'ler esintili hızlı temposuyla enerjiyi zirvede tutuyor."],
-          ["Thunderstruck - AC/DC", "ACDC Thunderstruck", "Gitar girişiyle anında adrenalin yükseltiyor."],
-          ["Wake Me Up - Avicii", "Avicii Wake Me Up", "Akustik girişten coşkulu ritme geçişiyle canlandırıyor."],
-          ["24K Magic - Bruno Mars", "Bruno Mars 24K Magic", "Parlak ve hareketli ritmiyle eğlence katıyor."],
-          ["Take On Me - a-ha", "a-ha Take On Me", "Yüksek enerjili synth melodisiyle modunu parlatıyor."]
+          ["Levels - Avicii", "Avicii Levels", "Bilindik melodisiyle anında hareket isteği uyandırıyor."]
         ],
         songNotes: ["Sesini açınca modunu anında yükseltir.", "Yüksek ritmiyle yerinde durdurmaz.", "Enerji patlaması yaşatan dinamik parça.", "Hareketli tempona tam eşlik eder.", "Canlı ve coşkulu bir ritim desteği."],
         series: [
@@ -506,17 +461,7 @@
           ["Money Heist", "Titizlikle planlanmış büyük bir soygunun adım adım ilerleyişini izliyoruz.", "Her bölümde yeni bir hamleyle heyecanı diri tutuyor."],
           ["Daredevil", "Gündüz hukukçu, gece şehrin sokaklarında adalet arayan bir adamın mücadelesini anlatıyor.", "Aksiyon koreografisi ve karanlık temposuyla öne çıkıyor."],
           ["Drive to Survive", "Formula 1 padokundaki rekabeti, stratejileri ve pist heyecanını ekrana taşıyor.", "Hız ve rekabet duygusunu doğrudan hissettiriyor."],
-          ["Invincible", "Süper güçlü bir babanın izinden giden gencin kahramanlığa ilk adımlarını anlatıyor.", "Hızlı dönüşleri ve yüksek temposuyla dikkat çekiyor."],
-          ["The Mandalorian", "Galaksinin uzak köşelerinde ödül avcılığı yapan gizemli bir savaşçının yolculuğunu izliyoruz.", "Macera dolu bölümleri ve akıcı temposuyla sarıyor."],
-          ["Peaky Blinders", "1920'lerde kendi imparatorluğunu kurmaya çalışan bir ailenin yükselişini konu alıyor.", "Güçlü müzikleri ve keskin atmosferiyle enerji veriyor."],
-          ["Squid Game", "Büyük bir ödül için zorlu çocuk oyunlarına katılan yarışmacıların mücadelesini anlatıyor.", "Yüksek gerilimiyle bölümleri arka arkaya izletiyor."],
-          ["Reacher", "Gittiği kasabalarda beklenmedik olayların ortasında kalan eski bir askeri polisin hikayesini izliyoruz.", "Net aksiyonu ve hızlı temposuyla akıcı ilerliyor."],
-          ["Alice in Borderland", "Boşalmış bir Tokyo'da hayatta kalmak için zorlu oyunları çözmek zorunda kalan gençleri anlatıyor.", "Hızlı kurgusu ve adrenaliniyle dikkati diri tutuyor."],
-          ["The Witcher", "Canavar avcısı bir savaşçının kaderle kesişen yolculuklarını konu alıyor.", "Macera, aksiyon ve fantastik dünyasıyla hareket katıyor."],
-          ["Vikings", "Bilinmeyen denizlere yelken açan kuzeyli savaşçıların keşif ve mücadelelerini izliyoruz.", "Coşkulu savaş sahneleriyle yüksek enerji sunuyor."],
-          ["Fallout", "Yer altındaki sığınaktan çıkıp bambaşka bir dış dünyayla karşılaşan genç bir kadını anlatıyor.", "Kara mizahı ve macera temposuyla sürükliyor."],
-          ["Jack Ryan", "Masa başı analizlerden saha operasyonlarına uzanan bir istihbarat uzmanını takip ediyor.", "Küresel gerilimi ve temposuyla heyecanı koruyor."],
-          ["3 Body Problem", "Bilim insanlarını etkileyen sıra dışı olayların ardındaki büyük sırrı araştıran ekibi izliyoruz.", "Büyük ölçekli merak ve temposuyla içine çekiyor."]
+          ["Invincible", "Süper güçlü bir babanın izinden giden gencin kahramanlığa ilk adımlarını anlatıyor.", "Hızlı dönüşleri ve yüksek temposuyla dikkat çekiyor."]
         ],
         seriesNotes: ["Bölümler arka arkaya akıp gidecek.", "Yüksek enerjisiyle ekran başına kilitler.", "Heyecan ve tempo arayanlar için birebir.", "Dinamik kurgusuyla hiç hız kesmiyor.", "Adrenalini canlı tutan sürükleyici seri."]
       },
@@ -534,17 +479,7 @@
           ["Atonement", "Tek bir yanlış anlamanın yıllara yayılan sonuçlarını ve pişmanlığı konu alıyor.", "Dramatik ağırlığı ve atmosferiyle etkileyici bir tablo çiziyor."],
           ["The Whale", "Kendi kabuğuna çekilmiş bir adamın kızıyla yeniden bağ kurma çabasını izliyoruz.", "İnsani kırılganlıklara odaklanan yoğun bir drama sunuyor."],
           ["Manchester by the Sea", "Geçmişteki ağır bir kaybın ardından memleketine dönen bir adamın iç dünyasını anlatıyor.", "Gösterişsiz ve gerçekçi keder tonuyla öne çıkıyor."],
-          ["500 Days of Summer", "Bir ilişkinin başlangıcından bitişine uzanan anıları kronolojik olmayan bir sırayla izliyoruz.", "Duygusal iniş çıkışları samimi bir dille yansıtıyor."],
-          ["Aftersun", "Bir babanın ve kızının yıllar öncesine ait tatil anılarını yetişkin gözüyle hatırlamasını konu alıyor.", "Sessiz detayları ve derin duygusuyla uzun süre akılda kalıyor."],
-          ["Drive My Car", "Bir tiyatro yönetmeninin sahnelediği oyun ve yolculuklar boyunca kendi kaybıyla yüzleşmesini izliyoruz.", "Sabırlı, derin ve iyileştirici bir anlatımı var."],
-          ["Marriage Story", "Bir çiftin ayrılık sürecindeki kırılganlıklarını ve insani yanlarını yakından takip ediyor.", "Gerçekçi diyalogları ve duygusal derinliğiyle etkiliyor."],
-          ["Blue Valentine", "Bir ilişkinin ilk heyecanı ile yıllar sonraki yorgunluğunu iç içe kurgulayarak anlatıyor.", "Samimi ve dokunaklı atmosferiyle öne çıkıyor."],
-          ["Call Me by Your Name", "İtalya'da geçen bir yaz mevsiminde filizlenen gençlik duygularını ve ilk kalp kırıklığını izliyoruz.", "Sıcak yaz ışığı ve hüzünlü final tonuyla sarıyor."],
-          ["The Perks of Being a Wallflower", "İçe kapanık bir gencin lisede yeni arkadaşlıklarla kendi sesini bulma sürecini konu alıyor.", "Hem kırılgan hem umut veren sıcak bir tonu var."],
-          ["Dead Poets Society", "Katı kurallı bir okulda öğrencilerine kendi seslerini bulmayı öğreten bir edebiyat öğretmenini anlatıyor.", "İlham verici ve duygusal etkisi yüksek bir klasik."],
-          ["Good Will Hunting", "Üstün zekasına rağmen geçmiş yaraları yüzünden kendini geri çeken bir gencin hikayesini izliyoruz.", "İnsani bağlar ve yüzleşme üzerine güçlü bir drama."],
-          ["A Silent Voice", "Geçmişteki hatalarını telafi etmeye çalışan bir gencin sessiz iletişim arayışını anlatıyor.", "Duygusal incelikleri ve müzikleriyle derin iz bırakıyor."],
-          ["Moonlight", "Bir gencin çocukluktan yetişkinliğe uzanan kimlik ve aidiyet arayışını üç bölümde izliyoruz.", "Şiirsel görüntüleri ve sakin duygusuyla büyülüyor."]
+          ["500 Days of Summer", "Bir ilişkinin başlangıcından bitişine uzanan anıları kronolojik olmayan bir sırayla izliyoruz.", "Duygusal iniş çıkışları samimi bir dille yansıtıyor."]
         ],
         movieNotes: ["İçindeki duyguya sessizce eşlik eden bir anlatı.", "Düşünceli geceler için derin bir atmosfer.", "Kalbe dokunan sade ve etkileyici sahneler.", "Hüzün ve sıcaklığı dengede tutan bir hikaye.", "İzledikten sonra da zihinde yankılanan bir ton."],
         songs: [
@@ -557,17 +492,7 @@
           ["Je te laisserai des mots - Patrick Watson", "Patrick Watson Je te laisserai des mots", "Yumuşak piyanosu ve sakin temposuyla hüzünlü bir dinginlik veriyor."],
           ["Breathe Me - Sia", "Sia Breathe Me", "Kırılgan ve yoğun yorumuyla güçlü bir etki bırakıyor."],
           ["Saturn - Sleeping At Last", "Sleeping At Last Saturn", "Sakin yaylıları ve düşünceli sözleriyle derinleşiyor."],
-          ["All I Want - Kodaline", "Kodaline All I Want", "Duygusal yükselişiyle içteki hissi dışa vuruyor."],
-          ["Skin - Rag'n'Bone Man", "Rag n Bone Man Skin", "Derin vokaliyle hüzünlü ama güçlü bir ton sunuyor."],
-          ["To Build A Home - The Cinematic Orchestra", "The Cinematic Orchestra To Build A Home", "Piyano ve yaylıların uyumuyla derin bir atmosfer kuruyor."],
-          ["Happier Than Ever - Billie Eilish", "Billie Eilish Happier Than Ever", "Sakin başlayıp yükselen yapısıyla duyguyu taşıyor."],
-          ["Glimpse of Us - Joji", "Joji Glimpse of Us", "Yalın piyano eşliğinde buruk bir anı hissi bırakıyor."],
-          ["Sparks - Coldplay", "Coldplay Sparks", "Akustik ve yumuşak yapısıyla gece moduna eşlik ediyor."],
-          ["Cherry Wine - Hozier", "Hozier Cherry Wine", "Akustik gitarı ve sakin vokaliyle içe işliyor."],
-          ["Fourth of July - Sufjan Stevens", "Sufjan Stevens Fourth of July", "Fısıltı gibi ilerleyen dokusuyla derin bir sükunet veriyor."],
-          ["Exile - Taylor Swift ft. Bon Iver", "Taylor Swift Exile", "İki vokalin uyumuyla hüzünlü bir diyalog kuruyor."],
-          ["I Found - Amber Run", "Amber Run I Found", "Yankılı ve dingin melodisiyle duygusal bir alan açıyor."],
-          ["Space Song - Beach House", "Beach House Space Song", "Hayalperest ve dalgın tınısıyla düşüncelere eşlik ediyor."]
+          ["All I Want - Kodaline", "Kodaline All I Want", "Duygusal yükselişiyle içteki hissi dışa vuruyor."]
         ],
         songNotes: ["Gece sessizliğinde derine inen bir tını.", "Duygularına alan açan sade bir melodi.", "İçe dönük anlara eşlik eden yumuşak ses.", "Buruk ama huzur veren bir atmosfer.", "Dalgın düşüncelere eşlik eden derin parça."],
         series: [
@@ -580,17 +505,7 @@
           ["Station Eleven", "Büyük bir salgının ardından sanat ve tiyatroyla ayakta kalan bir topluluğu izliyoruz.", "Kırılganlık ve bağ kurma temasını şiirsel işliyor."],
           ["One Day", "Yıllar içinde aynı günde kesişen anlar üzerinden iki kişinin değişimini konu alıyor.", "Zamana yayılan duygusal bir izlek sunuyor."],
           ["Better Call Saul", "Hırslı ve kırılgan bir avukatın adım adım başka bir kimliğe dönüşümünü anlatıyor.", "Sabırlı ve derinlikli karakter incelemesiyle öne çıkıyor."],
-          ["Call My Agent!", "Paris'teki bir yetenek ajansının perde arkasındaki insani kırılmaları ve telaşları izliyoruz.", "Hem tatlı hem buruk anlarıyla akıyor."],
-          ["The Haunting of Hill House", "Eski bir evde büyüyen kardeşlerin yıllar sonra geçmişleriyle yüzleşmesini konu alıyor.", "Korku örtüsünün altında derin bir aile ve yas draması barındırıyor."],
-          ["Six Feet Under", "Bir cenaze evi işleten ailenin her bölümde yaşam ve kayıp üzerine düşündüren hikayesini anlatıyor.", "İnsani kırılganlıkları derinlemesine işliyor."],
-          ["Atypical", "Kendi bağımsızlığını kazanmaya çalışan otizmli bir gencin ve ailesinin günlük hayatını izliyoruz.", "Samimi, sıcak ve duygusal dengesi yüksek bir anlatı."],
-          ["Maid", "Zorlu şartlarda kızıyla yeni bir hayat kurmaya çalışan genç bir annenin mücadelesini konu alıyor.", "Gerçekçi ve dokunaklı hikayesiyle içine çekiyor."],
-          ["The Crown", "Tarihi olayların gölgesinde yalnızlık, sorumluluk ve aile içi gerilimleri izliyoruz.", "Ağırbaşlı temposu ve derin atmosferiyle öne çıkıyor."],
-          ["I May Destroy You", "Yaşadığı sarsıcı bir olayın ardından anılarını ve sınırlarını yeniden kuran bir yazarı anlatıyor.", "Cesur, dürüst ve duygusal açıdan çarpıcı bir yapım."],
-          ["Euphoria", "Gençlerin kimlik, aidiyet ve duygusal fırtınalarla baş etme çabalarını görsel bir dille işliyor.", "Müzikleri ve yoğun atmosferiyle dikkat çekiyor."],
-          ["Scenes from a Marriage", "Uzun süreli bir evliliğin içindeki konuşulmayan duyguları ve dönüşümü yakın planda izliyoruz.", "Sade mekanlarda güçlü oyunculuklarla ilerliyor."],
-          ["Undone", "Geçirdiği bir kazanın ardından zaman algısı değişen genç bir kadının geçmişini araştırmasını anlatıyor.", "Görsel tarzı ve duygusal arayışıyla özgün bir ton sunuyor."],
-          ["My Mister", "Hayatın yükü altında ezilen iki farklı yaştaki insanın sessiz dayanışmasını konu alıyor.", "Yavaş ilerleyen ama derinden iyileştiren bir hikayesi var."]
+          ["Call My Agent!", "Paris'teki bir yetenek ajansının perde arkasındaki insani kırılmaları ve telaşları izliyoruz.", "Hem tatlı hem buruk anlarıyla akıyor."]
         ],
         seriesNotes: ["Karakterlerin iç dünyasına odaklanan derin anlatı.", "Duygusal katmanlarıyla uzun süre akılda kalır.", "Sessiz anlarıyla bile çok şey anlatan bir seri.", "İçe dönük moduna eşlik edecek güçlü drama.", "Hem hüzünlü hem iyileştirici bir izleme deneyimi."]
       },
@@ -608,17 +523,7 @@
           ["Prisoners", "Kaybolan iki çocuğun izini süren bir babanın ve dedektifin yollarını anlatıyor.", "Yoğun ve karanlık bir soruşturma atmosferi sunuyor."],
           ["Gone Girl", "Evlilik yıldönümünde ortadan kaybolan bir kadının ardından gelişen olayları izliyoruz.", "Beklenmedik dönüşleriyle merakı sürekli taze tutuyor."],
           ["Zodiac", "Çözülmemiş bir seri cinayet dosyasının yıllar süren takibini ve ipuçlarını konu alıyor.", "Araştırma ve takıntı temasını titizlikle işliyor."],
-          ["Interstellar", "Yaşanabilir yeni gezegenler aramak için uzayın derinliklerine giden bir ekibi anlatıyor.", "Bilimsel merak ve zaman algısıyla sürükleyici bir yolculuk sunuyor."],
-          ["Se7en", "Yedi ölümcül günah teması etrafında ilerleyen karanlık bir soruşturmayı yürüten iki dedektifi izliyoruz.", "Yağmurlu atmosferi ve gerilimiyle merakı diri tutuyor."],
-          ["Parasite", "İki farklı sosyal sınıftan ailenin beklenmedik biçimde iç içe geçen hayatlarını konu alıyor.", "Her sahnede yön değiştiren zekice kurgusuyla şaşırtıyor."],
-          ["Get Out", "Kız arkadaşının ailesiyle tanışmaya giden bir gencin hissettiği tuhaf gerilimi anlatıyor.", "İpuçlarını birleştirdikçe merakı artıran bir gerilim."],
-          ["The Others", "Sisli bir adadaki büyük evde çocuklarıyla yaşayan bir annenin evde fark ettiği tuhaflıkları izliyoruz.", "Sessiz ve tekinsiz atmosferiyle sonuna kadar merak ettiriyor."],
-          ["Coherence", "Bir kuyruklu yıldız geçişi sırasında akşam yemeğinde toplanan arkadaşların yaşadığı tuhaflıkları konu alıyor.", "Düşük bütçeyle yüksek zihin jimnastiği sunuyor."],
-          ["Searching", "Kaybolan kızını bulmak için onun dijital izlerini ve bilgisayarını inceleyen bir babayı izliyoruz.", "Ekran üzerinden ilerleyen temposuyla ipucu avı hissi veriyor."],
-          ["Nightcrawler", "Gece haberleri için olay yerlerini kaydeden hırslı bir kameramanın karanlık dünyasını anlatıyor.", "Gerilimli ve tekinsiz yükselişiyle dikkat çekiyor."],
-          ["The Sixth Sense", "Sıra dışı şeyler gördüğünü söyleyen küçük bir çocukla çalışan psikoloğun hikayesini izliyoruz.", "Sakin ama gizem dolu atmosferiyle merak uyandırıyor."],
-          ["Glass Onion", "Özel bir adada düzenlenen gizemli bir hafta sonu davetinde yaşanan olayları konu alıyor.", "İpuçları ve zekice detaylarıyla keyifli bir gizem sunuyor."],
-          ["Tenet", "Zamanın akış yönünü tersine çevirebilen bir teknoloji etrafında şekillenen casusluk görevini anlatıyor.", "Kafa yoran kurgusu ve aksiyonuyla merakı canlı tutuyor."]
+          ["Interstellar", "Yaşanabilir yeni gezegenler aramak için uzayın derinliklerine giden bir ekibi anlatıyor.", "Bilimsel merak ve zaman algısıyla sürükleyici bir yolculuk sunuyor."]
         ],
         movieNotes: ["İpuçlarını birleştirirken ekran başından ayırmaz.", "Zihnini aktif tutacak katmanlı bir gizem.", "Son sahneye kadar merakını diri tutar.", "Karanlık ve sürükleyici bir atmosfer.", "Zeka oyunlarını sevenler için ideal seçim."],
         songs: [
@@ -631,17 +536,7 @@
           ["Where Is My Mind? - Pixies", "Pixies Where Is My Mind", "Tanıdık ve hafif sarsıcı melodisiyle dikkat çekiyor."],
           ["Angel - Massive Attack", "Massive Attack Angel", "Ağır ve güçlü baslarıyla gerilimli bir sahne kuruyor."],
           ["Creep - Radiohead", "Radiohead Creep", "Ham ve yoğun ifadesiyle çarpıcı bir etki bırakıyor."],
-          ["Running Up That Hill - Kate Bush", "Kate Bush Running Up That Hill", "Gizemli ve yükselterek ilerleyen ritmiyle sürükliyor."],
-          ["Redbone - Childish Gambino", "Childish Gambino Redbone", "Hipnotik ritmi ve farklı vokal tonuyla merak uyandırıyor."],
-          ["Do I Wanna Know? - Arctic Monkeys", "Arctic Monkeys Do I Wanna Know", "Ağır ve karanlık gitar rifiyle gece atmosferi kuruyor."],
-          ["Bury a Friend - Billie Eilish", "Billie Eilish Bury a Friend", "Minimalist ve tekinsiz ses efektleriyle dikkat çekiyor."],
-          ["Paranoid Android - Radiohead", "Radiohead Paranoid Android", "Beklenmedik geçişleriyle zihni şaşırtan bir yolculuk sunuyor."],
-          ["Glory Box - Portishead", "Portishead Glory Box", "Koyu ve sinematik dokusuyla gizemli bir sahne yaratıyor."],
-          ["Seven Nation Army - The White Stripes", "The White Stripes Seven Nation Army", "Tekrarlayan bas hattıyla gerilim ve odak hissi veriyor."],
-          ["Veridis Quo - Daft Punk", "Daft Punk Veridis Quo", "Döngüsel ve gizemli melodisiyle düşüncelere eşlik ediyor."],
-          ["Chamber of Reflection - Mac DeMarco", "Mac DeMarco Chamber of Reflection", "Yankılı synth tınısıyla hafif sürreal bir hava estiriyor."],
-          ["Intro - The xx", "The xx Intro", "Sade ama gerilimli yükselişiyle gece yolculuğu hissi veriyor."],
-          ["Experience - Ludovico Einaudi", "Ludovico Einaudi Experience", "Hızlanarak büyüyen yapısıyla zihinsel bir ivme yaratıyor."]
+          ["Running Up That Hill - Kate Bush", "Kate Bush Running Up That Hill", "Gizemli ve yükselterek ilerleyen ritmiyle sürükliyor."]
         ],
         songNotes: ["Gizemli ve hipnotik bir ses atmosferi.", "Gece odaklanırken zihnini besleyen tını.", "Koyu ve sinematik dokusuyla dikkat çeker.", "Sürprizli yapısıyla merak duygunu canlı tutar.", "Tekinsiz ama çekici bir ritim."],
         series: [
@@ -654,29 +549,19 @@
           ["Black Mirror", "Teknolojinin ve modern alışkanlıkların insan hayatında açtığı beklenmedik kapıları anlatıyor.", "Her bölümde farklı bir gizem ve sorgulama sunuyor."],
           ["Silo", "Yer altındaki devasa bir yapıda yaşayan insanların dış dünya hakkındaki kuralları sorgulamasını izliyoruz.", "Kapalı dünya gizemiyle merakı yüksek tutuyor."],
           ["Mindhunter", "Davranış analizi biriminin ilk profilleri oluşturma sürecini ve vakaları konu alıyor.", "Sakin ama gerilimli bir soruşturma tonu taşıyor."],
-          ["1899", "Avrupa'dan yola çıkan bir geminin okyanusta karşılaştığı gizemli bir başka gemiyi izliyoruz.", "Bilinmeyen sular ve çözülmesi gereken sırlarla ilerliyor."],
-          ["From", "Girenlerin dışarı çıkamadığı gizemli bir kasabada geceleri ortaya çıkan tehditleri anlatıyor.", "Her bölümde yeni bir soru işareti bırakan gerilimli bir yapım."],
-          ["Twin Peaks", "Sakin görünen bir kasabada yaşanan gizemli bir olayın ardından ortaya çıkan tuhaflıkları izliyoruz.", "Sürreal ve tekinsiz atmosferiyle kült bir gizem sunuyor."],
-          ["The OA", "Yıllar sonra aniden ortaya çıkan genç bir kadının anlattığı sıra dışı hikayeyi konu alıyor.", "Gizem ve merak duygusunu farklı bir boyuta taşıyor."],
-          ["Archive 81", "Hasarlı video kasetleri onarmakla görevlendirilen bir arşivcinin kasetlerdeki sırrı keşfetmesini izliyoruz.", "Karanlık ve tekinsiz ipuçlarıyla sürüklüyor."],
-          ["Bodies", "Farklı dönemlerde aynı sokakta ortaya çıkan gizemli bir vakayı araştıran dört dedektifi anlatıyor.", "Zamanlar arası bağlantılarıyla merakı yüksek tutuyor."],
-          ["Fargo", "Soğuk kasabalarda küçük bir hatanın büyüyerek karmaşık suçlara dönüşmesini izliyoruz.", "Kara mizahı ve beklenmedik gelişmeleriyle dikkat çekiyor."],
-          ["The Sinner", "Görünürde nedeni belli olan bir olayın ardındaki gizli psikolojik sebepleri araştıran bir dedektifi konu alıyor.", "Sonuca değil sebebe odaklanan sürükleyici bir gizem."],
-          ["Broadchurch", "Küçük bir sahil kasabasında yaşanan bir olayın kasaba halkı üzerindeki gizli sırlarını açığa çıkarıyor.", "Sakin ama gerilimli soruşturma yapısıyla öne çıkıyor."],
-          ["Devs", "Büyük bir teknoloji şirketinin gizli geliştirme birimini araştıran genç bir mühendisi izliyoruz.", "Felsefi soruları ve tekinsiz atmosferiyle merak uyandırıyor."],
-          ["Counterpart", "Sıradan bir memurun çalıştığı kurumun altında gizli bir geçit olduğunu fark etmesini konu alıyor.", "Casusluk ve kimlik gizemini ustalıkla birleştiriyor."]
+          ["1899", "Avrupa'dan yola çıkan bir geminin okyanusta karşılaştığı gizemli bir başka gemiyi izliyoruz.", "Bilinmeyen sular ve çözülmesi gereken sırlarla ilerliyor."]
         ],
         seriesNotes: ["Bölüm sonlarında bir sonrakini açtırır.", "İpuçlarını takip etmeyi sevenler için birebir.", "Kafa karıştıran ama çok sürükleyici bir gizem.", "Merak duygunu sonuna kadar canlı tutar.", "Karanlık ve zekice örülmüş bir hikaye."]
       }
     };
 
-    const SEEN_KEY = "arcade_seen_v4";
+    const SEEN_KEY = "arcade_seen_v5";
     let seen = { movies: [], songs: [], series: [] };
     try {
       seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{"movies":[],"songs":[],"series":[]}');
     } catch (_) {}
 
-    function pickFrom100(items, notes, seenArr) {
+    function pickFromPool(items, notes, seenArr) {
       const combos = [];
       for (let i = 0; i < items.length; i++) {
         for (let j = 0; j < notes.length; j++) {
@@ -687,7 +572,7 @@
       const pool = unseen.length > 0 ? unseen : combos;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       seenArr.push(chosen.key);
-      if (seenArr.length > 300) seenArr.splice(0, seenArr.length - 300);
+      if (seenArr.length > 200) seenArr.splice(0, seenArr.length - 200);
       try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (_) {}
       return chosen;
     }
@@ -719,6 +604,30 @@
       }
     }
 
+    function goHome() {
+      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
+      locked = false;
+      step = 0;
+      scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
+      sfx.tone(440, 0.07, "sine");
+      renderStep();
+    }
+
+    function topBarHTML(leftText, tagText) {
+      return `
+        <div class="header-row">
+          <span>${leftText}</span>
+          <div class="right-controls">
+            <span class="game-tag">${tagText}</span>
+            <button type="button" class="top-btn" onclick="goHome()">↺ Başa Dön</button>
+            <button type="button" id="sound-btn" class="top-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
+              ${sfx.enabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderStep() {
       if (cleanupFn) { cleanupFn(); cleanupFn = null; }
       locked = false;
@@ -726,15 +635,7 @@
       const pct = ((step + 1) / GAMES.length) * 100;
 
       document.getElementById("app").innerHTML = `
-        <div class="header-row">
-          <span>Aşama ${step + 1} / ${GAMES.length}</span>
-          <div class="right-controls">
-            <span class="game-tag">${g.tag}</span>
-            <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
-              ${sfx.enabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı"}
-            </button>
-          </div>
-        </div>
+        ${topBarHTML(`Aşama ${step + 1} / ${GAMES.length}`, g.tag)}
         <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
         <h1>${g.title}</h1>
         <p class="sub">${g.sub}</p>
@@ -748,7 +649,6 @@
       else if (g.id === "fw") initFW(stage);
     }
 
-    /* 1. XO OYUNU */
     function initXO(stage) {
       const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
       let board = Array(9).fill("");
@@ -780,6 +680,7 @@
         grid.innerHTML = "";
         board.forEach((v, i) => {
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.className = "xo-cell";
           btn.textContent = v;
           btn.style.color = v === "X" ? "#5ce1e6" : "#ff6b9d";
@@ -822,12 +723,10 @@
       draw();
     }
 
-    /* 2. BLOK KAYDIRMA (8-PUZZLE) */
     function initSlide(stage) {
       let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
       let moves = 0;
 
-      // Çözülebilir olması için hedef dizilimden geçerli hamlelerle karıştır
       let empty = 8;
       for (let i = 0; i < 18; i++) {
         const r = Math.floor(empty / 3), c = empty % 3, opts = [];
@@ -853,6 +752,7 @@
 
         tiles.forEach((val, idx) => {
           const d = document.createElement("button");
+          d.type = "button";
           d.className = "slide-tile" + (val === 0 ? " empty" : "");
           d.textContent = val === 0 ? "" : val;
           d.onclick = () => {
@@ -880,7 +780,6 @@
       draw();
     }
 
-    /* 3. ARABA SÜRME BULMACA */
     function initCar(stage) {
       const GRID = 7, CELL = 40;
       const walls = new Set(["1,1","2,1","4,1","2,3","3,3","5,3","1,5","3,5","4,5"]);
@@ -895,10 +794,10 @@
       stage.innerHTML = `
         <canvas id="car-cv" width="280" height="280"></canvas>
         <div class="ctrl-row">
-          <button class="ctrl-btn" id="c-up">⬆️</button>
-          <button class="ctrl-btn" id="c-left">⬅️</button>
-          <button class="ctrl-btn" id="c-down">⬇️</button>
-          <button class="ctrl-btn" id="c-right">➡️</button>
+          <button type="button" class="ctrl-btn" id="c-up">⬆️</button>
+          <button type="button" class="ctrl-btn" id="c-left">⬅️</button>
+          <button type="button" class="ctrl-btn" id="c-down">⬇️</button>
+          <button type="button" class="ctrl-btn" id="c-right">➡️</button>
         </div>
         <div style="font-size:0.8rem;color:var(--muted);">4 park noktasından (😌 🔥 🌧️ 🕵️) birine ulaş</div>
       `;
@@ -923,7 +822,6 @@
           ctx.fillText(g.label, g.x * CELL + CELL / 2, g.y * CELL + CELL / 2);
         });
 
-        // Araba
         ctx.fillStyle = "#ffbe0b";
         ctx.fillRect(car.x * CELL + 8, car.y * CELL + 10, CELL - 16, CELL - 20);
         ctx.fillStyle = "#161024";
@@ -958,7 +856,6 @@
       draw();
     }
 
-    /* 4. ATEŞ VE SU LABİRENT */
     function initFW(stage) {
       let fx = 24, wx = 58;
       let fireDone = false, waterDone = false;
@@ -970,15 +867,15 @@
           <div class="fw-box">
             <strong style="color:#ff6b9d;">🔥 Ateş (A / D)</strong>
             <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
-              <button class="ctrl-btn" id="f-left">⬅️</button>
-              <button class="ctrl-btn" id="f-right">➡️</button>
+              <button type="button" class="ctrl-btn" id="f-left">⬅️</button>
+              <button type="button" class="ctrl-btn" id="f-right">➡️</button>
             </div>
           </div>
           <div class="fw-box">
             <strong style="color:#5ce1e6;">💧 Su (← / →)</strong>
             <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
-              <button class="ctrl-btn" id="w-left">⬅️</button>
-              <button class="ctrl-btn" id="w-right">➡️</button>
+              <button type="button" class="ctrl-btn" id="w-left">⬅️</button>
+              <button type="button" class="ctrl-btn" id="w-right">➡️</button>
             </div>
           </div>
         </div>
@@ -990,29 +887,24 @@
 
       function draw() {
         ctx.clearRect(0, 0, 340, 190);
-        // Zemin platformu
         ctx.fillStyle = "rgba(255,255,255,0.14)";
         ctx.fillRect(0, 146, 340, 44);
 
-        // Ateş kapısı
         ctx.fillStyle = "rgba(255, 107, 157, 0.35)";
         ctx.fillRect(268, 96, 28, 50);
         ctx.strokeStyle = "#ff6b9d";
         ctx.strokeRect(268, 96, 28, 50);
 
-        // Su kapısı
         ctx.fillStyle = "rgba(92, 225, 230, 0.35)";
         ctx.fillRect(302, 96, 28, 50);
         ctx.strokeStyle = "#5ce1e6";
         ctx.strokeRect(302, 96, 28, 50);
 
-        // Ateş karakteri
         ctx.fillStyle = "#ff6b9d";
         ctx.beginPath();
         ctx.arc(fx, 134, 12, 0, Math.PI * 2);
         ctx.fill();
 
-        // Su karakteri
         ctx.fillStyle = "#5ce1e6";
         ctx.beginPath();
         ctx.arc(wx, 134, 12, 0, Math.PI * 2);
@@ -1068,9 +960,9 @@
     function paintCards(moodKey) {
       currentMood = moodKey;
       const cat = CATALOG[moodKey];
-      const mPick = pickFrom100(cat.movies, cat.movieNotes, seen.movies);
-      const sPick = pickFrom100(cat.songs, cat.songNotes, seen.songs);
-      const dPick = pickFrom100(cat.series, cat.seriesNotes, seen.series);
+      const mPick = pickFromPool(cat.movies, cat.movieNotes, seen.movies);
+      const sPick = pickFromPool(cat.songs, cat.songNotes, seen.songs);
+      const dPick = pickFromPool(cat.series, cat.seriesNotes, seen.series);
 
       const mTitle = mPick.item[0];
       const sTitle = sPick.item[0];
@@ -1079,7 +971,7 @@
       document.getElementById("picks-container").innerHTML = `
         <div class="pick">
           <div>
-            <div class="pick-kind">🎬 Film Önerisi (100 İhtimal)</div>
+            <div class="pick-kind">🎬 Film Önerisi</div>
             <div class="pick-name">${mTitle}</div>
             <div class="pick-synopsis">${mPick.item[1]}</div>
             <p class="pick-why">${mPick.item[2]} ${mPick.note}</p>
@@ -1093,7 +985,7 @@
 
         <div class="pick">
           <div>
-            <div class="pick-kind">🎵 Şarkı Önerisi (100 İhtimal)</div>
+            <div class="pick-kind">🎵 Şarkı Önerisi</div>
             <div class="pick-name">${sTitle}</div>
             <p class="pick-why">${sPick.item[2]} ${sPick.note}</p>
           </div>
@@ -1105,7 +997,7 @@
 
         <div class="pick">
           <div>
-            <div class="pick-kind">📺 Dizi Önerisi (100 İhtimal)</div>
+            <div class="pick-kind">📺 Dizi Önerisi</div>
             <div class="pick-name">${dTitle}</div>
             <div class="pick-synopsis">${dPick.item[1]}</div>
             <p class="pick-why">${dPick.item[2]} ${dPick.note}</p>
@@ -1132,34 +1024,19 @@
       const cat = CATALOG[winner];
 
       document.getElementById("app").innerHTML = `
-        <div class="header-row">
-          <span>Tamamlandı • 4 / 4 Oyun</span>
-          <div class="right-controls">
-            <span class="game-tag">✨ Her Kategori 100 İhtimal</span>
-            <button id="sound-btn" class="sound-btn ${sfx.enabled ? "active" : ""}" onclick="toggleSound()">
-              ${sfx.enabled ? "🔊 Ses Açık" : "🔇 Ses Kapalı"}
-            </button>
-          </div>
-        </div>
+        ${topBarHTML("Tamamlandı • 4 / 4 Oyun", "✨ Ruh Hali Önerileri")}
         <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
         <div class="mood-pill">${cat.badge}</div>
         <h1>${cat.title}</h1>
         <p class="sub">${cat.desc}</p>
         <div class="picks" id="picks-container"></div>
         <div class="ctrl-row" style="justify-content:flex-start;">
-          <button class="secondary-btn" onclick="rerollMood()">🎲 Aynı Modda Farklı Öneri Çek</button>
-          <button class="primary-btn" onclick="restartAll()">🔄 4 Oyunu Tekrar Oyna</button>
+          <button type="button" class="secondary-btn" onclick="rerollMood()">🎲 Aynı Modda Farklı Öneri Çek</button>
+          <button type="button" class="primary-btn" onclick="goHome()">🔄 Başa Dön & Tekrar Oyna</button>
         </div>
       `;
 
       paintCards(winner);
-    }
-
-    function restartAll() {
-      if (cleanupFn) { cleanupFn(); cleanupFn = null; }
-      step = 0;
-      scores = { chill: 0, hype: 0, moody: 0, curious: 0 };
-      renderStep();
     }
 
     renderStep();
